@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нагадування про дати — YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--b:#9d4b6b;--b2:#fbeff3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#0a0b10;color:#fff}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}.sep{opacity:.3}.pn{font-weight:600}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:10px;padding:3px;margin-left:24px}.seg button{border:0;background:none;color:#c9cfe0;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}.seg button.on{background:#fff;color:var(--ink)}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.ed{display:grid;grid-template-columns:330px 1fr;min-height:calc(100vh - 54px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px;overflow:auto;max-height:calc(100vh - 54px)}
+aside h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:18px 0 6px}aside h3:first-child{margin-top:0}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 5px}
+input[type=text],input[type=date],input[type=tel],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:80px;resize:vertical;line-height:1.45}
+.cols{display:flex;gap:7px}.cols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}.cols button.on{box-shadow:0 0 0 2px var(--ink)}
+.it{display:grid;grid-template-columns:1fr 84px 30px;gap:6px;margin-top:6px}.x{border:0;background:#f4f4f5;border-radius:8px;cursor:pointer;font-weight:800;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}.btn.l{background:#eef2ff;color:var(--blue)}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:9px 0}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.stage{padding:22px;display:flex;justify-content:center;overflow:auto}
+.dev{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.dev button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer}.dev button.on{background:var(--ink);color:#fff}
+.frame{width:100%;max-width:1000px;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(13,15,23,.12);overflow:hidden;transition:max-width .3s}
+.frame.m{max-width:400px}
+/* store site */
+.s-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 34px;border-bottom:1px solid #f0e6ea}
+.s-logo{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;color:var(--b)}
+.s-nav a{color:#6b5a60;text-decoration:none;font-weight:600;font-size:13px;margin-left:18px}
+.s-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:46px 34px;background:var(--b2);align-items:center}
+.s-hero h1{font-family:"Playfair Display",Georgia,serif;font-size:42px;line-height:1.1;color:#2b1d22}
+.s-hero p{color:#6b5a60;margin-top:14px;line-height:1.6;font-size:15px}
+.s-cta{display:inline-block;margin-top:22px;background:var(--b);color:#fff;border-radius:99px;padding:13px 22px;font-weight:700;border:0;cursor:pointer}
+.s-art{aspect-ratio:1;border-radius:24px;background:radial-gradient(circle at 30% 35%,#fff 0 9%,transparent 10%),radial-gradient(circle at 62% 30%,var(--b) 0 13%,transparent 14%),radial-gradient(circle at 45% 55%,#f7c9d6 0 15%,transparent 16%),radial-gradient(circle at 70% 62%,#fff 0 10%,transparent 11%),radial-gradient(circle at 32% 70%,var(--b) 0 10%,transparent 11%),linear-gradient(160deg,#e9f3e4,#cfe3c6)}
+.s-sec{padding:40px 34px}.s-sec h2{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin-bottom:18px;color:#2b1d22}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s-card{border:1px solid #f0e6ea;border-radius:16px;overflow:hidden}.s-card div{aspect-ratio:4/3;background:linear-gradient(135deg,var(--b2),#f6d6e0)}.s-card div:after{content:"✿";display:grid;place-items:center;height:100%;font-size:46px;color:var(--b);opacity:.55}
+.s-card b{display:block;padding:12px 14px 2px}.s-card span{display:block;padding:0 14px 14px;color:var(--b);font-weight:800}
+.s-rem{margin:0 34px 40px;border-radius:22px;background:#2b1d22;color:#fff;padding:30px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center}
+.s-rem h2{font-family:"Playfair Display",Georgia,serif;font-size:26px}.s-rem p{opacity:.75;margin-top:10px;line-height:1.55}
+.s-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.s-form input,.s-form select{border:0;border-radius:11px;padding:11px 12px}
+.s-form button{grid-column:1/-1;border:0;background:var(--b);color:#fff;border-radius:11px;padding:12px;font-weight:800;cursor:pointer}
+.s-ok{grid-column:1/-1;background:rgba(255,255,255,.1);border-radius:11px;padding:12px;font-weight:600}
+.s-foot{padding:20px 34px;color:#9a8a90;font-size:12px;border-top:1px solid #f0e6ea}
+.frame.m .s-hero,.frame.m .s-rem{grid-template-columns:1fr}.frame.m .s-grid{grid-template-columns:1fr}.frame.m .s-hero h1{font-size:32px}.frame.m .s-nav a{display:none}.frame.m .s-form{grid-template-columns:1fr}
+/* reminders */
+.rem{padding:22px 26px;max-width:1200px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{font-size:15px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px}.st.s{background:#fff7ed;color:var(--amber)}.st.n{background:#eef2ff;color:var(--blue)}.st.d{background:#f0fdf4;color:var(--green)}
+.bub{background:#e9f4fa;border-radius:16px;padding:14px;margin-top:12px}.bub div{background:#fff;border-radius:14px 14px 14px 4px;padding:12px;line-height:1.5;white-space:pre-wrap}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+@media(max-width:1000px){.ed{grid-template-columns:1fr}aside{max-height:none}.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.seg{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Нагадування про дати</span>
+<div class="seg"><button class="on" data-v="ed">Редактор сайту</button><button data-v="site">Сайт</button><button data-v="rem">Нагадування</button></div>
+<span class="badge">Приклад · квіткова майстерня «Півонія»</span></div>
+<div class="ed" id="vEd">
+<aside>
+<h3>Бренд</h3>
+<label class="f">Назва</label><input type="text" id="cName">
+<label class="f">Колір</label><div class="cols" id="cols"></div>
+<h3>Головний екран</h3>
+<label class="f">Заголовок</label><input type="text" id="cH">
+<label class="f">Опис</label><textarea id="cP"></textarea>
+<label class="f">Текст кнопки</label><input type="text" id="cB">
+<h3>Товари</h3><div id="items"></div><button class="btn l" style="margin-top:8px" id="addI">+ Товар</button>
+<h3>Блок «Нагадаємо про дату»</h3>
+<div class="tg"><span>Показувати на сайті</span><button class="sw on" data-k="remOn"></button></div>
+<label class="f">Заголовок блоку</label><input type="text" id="cRH">
+<label class="f">Опис</label><textarea id="cRP"></textarea>
+<h3>Контакти</h3>
+<label class="f">Телефон / адреса у футері</label><input type="text" id="cF">
+<button class="btn" style="margin-top:16px;width:100%" id="pub">Опублікувати зміни</button>
+</aside>
+<div class="stage"><div style="width:100%;max-width:1000px">
+<div class="dev"><button class="on" data-d="d">Компʼютер</button><button data-d="m">Телефон</button></div>
+<div class="frame" id="frame"></div>
+</div></div>
+</div>
+<div class="rem hide" id="vRem">
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<div class="card"><h3>Збережені дати клієнтів</h3><div style="overflow:auto"><table><thead><tr><th>Клієнт</th><th>Подія</th><th>Дата</th><th>Нагадаємо</th><th>Статус</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="card"><h3>Налаштування нагадувань</h3>
+<label class="f">Нагадувати за (днів до дати)</label><select id="before"><option value="2">2 дні</option><option value="3">3 дні</option><option value="5">5 днів</option><option value="7">7 днів</option></select>
+<label class="f">Канал</label><select id="chan"><option>Viber</option><option>Telegram</option><option>SMS</option></select>
+<div class="tg"><span>Повторити в сам день, якщо не замовив</span><button class="sw on" data-k="again"></button></div>
+<label class="f">Текст нагадування</label><textarea id="rt"></textarea><div class="vars" id="vars"></div>
+<div class="bub"><div id="rpv"></div></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C={name:'Півонія',col:'#9d4b6b',h:'Квіти, які кажуть більше за слова',p:'Авторські букети з доставкою по Києву за 2 години. Збираємо з сезонних квітів і пакуємо так, щоб хотілось зберегти.',b:'Замовити букет',items:[['Букет «Ранок»',1150],['Півонії в коробці',1890],['Мікс сезону',1450]],remOn:true,rh:'Нагадаємо про важливу дату',rp:'Залиште дату — і за кілька днів ми напишемо вам з ідеєю букета. Більше жодних забутих днів народження.',f:'+380 (67) 000-00-00 · Київ, вул. Квіткова, 1',before:'3',chan:'Viber',again:true,
+rt:'Привіт, {імʼя}! 🌷 Нагадуємо: {дата} — {подія}. Підберемо букет і доставимо вчасно. Відповісти на це повідомлення — і ми все зробимо.'};
+const pal=['#9d4b6b','#3d6bff','#2f6f4f','#b45309','#5b3fa6','#1b1b1f'];
+const D=[['Ірина','День народження мами','2027-01-04','n'],['Олег','Річниця весілля','2027-01-12','s'],['Марта','День народження подруги','2027-01-19','s'],['Андрій','День народження дружини','2027-02-02','s'],['Софія','Річниця стосунків','2026-12-28','n'],['Тарас','День народження мами','2026-12-20','d']];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r+(255-r)*a);g=Math.round(g+(255-g)*a);b=Math.round(b+(255-b)*a);return`rgb(${r},${g},${b})`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function site(){document.documentElement.style.setProperty('--b',C.col);document.documentElement.style.setProperty('--b2',shade(C.col,.9));
+$('#frame').innerHTML=`<div class="s-nav"><span class="s-logo">${esc(C.name)}</span><div><a>Букети</a><a>Доставка</a><a>Контакти</a></div></div>
+<div class="s-hero"><div><h1>${esc(C.h)}</h1><p>${esc(C.p)}</p><button class="s-cta">${esc(C.b)}</button></div><div class="s-art"></div></div>
+<div class="s-sec"><h2>Популярне</h2><div class="s-grid">${C.items.map(i=>`<div class="s-card"><div></div><b>${esc(i[0])}</b><span>${Number(i[1]).toLocaleString('uk-UA')} грн</span></div>`).join('')}</div></div>
+${C.remOn?`<div class="s-rem"><div><h2>${esc(C.rh)}</h2><p>${esc(C.rp)}</p></div><form class="s-form" id="sf"><input required placeholder="Ваше імʼя" name="n"><input required type="tel" placeholder="Телефон" name="t"><select name="e"><option>День народження</option><option>Річниця</option><option>Інша подія</option></select><input required type="date" name="d"><button>Нагадати мені</button></form></div>`:''}
+<div class="s-foot">${esc(C.name)} · ${esc(C.f)}</div>`;
+const f=$('#sf');if(f)f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);D.unshift([fd.get('n'),fd.get('e'),fd.get('d'),'s']);f.innerHTML='<div class="s-ok">✓ Готово! Ми нагадаємо за '+C.before+' дні до дати.</div>';rem();toast('Нова дата збережена — дивіться вкладку «Нагадування»')}}
+function items(){$('#items').innerHTML=C.items.map((it,i)=>`<div class="it"><input type="text" value="${esc(it[0])}" data-ii="${i}" data-if="0"><input type="number" value="${it[1]}" data-ii="${i}" data-if="1"><button class="x" data-ix="${i}">×</button></div>`).join('')}
+function cols(){$('#cols').innerHTML=pal.map(c=>`<button data-c="${c}" class="${c===C.col?'on':''}" style="background:${c}"></button>`).join('')}
+function fmt(d){return new Date(d).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}
+function minus(d,n){const x=new Date(d);x.setDate(x.getDate()-n);return x.toLocaleDateString('uk-UA',{day:'numeric',month:'short'})}
+const SL={s:'Заплановано',n:'Надіслано',d:'Замовив ✓'};
+function rem(){$('#rows').innerHTML=D.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${fmt(r[2])}</td><td>${minus(r[2],+C.before)} · ${C.chan}</td><td><span class="st ${r[3]}">${SL[r[3]]}</span></td></tr>`).join('');
+$('#kpis').innerHTML=[['Збережених дат',D.length+128],['Нагадувань цього місяця',34],['Замовили після нагадування','41%'],['Повторні продажі','38 600 ₴']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b></div>`).join('');
+const r=D[0];$('#rpv').textContent=C.rt.replace(/\{імʼя\}/g,r[0]).replace(/\{дата\}/g,fmt(r[2])).replace(/\{подія\}/g,r[1].toLowerCase()).replace(/\{заклад\}/g,C.name)}
+const map=[['cName','name'],['cH','h'],['cP','p'],['cB','b'],['cRH','rh'],['cRP','rp'],['cF','f']];
+map.forEach(([id,k])=>{$('#'+id).value=C[k];$('#'+id).oninput=e=>{C[k]=e.target.value;site()}});
+$('#before').value=C.before;$('#chan').value=C.chan;$('#rt').value=C.rt;
+$('#before').onchange=e=>{C.before=e.target.value;rem()};$('#chan').onchange=e=>{C.chan=e.target.value;rem()};$('#rt').oninput=e=>{C.rt=e.target.value;rem()};
+$('#vars').innerHTML=['{імʼя}','{дата}','{подія}','{заклад}'].map(v=>`<button>${v}</button>`).join('');
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ii!==undefined){C.items[+t.dataset.ii][+t.dataset.if]=t.value;site()}});
+document.addEventListener('click',e=>{
+const v=e.target.closest('[data-v]');if(v){$$('[data-v]').forEach(b=>b.classList.toggle('on',b===v));const m=v.dataset.v;$('#vEd').classList.toggle('hide',m==='rem');$('#vRem').classList.toggle('hide',m!=='rem');$('aside').classList.toggle('hide',m==='site');$('#vEd').style.gridTemplateColumns=m==='site'?'1fr':''}
+const c=e.target.closest('[data-c]');if(c){C.col=c.dataset.c;cols();site()}
+const x=e.target.closest('[data-ix]');if(x){C.items.splice(+x.dataset.ix,1);items();site()}
+const d=e.target.closest('[data-d]');if(d){$$('[data-d]').forEach(b=>b.classList.toggle('on',b===d));$('#frame').classList.toggle('m',d.dataset.d==='m')}
+const s=e.target.closest('.sw');if(s){C[s.dataset.k]=!C[s.dataset.k];s.classList.toggle('on',C[s.dataset.k]);site()}
+const vb=e.target.closest('.vars button');if(vb){const ta=$('#rt'),q=ta.selectionStart;ta.value=ta.value.slice(0,q)+vb.textContent+ta.value.slice(ta.selectionEnd);C.rt=ta.value;rem();ta.focus()}});
+$('#addI').onclick=()=>{C.items.push(['Новий букет',1000]);items();site()};
+$('#pub').onclick=()=>toast('Зміни опубліковано на сайті ✓');
+cols();items();site();rem();
+</script>
+</body>
+</html>
