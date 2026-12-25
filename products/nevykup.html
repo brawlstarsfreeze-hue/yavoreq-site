@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Невикуп-контроль — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Невикуп-контроль</span><span class="badge">Приклад даних · магазин «Мода UA»</span></div>
+<div class="tabs"><button class="tab on" data-t="dash">Огляд</button><button class="tab" data-t="set">Налаштування</button></div>
+<main>
+<section id="dash">
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="card tbl">
+<h3>Посилки з оплатою при отриманні</h3>
+<div class="flt" id="flt"></div>
+<table><thead><tr><th>Клієнт</th><th>ТТН</th><th>Сума</th><th>Статус</th><th>Днів</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h3>Викуп за тиждень</h3><div class="bars" id="bars"></div><div class="lg"><span>Забрали</span><span class="r">Повернення</span></div></div>
+<div class="card"><h3>Журнал нагадувань</h3><div class="log" id="log"></div></div>
+</div>
+</div>
+</section>
+<section id="set" class="hide">
+<div class="set">
+<div class="card">
+<h3>Автоматичні нагадування</h3>
+<div class="tg"><span>Нагадувати автоматично</span><button class="sw on" data-k="auto"></button></div>
+<label class="f">Перше нагадування через (днів у відділенні)</label><input type="number" id="d1" min="1" max="7" value="2">
+<label class="f">Друге нагадування через (днів)</label><input type="number" id="d2" min="1" max="7" value="4">
+<div class="tg"><span>Viber</span><button class="sw on" data-k="viber"></button></div>
+<div class="tg"><span>Telegram</span><button class="sw on" data-k="tg"></button></div>
+<div class="tg"><span>SMS (якщо месенджерів немає)</span><button class="sw" data-k="sms"></button></div>
+<label class="f">Щоденний звіт власнику о</label><input type="time" id="rep" value="09:00">
+<label class="f">Текст нагадування</label>
+<textarea id="tpl"></textarea>
+<div class="vars" id="vars"></div>
+<p class="note">Змінні підставляються автоматично для кожної посилки.</p>
+</div>
+<div class="card">
+<h3>Так це побачить клієнт</h3>
+<div class="phone"><div class="ch" id="chn"></div><div class="bub" id="prev"></div></div>
+<button class="btn" style="margin-top:14px" id="save">Зберегти налаштування</button>
+</div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const st=(()=>{try{return JSON.parse(localStorage.getItem('yq_nev')||'{}')}catch(e){return{}}})();
+const S=Object.assign({auto:true,viber:true,tg:true,sms:false,d1:2,d2:4,rep:'09:00',tpl:'Вітаємо, {імʼя}! Ваше замовлення на {сума} вже чекає у відділенні {відділення} 📦\nТТН {ттн}. Посилка зберігається ще {днів_до_повернення} дні — заберіть, будь ласка, щоб вона не повернулась 🙏'},st);
+const names=['Олена К.','Ірина Д.','Марія П.','Андрій С.','Юлія Т.','Наталія В.','Оксана Л.','Віктор Г.','Тетяна Р.','Світлана М.','Дмитро Б.','Анна Ч.','Катерина Ф.','Роман Ш.'];
+const deps=['№12, Київ','№3, Львів','№45, Дніпро','№7, Одеса','№21, Харків','№2, Вінниця','№9, Полтава','№14, Житомир'];
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const P=names.map((n,i)=>{const r=rnd();const status=r<.25?'way':r<.6?'wait':r<.72?'late':r<.9?'ok':'back';const days=status==='way'?0:status==='wait'?1+Math.floor(rnd()*3):status==='late'?4+Math.floor(rnd()*2):Math.floor(rnd()*5);return{n,ttn:'2045'+String(Math.floor(1e9+rnd()*8e9)).slice(0,10),sum:Math.round((600+rnd()*2600)/10)*10,status,days,dep:deps[i%deps.length],rem:0}});
+const LBL={way:'В дорозі',wait:'Чекає у відділенні',late:'Скоро повернення',ok:'Забрали',back:'Повернулась'};
+let F='all';const log=[];
+function money(x){return x.toLocaleString('uk-UA')+' ₴'}
+function kpis(){const w=P.filter(p=>p.status==='way'),wt=P.filter(p=>p.status==='wait'||p.status==='late'),ok=P.filter(p=>p.status==='ok'),bk=P.filter(p=>p.status==='back');const inway=[...w,...wt].reduce((a,p)=>a+p.sum,0);const saved=P.filter(p=>p.status==='ok'&&p.rem).reduce((a,p)=>a+p.sum,0)+18450;
+$('#kpis').innerHTML=[['У дорозі',w.length,'посилок'],['Чекають у відділенні',wt.length,'<i style="color:var(--amber)">потрібне нагадування</i>'],['Гроші в дорозі',money(inway),'ще не отримані'],['Викуп',Math.round((ok.length+212)/(ok.length+bk.length+243)*100)+'%','<i style="color:var(--green)">+9% після нагадувань</i>'],['Повернуто завдяки нагадуванням',money(saved),'за грудень']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i>${k[2]}</i></div>`).join('')}
+function rows(){const list=P.filter(p=>F==='all'||(F==='wait'?(p.status==='wait'||p.status==='late'):p.status===F));
+$('#rows').innerHTML=list.map(p=>{const i=P.indexOf(p);const can=p.status==='wait'||p.status==='late';return`<tr><td><b>${p.n}</b><div class="ttn">${p.dep}</div></td><td class="ttn">${p.ttn}</td><td>${money(p.sum)}</td><td><span class="st ${p.status}">${LBL[p.status]}</span></td><td>${p.status==='way'?'—':p.days}</td><td>${can?`<button class="btn ${p.rem?'g':''}" data-i="${i}">${p.rem?'Нагадано ✓':'Нагадати'}</button>`:''}</td></tr>`}).join('')}
+function flt(){const c=k=>P.filter(p=>k==='all'||(k==='wait'?(p.status==='wait'||p.status==='late'):p.status===k)).length;$('#flt').innerHTML=[['all','Усі'],['wait','Чекають'],['way','В дорозі'],['ok','Забрали'],['back','Повернення']].map(([k,l])=>`<button class="chip ${F===k?'on':''}" data-f="${k}">${l} · ${c(k)}</button>`).join('')}
+function bars(){const d=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],a=[18,22,15,26,30,21,12],b=[4,3,2,3,2,1,1];const mx=Math.max(...a.map((x,i)=>x+b[i]));$('#bars').innerHTML=d.map((x,i)=>`<div class="bar"><u class="r" style="height:${b[i]/mx*110}px"></u><u style="height:${a[i]/mx*110}px"></u><em>${x}</em></div>`).join('')}
+function fill(t,p){return t.replace(/\{імʼя\}/g,p.n.split(' ')[0]).replace(/\{сума\}/g,money(p.sum)).replace(/\{ттн\}/g,p.ttn).replace(/\{відділення\}/g,p.dep).replace(/\{днів_до_повернення\}/g,Math.max(1,5-p.days))}
+function chans(){return[S.viber&&'Viber',S.tg&&'Telegram',S.sms&&'SMS'].filter(Boolean)}
+function addLog(p,how){const now=new Date();log.unshift({p,how,t:now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})});renderLog()}
+function renderLog(){$('#log').innerHTML=log.length?log.map(l=>`<div class="lgi"><b>${l.p.n}</b> — ${l.how}<small>${l.t} · ТТН ${l.p.ttn}</small></div>`).join(''):'<div class="lgi">Нагадувань ще не було</div>'}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){const p=P[+b.dataset.i];if(p.rem)return;const ch=chans();if(!ch.length){toast('Увімкніть хоча б один канал у налаштуваннях');return}p.rem=1;addLog(p,'нагадування в '+ch.join(' + '));rows();toast('Нагадування надіслано: '+p.n);
+setTimeout(()=>{if(rnd()<.7){p.status='ok';addLog(p,'забрав(ла) посилку після нагадування ✓');rows();flt();kpis()}},2500)}
+const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;flt();rows()}
+const t=e.target.closest('.tab');if(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#dash').classList.toggle('hide',t.dataset.t!=='dash');$('#set').classList.toggle('hide',t.dataset.t!=='set');prev()}
+const s=e.target.closest('.sw');if(s){S[s.dataset.k]=!S[s.dataset.k];s.classList.toggle('on',S[s.dataset.k]);prev()}
+const v=e.target.closest('.vars button');if(v){const ta=$('#tpl');const p=ta.selectionStart;ta.value=ta.value.slice(0,p)+v.textContent+ta.value.slice(ta.selectionEnd);S.tpl=ta.value;prev();ta.focus()}});
+function prev(){const p=P.find(x=>x.status==='wait')||P[0];$('#prev').textContent=fill(S.tpl,p);const ch=chans();$('#chn').innerHTML=ch.length?ch.map(c=>`<span class="dot ${c==='Telegram'?'t':''}"></span>${c}`).join(' &nbsp; '):'Усі канали вимкнено'}
+$('#tpl').value=S.tpl;$('#d1').value=S.d1;$('#d2').value=S.d2;$('#rep').value=S.rep;
+document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',!!S[s.dataset.k]));
+$('#vars').innerHTML=['{імʼя}','{сума}','{ттн}','{відділення}','{днів_до_повернення}'].map(v=>`<button>${v}</button>`).join('');
+$('#tpl').addEventListener('input',e=>{S.tpl=e.target.value;prev()});
+['d1','d2','rep'].forEach(k=>$('#'+k).addEventListener('input',e=>S[k]=e.target.value));
+$('#save').onclick=()=>{try{localStorage.setItem('yq_nev',JSON.stringify(S))}catch(e){}toast('Налаштування збережено ✓')};
+kpis();flt();rows();bars();renderLog();prev();
+</script>
+</body>
+</html>
