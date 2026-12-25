@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Повернення клієнтів — YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--viber:#7360f2;--tg:#229ed9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}.sep{opacity:.3}.pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.bot{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.pulse{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}.pulse.off{background:#9aa0b4;box-shadow:none}
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 52px)}
+nav{background:#fff;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer;display:flex;gap:10px;align-items:center}
+nav button.on{background:#eef2ff;color:var(--blue)}
+nav .mt{margin-top:auto;font-size:12px;color:var(--mute);padding:12px;line-height:1.5}
+main{padding:22px 26px 40px;max-width:1120px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:var(--mute);margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}.kpi i{font-style:normal;font-size:12px;color:var(--green);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{font-size:15px;margin-bottom:4px}.card .d{color:var(--mute);font-size:13px;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chn{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.chn .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800}
+.chn div{flex:1}.chn b{display:block}.chn small{color:var(--mute);font-size:12px}
+.sw{width:42px;height:24px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:21px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border-bottom:0}.tg small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.tpls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc{display:grid;grid-template-columns:1fr 110px 36px;gap:8px;align-items:center;margin-top:8px}
+.x{border:0;background:#f4f4f5;border-radius:9px;height:38px;cursor:pointer;font-weight:800;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.l{background:#eef2ff;color:var(--blue)}
+.ph{border-radius:24px;padding:16px;min-height:300px;transition:.2s}
+.ph.viber{background:linear-gradient(#efeafd,#f7f5fe)}.ph.tg{background:linear-gradient(#d7ecf7,#e9f4fa)}
+.phh{display:flex;align-items:center;gap:9px;margin-bottom:14px;font-weight:700;font-size:13px}
+.phh i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;line-height:1.5;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.kb span{background:rgba(255,255,255,.85);border-radius:10px;padding:9px;text-align:center;font-weight:700;font-size:12px}
+.ph.tg .kb span{color:var(--tg)}.ph.viber .kb span{color:var(--viber)}
+.sw2{display:flex;gap:6px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line)}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.soon{background:#fff7ed;color:var(--amber)}.st.sent{background:#eef2ff;color:var(--blue)}.st.back{background:#f0fdf4;color:var(--green)}.st.off{background:#f4f4f5;color:#71717a}.st.ok{background:#f8fafc;color:var(--mute)}
+.mini{font-size:12px;color:var(--mute)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto}nav .mt{display:none}.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Повернення клієнтів</span><span class="bot"><span class="pulse" id="pulse"></span><span id="botS">Бот активний</span></span><span class="badge">Приклад даних · барбершоп «Бритва»</span></div>
+<div class="wrap">
+<nav>
+<button class="on" data-p="ov">📊 Огляд</button>
+<button data-p="ch">📨 Канали і бот</button>
+<button data-p="msg">✍️ Тексти повідомлень</button>
+<button data-p="rul">⏱ Правила і графік</button>
+<button data-p="cl">👥 Клієнти</button>
+<div class="mt">Усі зміни застосовуються одразу. Бот бере клієнтів і дати візитів з вашої системи запису.</div>
+</nav>
+<main>
+<section data-s="ov">
+<h1>Огляд</h1><p class="sub">Скільки клієнтів бот повернув цього місяця</p>
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<div class="card"><h3>Найближчі нагадування</h3><p class="d">Бот надішле їх автоматично</p><div id="soon"></div></div>
+<div class="card"><h3>Останні повернення</h3><p class="d">Клієнти, які записались після нагадування</p><div id="backs"></div></div>
+</div>
+</section>
+<section data-s="ch" class="hide">
+<h1>Канали і бот</h1><p class="sub">Куди надсилати нагадування і чи працює бот</p>
+<div class="card">
+<div class="tg"><div><b>Бот увімкнено</b><small>Вимкніть, щоб тимчасово зупинити всі нагадування</small></div><button class="sw" data-k="bot"></button></div>
+<div class="chn"><span class="ic" style="background:var(--viber)">V</span><div><b>Viber</b><small>Бізнес-повідомлення від імені барбершопу</small></div><button class="sw" data-k="viber"></button></div>
+<div class="chn"><span class="ic" style="background:var(--tg)">T</span><div><b>Telegram</b><small>Бот @brytva_bot, клієнт підписується за посиланням</small></div><button class="sw" data-k="tg"></button></div>
+<div class="chn"><span class="ic" style="background:#64748b">S</span><div><b>SMS</b><small>Запасний канал, якщо месенджерів немає</small></div><button class="sw" data-k="sms"></button></div>
+<label class="f">Якщо в клієнта є обидва месенджери</label>
+<select id="pref"><option value="viber">Надсилати у Viber</option><option value="tg">Надсилати в Telegram</option><option value="both">Надсилати в обидва</option></select>
+</div>
+</section>
+<section data-s="msg" class="hide">
+<h1>Тексти повідомлень</h1><p class="sub">Що саме бот пише клієнтам</p>
+<div class="g2">
+<div class="card">
+<div class="tpls" id="tpls"></div>
+<label class="f">Текст</label><textarea id="txt"></textarea>
+<div class="vars" id="vars"></div>
+<label class="f">Кнопки під повідомленням</label>
+<input type="text" id="b1" placeholder="Кнопка 1"><input type="text" id="b2" placeholder="Кнопка 2" style="margin-top:8px">
+<div class="tg" style="margin-top:6px"><div><b>Додавати знижку для тих, хто давно не був</b><small>Підставляється у {знижка}</small></div><button class="sw" data-k="disc"></button></div>
+<label class="f">Розмір знижки, %</label><input type="number" id="dv" min="0" max="50">
+<button class="btn" style="margin-top:14px" id="saveT">Зберегти текст</button>
+</div>
+<div class="card">
+<h3>Попередній перегляд</h3><p class="d">Саме так побачить клієнт</p>
+<div class="sw2"><button class="chip on" data-v="viber">Viber</button><button class="chip" data-v="tg">Telegram</button></div>
+<div class="ph viber" id="ph"><div class="phh"><i id="phi" style="background:var(--viber)">Б</i>Барбершоп «Бритва»</div><div class="bub" id="pv"></div><div class="kb" id="kb"></div></div>
+<button class="btn l" style="margin-top:12px" id="test">Надіслати тест собі</button>
+</div>
+</div>
+</section>
+<section data-s="rul" class="hide">
+<h1>Правила і графік</h1><p class="sub">Коли і кому нагадувати</p>
+<div class="g2">
+<div class="card"><h3>Через скільки днів нагадувати</h3><p class="d">Окремо для кожної послуги</p><div id="svcs"></div><button class="btn l" style="margin-top:12px" id="addS">+ Додати послугу</button></div>
+<div class="card"><h3>Обмеження</h3>
+<label class="f">Надсилати з</label><div style="display:flex;gap:8px"><input type="time" id="t1"><input type="time" id="t2"></div>
+<label class="f">Максимум нагадувань одному клієнту</label><select id="mx"><option>1</option><option>2</option><option>3</option></select>
+<label class="f">Повторне нагадування, якщо не відповів, через (днів)</label><input type="number" id="rp" min="1" max="30">
+<div class="tg"><div><b>Не писати в неділю</b></div><button class="sw" data-k="sun"></button></div>
+<div class="tg"><div><b>Вітати з днем народження</b><small>З окремим текстом і подарунком</small></div><button class="sw" data-k="bday"></button></div>
+</div>
+</div>
+</section>
+<section data-s="cl" class="hide">
+<h1>Клієнти</h1><p class="sub">Можна вимкнути нагадування для окремого клієнта</p>
+<div class="card" style="overflow:auto"><table><thead><tr><th>Клієнт</th><th>Послуга</th><th>Останній візит</th><th>Канал</th><th>Статус</th><th>Нагадування</th></tr></thead><tbody id="cls"></tbody></table></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TPL={
+'Стандарт':'Привіт, {імʼя}! 👋 Минуло {днів} днів після вашого візиту ({послуга}) у «Бритві». Час оновитись? Вільні віконця на цьому тижні вже відкриті.',
+'Давно не були':'{імʼя}, ми скучили! 💈 Ви не заходили вже {днів} днів. Повертайтесь — для вас знижка {знижка} на наступний візит до кінця тижня.',
+'Коротко':'{імʼя}, час оновитись? Записатись можна за 10 секунд 👇',
+'День народження':'З днем народження, {імʼя}! 🎉 Даруємо вам {знижка} на будь-яку послугу цього місяця.'};
+const S={bot:true,viber:true,tg:true,sms:false,pref:'viber',tpl:'Стандарт',txts:{...TPL},b1:'Записатись',b2:'Не цікаво',disc:true,dv:15,t1:'10:00',t2:'20:00',mx:'2',rp:5,sun:true,bday:true,view:'viber',
+svcs:[['Стрижка',28],['Стрижка + борода',30],['Оформлення бороди',14],['Дитяча стрижка',35]]};
+const CL=[['Олександр','Стрижка',26,'viber','soon'],['Максим','Стрижка + борода',41,'tg','sent'],['Іван','Оформлення бороди',12,'viber','ok'],['Денис','Стрижка',33,'tg','back'],['Артем','Дитяча стрижка',37,'viber','sent'],['Богдан','Стрижка',58,'viber','back'],['Сергій','Стрижка + борода',27,'tg','soon'],['Олег','Стрижка',19,'viber','ok'],['Тарас','Оформлення бороди',15,'tg','soon'],['Назар','Стрижка',45,'viber','back']].map(c=>({n:c[0],s:c[1],d:c[2],ch:c[3],st:c[4],on:true}));
+const LBL={soon:'Скоро нагадування',sent:'Нагадано',back:'Повернувся ✓',ok:'Ще рано',off:'Вимкнено'};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function kp(){const back=CL.filter(c=>c.st==='back').length+23;$('#kpis').innerHTML=[['Нагадувань надіслано',148],['Повернулись',back,'+'+Math.round(back/148*100)+'% конверсія'],['Дохід від повернень','21 400 ₴'],['Активних каналів',[S.viber,S.tg,S.sms].filter(Boolean).length+' з 3']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b>${k[2]?`<i>${k[2]}</i>`:''}</div>`).join('');
+$('#soon').innerHTML=CL.filter(c=>c.st==='soon'&&c.on).map(c=>`<div class="tg"><div><b>${c.n}</b><small>${c.s} · ${c.d} днів тому</small></div><span class="st soon">${S.bot?'завтра о '+S.t1:'бот на паузі'}</span></div>`).join('')||'<p class="mini">Немає</p>';
+$('#backs').innerHTML=CL.filter(c=>c.st==='back').map(c=>`<div class="tg"><div><b>${c.n}</b><small>${c.s} · через ${c.ch==='tg'?'Telegram':'Viber'}</small></div><span class="st back">записався</span></div>`).join('')}
+function bot(){$('#pulse').classList.toggle('off',!S.bot);$('#botS').textContent=S.bot?'Бот активний':'Бот на паузі'}
+function sws(){$$('.sw').forEach(s=>s.classList.toggle('on',!!S[s.dataset.k]))}
+function fill(t){const c=CL[0];return t.replace(/\{імʼя\}/g,c.n).replace(/\{днів\}/g,c.d).replace(/\{послуга\}/g,c.s.toLowerCase()).replace(/\{знижка\}/g,S.disc?S.dv+'%':'').replace(/\{заклад\}/g,'«Бритва»')}
+function pv(){$('#pv').textContent=fill(S.txts[S.tpl]);$('#kb').innerHTML=[S.b1,S.b2].filter(Boolean).map(b=>`<span>${b}</span>`).join('');const ph=$('#ph');ph.className='ph '+S.view;$('#phi').style.background=S.view==='tg'?'var(--tg)':'var(--viber)';$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view))}
+function tpls(){$('#tpls').innerHTML=Object.keys(S.txts).map(k=>`<button class="chip ${k===S.tpl?'on':''}" data-t="${k}">${k}</button>`).join('')+'<button class="chip" data-t="+">+ Свій</button>';$('#txt').value=S.txts[S.tpl]}
+function svcs(){$('#svcs').innerHTML=S.svcs.map((s,i)=>`<div class="svc"><input type="text" value="${s[0]}" data-si="${i}" data-sf="0"><input type="number" value="${s[1]}" data-si="${i}" data-sf="1"><button class="x" data-sx="${i}">×</button></div>`).join('')}
+function cls(){$('#cls').innerHTML=CL.map((c,i)=>`<tr><td><b>${c.n}</b></td><td>${c.s}</td><td>${c.d} днів тому</td><td>${c.ch==='tg'?'Telegram':'Viber'}</td><td><span class="st ${c.on?c.st:'off'}">${c.on?LBL[c.st]:LBL.off}</span></td><td><button class="sw ${c.on?'on':''}" data-ci="${i}"></button></td></tr>`).join('')}
+document.addEventListener('click',e=>{
+const p=e.target.closest('[data-p]');if(p){$$('nav button').forEach(b=>b.classList.toggle('on',b===p));$$('section').forEach(s=>s.classList.toggle('hide',s.dataset.s!==p.dataset.p))}
+const s=e.target.closest('.sw[data-k]');if(s){S[s.dataset.k]=!S[s.dataset.k];sws();bot();kp();pv();if(['viber','tg','sms'].includes(s.dataset.k))toast((S[s.dataset.k]?'Увімкнено: ':'Вимкнено: ')+s.closest('.chn').querySelector('b').textContent);if(s.dataset.k==='bot')toast(S.bot?'Бот знову працює':'Бот поставлено на паузу')}
+const ci=e.target.closest('[data-ci]');if(ci){const c=CL[+ci.dataset.ci];c.on=!c.on;cls();kp();toast((c.on?'Нагадування увімкнено для ':'Нагадування вимкнено для ')+c.n)}
+const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='+'){const n='Мій шаблон '+(Object.keys(S.txts).length-3);S.txts[n]='{імʼя}, ';S.tpl=n}else S.tpl=t.dataset.t;tpls();pv()}
+const v=e.target.closest('[data-v]');if(v){S.view=v.dataset.v;pv()}
+const vb=e.target.closest('.vars button');if(vb){const ta=$('#txt'),q=ta.selectionStart;ta.value=ta.value.slice(0,q)+vb.textContent+ta.value.slice(ta.selectionEnd);S.txts[S.tpl]=ta.value;pv();ta.focus()}
+const sx=e.target.closest('[data-sx]');if(sx){S.svcs.splice(+sx.dataset.sx,1);svcs()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.si!==undefined){S.svcs[+t.dataset.si][+t.dataset.sf]=t.dataset.sf==='1'?+t.value:t.value}});
+$('#txt').oninput=e=>{S.txts[S.tpl]=e.target.value;pv()};
+['b1','b2','dv','t1','t2','mx','rp','pref'].forEach(k=>{const el=$('#'+k);el.value=S[k];el.oninput=el.onchange=e=>{S[k]=e.target.value;pv();kp()}});
+$('#vars').innerHTML=['{імʼя}','{днів}','{послуга}','{знижка}','{заклад}'].map(v=>`<button>${v}</button>`).join('');
+$('#addS').onclick=()=>{S.svcs.push(['Нова послуга',30]);svcs()};
+$('#saveT').onclick=()=>toast('Текст «'+S.tpl+'» збережено ✓');
+$('#test').onclick=()=>toast('Тестове повідомлення надіслано у '+(S.view==='tg'?'Telegram':'Viber'));
+sws();bot();kp();tpls();pv();svcs();cls();
+</script>
+</body>
+</html>
