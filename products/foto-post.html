@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фото → готовий пост — YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}.sep{opacity:.3}.pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+main{display:grid;grid-template-columns:330px 1fr 330px;gap:18px;padding:20px 24px 40px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:15px;margin-bottom:10px}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.drop{border:2px dashed #c7cee0;border-radius:12px;padding:20px;text-align:center;cursor:pointer;color:var(--mute);font-weight:600}
+.drop:hover{border-color:var(--blue);color:var(--blue)}
+.samples{display:flex;gap:8px;margin-top:10px}.samples canvas{width:52px;height:52px;border-radius:9px;cursor:pointer;border:2px solid transparent}.samples canvas.on{border-color:var(--blue)}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:11px 0 5px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+input[type=range]{width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp{border:2px solid var(--line);border-radius:11px;padding:4px;cursor:pointer;background:#fff;text-align:center;font-size:11px;font-weight:700}
+.tp canvas{width:100%;aspect-ratio:4/5;border-radius:7px;display:block;margin-bottom:4px}
+.tp.on{border-color:var(--blue)}
+.center{display:flex;flex-direction:column;align-items:center}
+#out{width:100%;max-width:520px;aspect-ratio:4/5;border-radius:16px;box-shadow:0 20px 50px rgba(13,15,23,.18);background:#fff}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.l{background:#eef2ff;color:var(--blue)}.btn.d{background:var(--ink)}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px}.seg button{flex:1;border:0;background:none;padding:7px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;color:var(--mute)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cols{display:flex;gap:7px;flex-wrap:wrap}.cols input{width:38px;height:32px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.mini{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45}
+@media(max-width:1150px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Фото → готовий пост</span><span class="badge">Приклад · студія манікюру «Лак»</span></div>
+<main>
+<div>
+<div class="card"><h3><span class="step">1</span>Фото роботи</h3>
+<div class="drop" id="drop">📷 Завантажте фото<br><small>або оберіть приклад нижче</small></div><input type="file" id="file" accept="image/*" hidden>
+<div class="samples" id="samples"></div>
+</div>
+<div class="card"><h3><span class="step">2</span>Що на фото</h3>
+<label class="f">Послуга</label><input type="text" id="svc" value="Манікюр «Френч»">
+<label class="f">Ціна</label><input type="text" id="price" value="650 грн">
+<label class="f">Деталь (необовʼязково)</label><input type="text" id="det" value="Покриття тримається 3–4 тижні">
+<label class="f">Заклик</label><select id="cta"><option>Записатись у Direct</option><option>Запис за посиланням у шапці</option><option>Вільні віконця цього тижня</option></select>
+</div>
+</div>
+<div class="center">
+<canvas id="out" width="1080" height="1350"></canvas>
+<div class="acts"><button class="btn" id="dl">⬇ Завантажити пост</button><button class="btn l" id="dls">⬇ Версія для сторіз</button><button class="btn d" id="cp">Скопіювати підпис</button></div>
+<div class="card" style="width:100%;max-width:520px;margin-top:16px"><h3>Готовий підпис</h3><textarea id="cap"></textarea><p class="mini">Підпис генерується з даних про послугу. Його можна відредагувати перед копіюванням.</p></div>
+</div>
+<div>
+<div class="card"><h3><span class="step">3</span>Шаблон</h3>
+<div class="seg"><button class="on" data-m="lib">Готові</button><button data-m="own">Свій шаблон</button></div>
+<div id="lib" style="margin-top:12px"><div class="tpls" id="tpls"></div></div>
+<div id="own" class="hide" style="margin-top:6px">
+<label class="f">Назва шаблону</label><input type="text" id="oName" value="Мій стиль">
+<label class="f">Розташування тексту</label><select id="oPos"><option value="bottom">Знизу на плашці</option><option value="top">Зверху</option><option value="split">Фото зверху, текст знизу</option><option value="frame">Рамка навколо фото</option></select>
+<label class="f">Кольори: фон · текст · акцент</label><div class="cols"><input type="color" id="oBg" value="#1b1b1f"><input type="color" id="oFg" value="#ffffff"><input type="color" id="oAc" value="#e8b4b8"></div>
+<label class="f">Шрифт заголовка</label><select id="oFont"><option value="Manrope">Сучасний</option><option value="Playfair Display">Елегантний</option><option value="Georgia">Класичний</option></select>
+<label class="f">Затемнення фото</label><input type="range" id="oDim" min="0" max="70" value="25">
+<label class="f">Скруглення кутів</label><input type="range" id="oRad" min="0" max="80" value="36">
+<div class="tg"><span>Показувати ціну</span><button class="sw on" data-k="price"></button></div>
+<div class="tg"><span>Логотип / назва студії</span><button class="sw on" data-k="logo"></button></div>
+<label class="f">Текст логотипа</label><input type="text" id="oLogo" value="LAK studio">
+<button class="btn" style="margin-top:12px;width:100%" id="saveO">Зберегти як шаблон</button>
+<p class="mini">Збережений шаблон зʼявиться серед готових і буде доступний для кожного нового фото.</p>
+</div>
+</div>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const W=1080,H=1350;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function sample(seed,w=600,h=750){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const pals=[['#f3d1cf','#e8a5a8','#fff4ef','#c97f86'],['#d9c8f0','#a98fd8','#f6f0ff','#7a5bc4'],['#f5e6c8','#e6c385','#fffaf0','#b8894a'],['#cfe7e3','#86c3b8','#f2fbf9','#4f9c8f']][seed];
+const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,pals[2]);g.addColorStop(1,pals[0]);x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=0;i<5;i++){x.save();x.translate(w*(.22+i*.14),h*(.48+Math.sin(i)*.06));x.rotate(-.25+i*.12);const r=w*.07;const gg=x.createLinearGradient(-r,-r*2,r,r*2);gg.addColorStop(0,pals[1]);gg.addColorStop(1,pals[3]);x.fillStyle=gg;x.beginPath();x.ellipse(0,0,r,r*2.1,0,0,Math.PI*2);x.fill();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.ellipse(0,-r*1.55,r*.95,r*.55,0,Math.PI,0);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(-r*.35,-r*.2,r*.18,r*1.1,0,0,Math.PI*2);x.fill();x.restore()}
+return c}
+let photo=sample(0);const smp=[0,1,2,3].map(i=>sample(i));
+$('#samples').innerHTML='';smp.forEach((c,i)=>{const t=document.createElement('canvas');t.width=104;t.height=104;t.getContext('2d').drawImage(c,0,(c.height-c.width)/2,c.width,c.width,0,0,104,104);if(!i)t.classList.add('on');t.onclick=()=>{photo=c;$$('.samples canvas').forEach(z=>z.classList.toggle('on',z===t));draw()};$('#samples').appendChild(t)});
+const O={price:true,logo:true};
+const T=[
+{name:'Мінімал',pos:'bottom',bg:'#ffffff',fg:'#1b1b1f',ac:'#c97f86',font:'Manrope',dim:0,rad:0},
+{name:'Ніч',pos:'bottom',bg:'#141418',fg:'#ffffff',ac:'#e8b4b8',font:'Playfair Display',dim:35,rad:40},
+{name:'Пудра',pos:'split',bg:'#f6e8e6',fg:'#3a2a2c',ac:'#c97f86',font:'Playfair Display',dim:0,rad:30},
+{name:'Рамка',pos:'frame',bg:'#f2efe9',fg:'#1b1b1f',ac:'#b8894a',font:'Georgia',dim:0,rad:24},
+{name:'Яскравий',pos:'top',bg:'#3d6bff',fg:'#ffffff',ac:'#ffd166',font:'Manrope',dim:20,rad:0},
+{name:'Сторі-стиль',pos:'bottom',bg:'#0d0f17',fg:'#ffffff',ac:'#7ee0c3',font:'Manrope',dim:45,rad:60}];
+let cur=1;
+function data(){return{svc:$('#svc').value,price:$('#price').value,det:$('#det').value,cta:$('#cta').value,logo:$('#oLogo').value}}
+function cover(x,img,dx,dy,dw,dh){const r=Math.max(dw/img.width,dh/img.height);const w=img.width*r,h=img.height*r;x.drawImage(img,dx+(dw-w)/2,dy+(dh-h)/2,w,h)}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
+function wrap(x,t,a,b,mw,lh){const ws=t.split(' ');let l='',y=b;for(const w of ws){const tt=l?l+' '+w:w;if(x.measureText(tt).width>mw&&l){x.fillText(l,a,y);l=w;y+=lh}else l=tt}x.fillText(l,a,y);return y}
+function render(x,t,d,w=W,h=H){x.clearRect(0,0,w,h);x.fillStyle=t.bg;x.fillRect(0,0,w,h);const s=w/1080,sh=h/1350;
+const f=(z,wt)=>`${wt||700} ${z*s}px "${t.font}", Manrope, sans-serif`;
+let ph,txt;
+if(t.pos==='split'){ph=[0,0,w,h*.66];txt=[60*s,h*.66+70*s]}
+else if(t.pos==='frame'){ph=[60*s,60*s,w-120*s,h*.72];txt=[60*s,h*.72+140*s]}
+else ph=[0,0,w,h];
+x.save();if(t.pos==='frame'||t.pos==='split'){rr(x,ph[0],ph[1],ph[2],ph[3],t.pos==='frame'?t.rad*s:0);x.clip()}cover(x,photo,...ph);
+if(t.dim){x.fillStyle=`rgba(0,0,0,${t.dim/100})`;x.fillRect(...ph)}x.restore();
+x.textBaseline='alphabetic';
+if(t.pos==='bottom'||t.pos==='top'){const bh=360*s,by=t.pos==='bottom'?h-bh-50*s:50*s;x.fillStyle=t.bg;x.globalAlpha=.94;rr(x,50*s,by,w-100*s,bh,t.rad*s);x.fill();x.globalAlpha=1;txt=[100*s,by+110*s]}
+x.fillStyle=t.ac;x.font=f(30,800);x.fillText(d.cta.toUpperCase(),txt[0],txt[1]-40*s);
+x.fillStyle=t.fg;x.font=f(72);let y=wrap(x,d.svc,txt[0],txt[1]+40*s,w-220*s,80*s);
+x.font=f(34,500);x.globalAlpha=.8;if(d.det){y=wrap(x,d.det,txt[0],y+60*s,w-220*s,44*s)}x.globalAlpha=1;
+if(O.price&&d.price){x.font=f(40,800);const pw=x.measureText(d.price).width+56*s;const py=t.pos==='bottom'||t.pos==='top'?(t.pos==='bottom'?h-50*s-360*s-36*s:50*s+360*s-36*s):y+40*s;const px=w-pw-80*s;x.fillStyle=t.ac;rr(x,px,py,pw,72*s,36*s);x.fill();x.fillStyle=t.bg==='#ffffff'?'#fff':t.bg;x.fillText(d.price,px+28*s,py+50*s)}
+if(O.logo&&d.logo){x.font=f(30,800);x.fillStyle=t.pos==='split'||t.pos==='frame'?t.fg:'#fff';x.globalAlpha=.95;const ly=t.pos==='top'?h-60*s:80*s;x.fillText(d.logo,t.pos==='frame'?w-x.measureText(d.logo).width-60*s:60*s,t.pos==='frame'?h-50*s:ly);x.globalAlpha=1}}
+function draw(){render($('#out').getContext('2d'),T[cur],data());caption()}
+function thumbs(){$('#tpls').innerHTML='';T.forEach((t,i)=>{const b=document.createElement('button');b.className='tp'+(i===cur?' on':'');const c=document.createElement('canvas');c.width=216;c.height=270;render(c.getContext('2d'),t,data(),216,270);b.appendChild(c);b.append(t.name);b.onclick=()=>{cur=i;thumbs();draw();load(t)};$('#tpls').appendChild(b)})}
+function own(){return{name:$('#oName').value||'Мій стиль',pos:$('#oPos').value,bg:$('#oBg').value,fg:$('#oFg').value,ac:$('#oAc').value,font:$('#oFont').value,dim:+$('#oDim').value,rad:+$('#oRad').value,own:1}}
+function load(t){$('#oPos').value=t.pos;$('#oBg').value=t.bg;$('#oFg').value=t.fg;$('#oAc').value=t.ac;$('#oFont').value=t.font;$('#oDim').value=t.dim;$('#oRad').value=t.rad}
+function caption(){const d=data();const tag=['#манікюр','#нігті','#манікюрукраїна','#френч','#nailsua','#'+(d.logo||'studio').replace(/\s/g,'').toLowerCase()];
+$('#cap').value=`✨ ${d.svc}${d.price?' — '+d.price:''}\n\n${d.det?d.det+'.\n':''}Акуратно, стерильно і з любовʼю до деталей 💅\n\n📩 ${d.cta}\n\n${tag.join(' ')}`}
+let mode='lib';
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$$('[data-m]').forEach(b=>b.classList.toggle('on',b===m));$('#lib').classList.toggle('hide',mode!=='lib');$('#own').classList.toggle('hide',mode!=='own');if(mode==='own'){load(T[cur]);preview()}else draw()}
+const s=e.target.closest('.sw');if(s){O[s.dataset.k]=!O[s.dataset.k];s.classList.toggle('on',O[s.dataset.k]);mode==='own'?preview():draw()}});
+function preview(){render($('#out').getContext('2d'),own(),data());caption()}
+['oPos','oBg','oFg','oAc','oFont','oDim','oRad','oLogo'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(mode==='own')preview();else{draw();thumbs()}}));
+['svc','price','det','cta'].forEach(id=>$('#'+id).addEventListener('input',()=>{mode==='own'?preview():draw();clearTimeout(window._th);window._th=setTimeout(thumbs,300)}));
+$('#saveO').onclick=()=>{T.push(own());cur=T.length-1;$$('[data-m]')[0].click();thumbs();draw();toast('Шаблон «'+T[cur].name+'» збережено ✓')};
+$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{photo=img;$$('.samples canvas').forEach(z=>z.classList.remove('on'));mode==='own'?preview():draw();thumbs()};img.src=URL.createObjectURL(f)};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.download='post.png';a.href=$('#out').toDataURL('image/png');a.click()};
+$('#dls').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.fillStyle=(mode==='own'?own():T[cur]).bg;x.fillRect(0,0,1080,1920);x.drawImage($('#out'),0,285);const a=document.createElement('a');a.download='story.png';a.href=c.toDataURL('image/png');a.click()};
+$('#cp').onclick=()=>{navigator.clipboard?.writeText($('#cap').value).then(()=>toast('Підпис скопійовано ✓'),()=>toast('Виділіть текст і скопіюйте вручну'))};
+document.fonts?.ready.then(()=>{thumbs();draw()});thumbs();draw();
+</script>
+</body>
+</html>
