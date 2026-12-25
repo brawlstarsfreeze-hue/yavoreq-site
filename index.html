@@ -51,7 +51,7 @@ header.nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 clamp(12p
   <a class="logo" href="#top" aria-label="YAVOREQ — на початок">
     <b>YAVOREQ<i>.</i></b>
   </a>
-  <nav class="menu" aria-label="Розділи"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#process">Як працюємо</a><a href="#portfolio">Портфоліо</a><a href="#faq">Питання</a></nav>
+  <nav class="menu" aria-label="Розділи"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#process">Як працюємо</a><a href="#products">Продукти</a><a href="#portfolio">Портфоліо</a><a href="#faq">Питання</a></nav>
   <a class="btn" href="https://ig.me/m/yavoreq" target="_blank" rel="noopener">Зв'язатися</a>
 </div></header>
 
@@ -218,6 +218,26 @@ dialog::backdrop{background:rgba(10,11,16,.7);backdrop-filter:blur(4px)}
 .dcta{display:flex;gap:12px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 </style>
+<style>
+#products{background:var(--light)}
+.prg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prc{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.prc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(13,15,23,.35)}
+.pvw{position:relative;aspect-ratio:16/10;margin:14px 14px 0;border-radius:18px;overflow:hidden;background:#eef1f8;border:1px solid var(--line)}
+.pvw iframe{position:absolute;left:0;top:0;width:1400px;height:875px;border:0;transform-origin:0 0;pointer-events:none}
+.prc .bd{padding:22px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prc .k{font-size:14px;font-weight:700;color:var(--blue)}
+.prc h3{font-size:24px}
+.prc p{margin:0;color:var(--mute);font-size:16px}
+.prc ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px;line-height:1.6}
+.prc u{margin-top:auto;padding-top:10px;text-decoration:none;font-weight:700;color:var(--ink)}
+@media(max-width:860px){.prg{grid-template-columns:minmax(0,1fr)}}
+.prc.own{background:var(--dark);color:#fff;justify-content:center}.prc.own .bd{justify-content:center;padding:40px}.prc.own p{color:var(--dmute)}.prc.own u{color:#fff;margin-top:14px}
+</style>
+<section id="products"><div class="wrap">
+  <div class="sh rv"><div><div class="kick">Наші продукти</div><h2>Готові рішення YAVOREQ</h2></div><p>Інструменти, які ми розробили для малого бізнесу. Кожен можна відкрити й спробувати прямо зараз, а потім налаштувати під ваш бренд.</p></div>
+  <div class="prg" id="prg"></div>
+</div></section>
 <section id="portfolio"><div class="wrap">
   <div class="sh rv"><div><div class="kick">Портфоліо</div><h2>Наші роботи</h2></div><p>Добірка проєктів студії, яка постійно поповнюється. Натисніть на роботу, щоб подивитися екрани.</p></div>
   <div class="pgrid" id="pgrid"></div>
@@ -278,7 +298,7 @@ footer nav a:hover{color:#fff}
 </div></section>
 <footer><div class="wrap">
   <a class="logo" href="#top"><b>YAVOREQ<i>.</i></b></a>
-  <nav><a href="#services">Послуги</a><a href="#portfolio">Портфоліо</a><a href="#faq">Питання</a><a href="https://www.instagram.com/yavoreq/" target="_blank" rel="noopener">Instagram</a><a href="mailto:yavoreq17@gmail.com">yavoreq17@gmail.com</a></nav>
+  <nav><a href="#services">Послуги</a><a href="#products">Продукти</a><a href="#portfolio">Портфоліо</a><a href="#faq">Питання</a><a href="https://www.instagram.com/yavoreq/" target="_blank" rel="noopener">Instagram</a><a href="mailto:yavoreq17@gmail.com">yavoreq17@gmail.com</a></nav>
   <span>© 2026 YAVOREQ digital studio</span>
 </div></footer>
 
@@ -339,6 +359,16 @@ const STEPS=[['Знайомство','Обговорюємо задачу в Dir
 $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 /* ПОРТФОЛІО — новий проєкт: додайте об'єкт у список і скріншоти в папку img */
+
+const PRODUCTS=[
+ {f:'povernennya',k:'Telegram / Viber-бот',t:'Повернення клієнтів',p:'Бот сам нагадує клієнтам про наступний візит і повертає тих, хто давно не приходив.',l:['Viber, Telegram і SMS — вмикаються окремо','Свої тексти, кнопки й знижки','Звіт: скільки клієнтів повернулось']},
+ {f:'nevykup',k:'Для інтернет-магазинів',t:'Невикуп-контроль',p:'Стежить за ТТН Нової Пошти, нагадує забрати посилку й рахує гроші в дорозі.',l:['Статуси всіх посилок в одному місці','Автонагадування у Viber і Telegram','Щоденний звіт по невикупах']},
+ {f:'vidguky',k:'Для кав\'ярень і сервісів',t:'Розумні відгуки',p:'Гість оцінює візит: на 4–5★ одразу відкривається відгук у Google, а скарги миттєво приходять власнику в Telegram.',l:['Більше відгуків у Google Картах','Скарги й нові відгуки — у вашому Telegram','Відповідь на відгуки Google в один клік']},
+ {f:'foto-post',k:'Для майстрів і салонів',t:'Фото → готовий пост',p:'Фото роботи перетворюється на оформлений пост і сторіз за хвилину.',l:['Готові шаблони і конструктор власного','Автоматичний підпис з хештегами','Завантаження для стрічки й сторіз']},
+ {f:'daty',k:'Сайт + нагадування',t:'Нагадування про дати',p:'Сайт для квітів і тортів з редактором і формою «нагадати про дату» — повторні продажі без реклами.',l:['Усі тексти, кольори й товари редагуються','Клієнт сам лишає важливі дати','Нагадування за кілька днів до події']}];
+$('#prg').innerHTML=PRODUCTS.map(x=>`<a class="prc rv${x.big?' big':''}" href="products/${x.f}.html" target="_blank" rel="noopener"><div class="pvw"><iframe src="products/${x.f}.html" loading="lazy" tabindex="-1" title="${x.t}"></iframe></div><div class="bd"><span class="k">${x.k}</span><h3>${x.t}</h3><p>${x.p}</p>${x.l?'<ul>'+x.l.map(i=>'<li>'+i+'</li>').join('')+'</ul>':''}<u>Спробувати →</u></div></a>`).join('')+`<a class="prc own rv" href="https://ig.me/m/yavoreq" target="_blank" rel="noopener"><div class="bd"><span class="k">Під ваш бізнес</span><h3>Потрібне своє рішення?</h3><p>Налаштуємо будь-який продукт під ваш бренд або розробимо новий інструмент під ваші процеси.</p><u>Написати в Direct →</u></div></a>`;
+function fitPv(){document.querySelectorAll('.pvw').forEach(w=>{const f=w.querySelector('iframe');f.style.transform='scale('+(w.clientWidth/1400)+')'})}
+fitPv();addEventListener('resize',fitPv);
 const CASES=[
  {kind:'CRM / ERP',title:'NeoDrop CRM',cover:'crm-dashboard',short:'Система для дропшипінгу: склад, дропери, замовлення та виплати в одному місці.',
   d:'CRM для дропшипінг-бізнесу з окремими кабінетами для адміністратора і кожного дропера: облік товарів по розмірах, персональні ціни, замовлення з ТТН Нової пошти, заявки на виплату й аналітика прибутку.',
