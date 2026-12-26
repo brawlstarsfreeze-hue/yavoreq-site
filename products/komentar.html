@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коментар → Direct — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Коментар → Direct</span><span class="badge">Приклад даних · магазин одягу «Lumi»</span></div>
+<div class="tabs"><button class="tab on" data-t="dash">Огляд</button><button class="tab" data-t="rules">Тригери і відповіді</button><button class="tab" data-t="posts">Пости</button></div>
+<main>
+<section id="dash">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card"><h3>Коментарі в реальному часі <span class="st ok" id="live">● бот працює</span></h3><div class="feed" id="feed"></div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="card"><h3>Найактивніші пости</h3><div id="top"></div></div>
+   <div class="card"><h3>Спробувати</h3><p class="note" style="margin:0 0 8px">Напишіть коментар, як підписник, і подивіться, що зробить бот.</p><input type="text" id="tryc" placeholder="Наприклад: ціна?"><button class="btn" style="margin-top:8px" id="tryb">Надіслати коментар</button></div>
+  </div>
+ </div>
+</section>
+<section id="rules" class="hide">
+ <div class="set">
+  <div class="card"><h3>Тригери <button class="btn g" id="addr" style="margin-left:auto">+ Тригер</button></h3><div id="rl"></div></div>
+  <div class="card"><h3>Редагування тригера</h3>
+   <label class="f">Назва</label><input type="text" id="rn">
+   <label class="f">Ключові слова (через кому)</label><input type="text" id="rk">
+   <label class="f">Публічна відповідь під коментарем</label><input type="text" id="rp">
+   <label class="f">Повідомлення в Direct</label><textarea id="rd"></textarea>
+   <div class="vars"><button data-v="{імʼя}">{імʼя}</button><button data-v="{товар}">{товар}</button><button data-v="{ціна}">{ціна}</button></div>
+   <label class="f">Кнопка в повідомленні</label><input type="text" id="rb">
+   <div class="tg"><span>Тригер увімкнено</span><button class="sw on" id="ron"></button></div>
+   <button class="btn" style="margin-top:12px" id="rs">Зберегти тригер</button>
+   <div class="ch" style="margin-top:16px"><span class="dot"></span>Так це побачить людина в Direct</div>
+   <div class="phone"><div class="bub" id="rprev"></div></div>
+  </div>
+ </div>
+</section>
+<section id="posts" class="hide">
+ <div class="card"><h3>Пости і рілси, де працює бот</h3>
+  <table><thead><tr><th>Пост</th><th>Товар</th><th>Ціна</th><th>Коментарів</th><th>У Direct</th><th>Активний</th></tr></thead><tbody id="pt"></tbody></table>
+  <p class="note">Бот відповідає на нові коментарі протягом кількох секунд. Для старих постів правило Instagram: відповісти в Direct можна протягом 7 днів після коментаря.</p>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['dash','rules','posts'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t))});
+const POSTS=[{n:'Рілс «Лляна сукня»',p:'Лляна сукня «Мілена»',c:1290,cm:212,dm:198,on:1},{n:'Пост «Новий дроп светрів»',p:'Светр oversize',c:1650,cm:146,dm:131,on:1},{n:'Рілс «Образ на вихідні»',p:'Костюм «Weekend»',c:2300,cm:97,dm:90,on:1},{n:'Каруселька «Сумки»',p:'Сумка шопер',c:890,cm:41,dm:37,on:0}];
+let RULES=[{n:'Ціна',k:'ціна, скільки, вартість, прайс, цена',p:'Надіслали вам у Direct 💌',d:'Привіт, {імʼя}! 👋\n{товар} коштує {ціна} ₴.\nРозміри: S–XL. Доставка Новою поштою 1–2 дні.',b:'Замовити',on:1},{n:'Плюсик',k:'+, хочу, 🔥',p:'Ловіть деталі в Direct ✨',d:'{імʼя}, тримайте деталі про {товар} 👇\nЦіна: {ціна} ₴. Напишіть розмір, і ми відкладемо для вас.',b:'Обрати розмір',on:1},{n:'Розміри',k:'розмір, розміри, сітка',p:'Скинули розмірну сітку в Direct',d:'{імʼя}, ось розмірна сітка на {товар} 📏\nЯкщо сумніваєтесь — напишіть зріст і вагу, підкажемо.',b:'Підібрати розмір',on:1}];
+let cur=0,stat={c:496,dm:456,cl:312,ord:87};
+const names=['Оля','Ірина','Марта','Даша','Юля','Катя','Софія','Аня','Віка','Наталя'];
+const sample=['ціна?','+','скільки коштує?','хочу 🔥','які розміри є?','ціна на сукню','+','вартість?'];
+function kp(){$('#kpis').innerHTML=[['Коментарів оброблено',stat.c,'за 30 днів'],['Повідомлень у Direct',stat.dm,'автоматично'],['Перейшли за кнопкою',stat.cl,Math.round(stat.cl/stat.dm*100)+'% від повідомлень'],['Замовлень з Direct',stat.ord,'≈ '+(stat.ord*1450).toLocaleString('uk')+' ₴'],['Зекономлено часу',Math.round(stat.c*1.5/60)+' год','≈1,5 хв на коментар']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function match(txt){const t=txt.toLowerCase();return RULES.find(r=>r.on&&r.k.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).some(k=>t.includes(k)))}
+function addFeed(name,txt,post){const r=match(txt);const el=document.createElement('div');el.className='fi';const c=['#e4405f','#7c3aed','#3d6bff','#16a34a','#d97706'][name.length%5];
+el.innerHTML=`<div class="av2" style="background:${c}">${name[0]}</div><div class="tx"><b>${name}</b> · «${txt.replace(/</g,'&lt;')}»<small>${post.n}</small>${r?`<small style="color:var(--green)">✓ Відповідь під коментарем + повідомлення в Direct («${r.n}»)</small>`:'<small>Без тригера — бот не відповідає</small>'}</div>`;$('#feed').prepend(el);while($('#feed').children.length>12)$('#feed').lastChild.remove();if(r){stat.c++;stat.dm++;if(Math.random()<.6)stat.cl++;if(Math.random()<.2)stat.ord++;kp()}return r}
+for(let i=0;i<6;i++)addFeed(names[i],sample[i],POSTS[i%3]);
+setInterval(()=>addFeed(names[Math.floor(Math.random()*10)],sample[Math.floor(Math.random()*sample.length)],POSTS[Math.floor(Math.random()*3)]),4500);
+$('#tryb').onclick=()=>{const v=$('#tryc').value.trim();if(!v)return;const r=addFeed('Ви',v,POSTS[0]);toast(r?'Бот відповів і написав у Direct':'Жоден тригер не спрацював');$('#tryc').value=''};
+function topP(){$('#top').innerHTML=POSTS.map(p=>`<div class="row"><div class="nm"><b>${p.n}</b><small>${p.cm} коментарів · ${p.dm} у Direct</small></div><span class="st ${p.on?'ok':'back'}">${p.on?'активний':'вимкнено'}</span></div>`).join('')}
+function pt(){$('#pt').innerHTML=POSTS.map((p,i)=>`<tr><td><b>${p.n}</b></td><td>${p.p}</td><td><input type="number" value="${p.c}" data-i="${i}" class="pc" style="width:90px"></td><td>${p.cm}</td><td>${p.dm}</td><td><button class="sw ${p.on?'on':''}" data-i="${i}"></button></td></tr>`).join('');
+document.querySelectorAll('#pt .sw').forEach(b=>b.onclick=()=>{const p=POSTS[b.dataset.i];p.on=!p.on;b.classList.toggle('on',!!p.on);topP();toast(p.on?'Бот увімкнено для поста':'Бот вимкнено для поста')});
+document.querySelectorAll('#pt .pc').forEach(x=>x.onchange=()=>{POSTS[x.dataset.i].c=+x.value;toast('Ціну оновлено');prev()})}
+function rl(){$('#rl').innerHTML=RULES.map((r,i)=>`<div class="rule" style="${i===cur?'border-color:var(--blue)':''}"><div class="hd2"><b>${r.n}</b><span class="st ${r.on?'ok':'back'}">${r.on?'увімкнено':'вимкнено'}</span><button class="btn g" data-e="${i}">Змінити</button></div>${r.k.split(',').map(k=>`<span class="kw">${k.trim()}</span>`).join('')}</div>`).join('');
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{cur=+b.dataset.e;load();rl()})}
+function load(){const r=RULES[cur];$('#rn').value=r.n;$('#rk').value=r.k;$('#rp').value=r.p;$('#rd').value=r.d;$('#rb').value=r.b;$('#ron').classList.toggle('on',!!r.on);prev()}
+function prev(){const p=POSTS[0];$('#rprev').innerHTML=($('#rd').value.replace(/{імʼя}/g,'Оля').replace(/{товар}/g,p.p).replace(/{ціна}/g,p.c.toLocaleString('uk'))).replace(/</g,'&lt;')+`<div style="margin-top:10px;background:#efefef;border-radius:10px;padding:8px;text-align:center;font-weight:700;color:#3d6bff">${$('#rb').value||'Кнопка'}</div>`}
+['#rd','#rb'].forEach(s=>$(s).oninput=prev);
+document.querySelectorAll('.vars button').forEach(b=>b.onclick=()=>{const ta=$('#rd');const p=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,p)+b.dataset.v+ta.value.slice(p);prev()});
+$('#ron').onclick=()=>$('#ron').classList.toggle('on');
+$('#rs').onclick=()=>{Object.assign(RULES[cur],{n:$('#rn').value,k:$('#rk').value,p:$('#rp').value,d:$('#rd').value,b:$('#rb').value,on:$('#ron').classList.contains('on')?1:0});rl();toast('Тригер збережено')};
+$('#addr').onclick=()=>{RULES.push({n:'Новий тригер',k:'доставка',p:'Відповіли в Direct',d:'{імʼя}, доставляємо Новою поштою 1–2 дні 🚚',b:'Оформити',on:1});cur=RULES.length-1;rl();load()};
+kp();topP();pt();rl();load();
+</script>
+
+<script>
+window.CV={tabs:[['post','Коментар під рілсом'],['dm','Direct'],['own','Власнику']],
+render(ch,scr){
+ const R=(typeof RULES!=='undefined'?RULES:[]),P=(typeof POSTS!=='undefined'?POSTS[0]:{p:'Лляна сукня «Мілена»',c:1290});
+ const fill=t=>t.replace(/{імʼя}/g,'Оля').replace(/{товар}/g,P.p).replace(/{ціна}/g,P.c.toLocaleString('uk'));
+ if(ch==='own'){const c=cvChat(scr,'tgm','Lumi · бот','бот','#2a7ab0','L');c.msg('📊 Звіт за вчора\n\nКоментарів з тригерами: 64\nНадіслано в Direct: 61\nПерейшли за кнопкою: 39\nНаписали розмір / замовили: 12\n\n🔥 Найактивніший: рілс «Лляна сукня»');return}
+ if(ch==='dm'){const c=cvChat(scr,'','lumi.store','Instagram · Direct','linear-gradient(45deg,#f9a825,#e4405f,#8e24aa)','L');scr.querySelector('.body').style.background='#fff';
+  const r=R[0]||{d:'',b:'Замовити'};c.sys('Відповідь на ваш коментар');c.msg(fill(r.d)).then(()=>c.kbd([[r.b||'Замовити',()=>{c.msg(r.b||'Замовити',1);c.msg('Супер! Напишіть, будь ласка, розмір і місто — оформимо замовлення 💛',0,600)}],['Розмірна сітка',()=>{c.msg('Розмірна сітка',1);c.msg('S — 42–44, M — 44–46, L — 46–48, XL — 48–50 📏',0,500)}]]));return}
+ scr.className='scr';
+ scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #eee"><div class="av" style="background:linear-gradient(45deg,#f9a825,#e4405f,#8e24aa);width:30px;height:30px;font-size:12px">L</div><b style="font-size:13px">lumi.store</b></div><div style="height:250px;background:linear-gradient(160deg,#e8d9c5,#c9a98a);display:flex;align-items:center;justify-content:center;color:#5b4632;font-weight:800;font-size:20px;text-align:center">'+P.p+'<br>▶ Reels</div><div style="padding:8px 12px;font-size:13px"><b>lumi.store</b> Новинка! Пишіть «ціна» — надішлемо все в Direct 💌</div><div id="cvCm" style="flex:1;overflow:auto;padding:0 12px;font-size:13px;display:flex;flex-direction:column;gap:6px"></div><div style="display:flex;gap:6px;padding:8px;border-top:1px solid #eee;overflow:hidden"><input id="cvIn" placeholder="Додайте коментар…" value="ціна?" style="flex:1;min-width:0;width:100%;border:1px solid #ddd;border-radius:999px;padding:8px 12px;font:inherit"><button id="cvGo" style="border:0;background:none;color:#0095f6;font-weight:700;cursor:pointer">Надіслати</button></div>';
+ const box=scr.querySelector('#cvCm');
+ scr.querySelector('#cvGo').onclick=()=>{const v=scr.querySelector('#cvIn').value.trim();if(!v)return;box.insertAdjacentHTML('beforeend','<div><b>olya_k</b> '+v.replace(/</g,'&lt;')+'</div>');scr.querySelector('#cvIn').value='';
+  const t=v.toLowerCase();const r=R.find(r=>r.on&&r.k.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).some(k=>t.includes(k)));
+  setTimeout(()=>{box.insertAdjacentHTML('beforeend',r?'<div style="padding-left:14px;color:#444">↳ <b>lumi.store</b> '+r.p+'</div><div style="align-self:center;background:#0095f6;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer" id="cvToDm">📩 Нове повідомлення в Direct</div>':'<div style="color:#999;font-size:12px">Тригер не спрацював — спробуйте «ціна» або «+»</div>');const b=scr.querySelector('#cvToDm');if(b)b.onclick=()=>document.querySelectorAll('#cvTabs button')[1].click()},900)};
+},
+info:`<h2>Як це бачить підписник</h2><p class="sub">Людина пише коментар під рілсом, отримує публічну відповідь і одразу повідомлення в Direct з ціною та кнопкою.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Працює через офіційний API Instagram від Meta для бізнес- або авторського акаунта.</li>
+<li><span class="warn">Правила Instagram:</span> на один коментар можна надіслати лише одне повідомлення. Продовжити розмову можна, коли людина відповість, і протягом 24 годин після її відповіді.</li>
+<li>Відповісти в Direct можна протягом 7 днів після коментаря. Наш бот відповідає за кілька секунд.</li>
+<li>Якщо людина не підписана на вас, повідомлення потрапить у «Запити».</li>
+<li>Для запуску застосунок проходить перевірку Meta. Це робимо ми, займає кілька днів.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати рішення під ваш акаунт.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
