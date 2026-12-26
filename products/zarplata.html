@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зарплата майстрів — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Зарплата майстрів</span><span class="badge">Приклад даних · салон «Мрія», грудень</span></div>
+<div class="tabs"><button class="tab on" data-t="today">Сьогодні</button><button class="tab" data-t="sheet">Відомість за місяць</button><button class="tab" data-t="rules">Умови майстрів</button></div>
+<main>
+<section id="today">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Візити сьогодні</h3><table><thead><tr><th>Час</th><th>Майстер</th><th>Послуга</th><th>Ціна</th><th>Майстру</th></tr></thead><tbody id="vis"></tbody></table></div>
+  <div class="card"><h3>Додати візит</h3>
+   <p class="note" style="margin:0 0 6px">Зазвичай візити підтягуються з вашої системи запису автоматично. Тут — для ручного внесення.</p>
+   <label class="f">Майстер</label><select id="vm"></select>
+   <label class="f">Послуга</label><input type="text" id="vs" value="Манікюр + покриття">
+   <label class="f">Ціна (₴)</label><input type="number" id="vp" value="750">
+   <label class="f">Продаж косметики (₴)</label><input type="number" id="vc" value="0">
+   <p class="note" id="vcalc"></p>
+   <button class="btn" style="margin-top:10px;width:100%;padding:11px" id="vadd">Додати і порахувати</button>
+  </div>
+ </div>
+</section>
+<section id="sheet" class="hide">
+ <div class="card tbl"><h3>Відомість за грудень <button class="btn g" id="csv" style="margin-left:auto">⬇ Завантажити CSV</button></h3>
+  <table><thead><tr><th>Майстер</th><th>Візитів</th><th>Виручка</th><th>Ставка</th><th>% / змін</th><th>Косметика</th><th>Бонус</th><th>Штраф</th><th>Аванс</th><th>До виплати</th></tr></thead><tbody id="sh"></tbody></table>
+  <p class="note">Бонус, штраф і аванс можна змінити прямо в таблиці — сума до виплати перерахується. Кожен майстер бачить свою частину в Telegram.</p></div>
+</section>
+<section id="rules" class="hide">
+ <div class="card"><h3>Умови оплати</h3><div id="rl"></div><button class="btn" style="margin-top:12px" id="rsave">Зберегти умови</button></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['today','sheet','rules'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));if(b.dataset.t==='sheet')sh()});
+let M=[{n:'Оксана',r:'Манікюр',type:'pct',pct:45,shift:0,cos:10,v:96,rev:68400,c:4200,b:500,f:0,a:5000,sh:20},{n:'Ірина',r:'Перукар',type:'pct',pct:40,shift:0,cos:10,v:71,rev:92300,c:6800,b:1000,f:0,a:8000,sh:19},{n:'Марта',r:'Брови/вії',type:'pct',pct:50,shift:0,cos:10,v:84,rev:57100,c:1900,b:0,f:200,a:4000,sh:18},{n:'Софія',r:'Адміністратор',type:'shift',pct:0,shift:700,cos:5,v:0,rev:0,c:2600,b:300,f:0,a:3000,sh:21}];
+let V=[{t:'09:30',m:0,s:'Манікюр + покриття',p:750},{t:'10:00',m:1,s:'Фарбування',p:2800},{t:'11:00',m:2,s:'Ламінування вій',p:900},{t:'12:00',m:0,s:'Нарощення нігтів',p:1100},{t:'13:30',m:1,s:'Стрижка + укладка',p:1200},{t:'15:00',m:2,s:'Брови',p:450}];
+const earn=(m,p)=>m.type==='pct'?Math.round(p*m.pct/100):0;
+const pay=m=>(m.type==='pct'?Math.round(m.rev*m.pct/100):m.shift*m.sh)+Math.round(m.c*m.cos/100)+(+m.b)-(+m.f)-(+m.a);
+const base=m=>m.type==='pct'?Math.round(m.rev*m.pct/100):m.shift*m.sh;
+function kp(){const rev=M.reduce((a,m)=>a+m.rev,0),fot=M.reduce((a,m)=>a+base(m)+Math.round(m.c*m.cos/100)+(+m.b)-(+m.f),0);$('#kpis').innerHTML=[['Виручка за місяць',rev.toLocaleString('uk')+' ₴',''],['Нараховано команді',fot.toLocaleString('uk')+' ₴',Math.round(fot/rev*100)+'% від виручки'],['Ваш дохід після ЗП',(rev-fot).toLocaleString('uk')+' ₴',''],['Візити сьогодні',V.length,V.reduce((a,v)=>a+v.p,0).toLocaleString('uk')+' ₴'],['Час на розрахунок','0 хв','було ~4 год щомісяця']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function vis(){$('#vis').innerHTML=V.map(v=>`<tr><td>${v.t}</td><td><b>${M[v.m].n}</b></td><td>${v.s}</td><td>${v.p.toLocaleString('uk')} ₴</td><td><b style="color:var(--green)">${earn(M[v.m],v.p).toLocaleString('uk')} ₴</b> <small style="color:var(--mute)">${M[v.m].pct}%</small></td></tr>`).join('');kp()}
+$('#vm').innerHTML=M.filter(m=>m.type==='pct').map(m=>`<option value="${M.indexOf(m)}">${m.n} · ${m.r}</option>`).join('');
+function vc(){const m=M[$('#vm').value];const p=+$('#vp').value||0,c=+$('#vc').value||0;$('#vcalc').textContent=`${m.n} отримає ${earn(m,p)} ₴ за послугу (${m.pct}%)`+(c?` + ${Math.round(c*m.cos/100)} ₴ за косметику (${m.cos}%)`:'');}
+['#vm','#vp','#vc'].forEach(s=>$(s).oninput=vc);
+$('#vadd').onclick=()=>{const i=+$('#vm').value,p=+$('#vp').value||0,c=+$('#vc').value||0;const m=M[i];V.push({t:new Date().toTimeString().slice(0,5),m:i,s:$('#vs').value,p});m.rev+=p;m.v++;m.c+=c;vis();toast(`${m.n}: +${earn(m,p)+Math.round(c*m.cos/100)} ₴ · повідомлення в Telegram надіслано`)};
+function sh(){$('#sh').innerHTML=M.map((m,i)=>`<tr><td><b>${m.n}</b><br><small style="color:var(--mute)">${m.r}</small></td><td>${m.v||'—'}</td><td>${m.rev?m.rev.toLocaleString('uk')+' ₴':'—'}</td><td>${m.type==='pct'?m.pct+'%':m.shift+' ₴/зміна'}</td><td>${base(m).toLocaleString('uk')} ₴${m.type==='shift'?`<br><small style="color:var(--mute)">${m.sh} змін</small>`:''}</td><td>${Math.round(m.c*m.cos/100)} ₴</td>
+<td><input type="number" value="${m.b}" data-k="b" data-i="${i}" style="width:80px"></td><td><input type="number" value="${m.f}" data-k="f" data-i="${i}" style="width:80px"></td><td><input type="number" value="${m.a}" data-k="a" data-i="${i}" style="width:84px"></td><td><b style="font-size:15px">${pay(m).toLocaleString('uk')} ₴</b></td></tr>`).join('');
+document.querySelectorAll('#sh input').forEach(x=>x.onchange=()=>{M[x.dataset.i][x.dataset.k]=+x.value||0;sh();kp();toast('Перераховано')})}
+$('#csv').onclick=()=>{const rows=[['Майстер','Візитів','Виручка','Нараховано','Косметика','Бонус','Штраф','Аванс','До виплати']].concat(M.map(m=>[m.n,m.v,m.rev,base(m),Math.round(m.c*m.cos/100),m.b,m.f,m.a,pay(m)]));const blob=new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vidomist-gruden.csv';a.click()};
+function rl(){$('#rl').innerHTML=M.map((m,i)=>`<div class="rule"><div class="hd2"><b>${m.n} · ${m.r}</b><select data-i="${i}" class="rt" style="width:180px"><option value="pct" ${m.type==='pct'?'selected':''}>% від послуг</option><option value="shift" ${m.type==='shift'?'selected':''}>Фікс за зміну</option></select></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div><label class="f">% від послуг</label><input type="number" value="${m.pct}" data-i="${i}" data-k="pct"></div><div><label class="f">За зміну (₴)</label><input type="number" value="${m.shift}" data-i="${i}" data-k="shift"></div><div><label class="f">% з продажу косметики</label><input type="number" value="${m.cos}" data-i="${i}" data-k="cos"></div></div></div>`).join('');
+document.querySelectorAll('#rl input').forEach(x=>x.onchange=()=>{M[x.dataset.i][x.dataset.k]=+x.value||0;vis()});document.querySelectorAll('#rl .rt').forEach(x=>x.onchange=()=>{M[x.dataset.i].type=x.value;vis()})}
+$('#rsave').onclick=()=>toast('Умови збережено — відомість перераховано');
+vis();vc();rl();
+</script>
+
+<script>
+window.CV={tabs:[['m','Майстер (Telegram)'],['o','Власник (Telegram)']],
+render(ch,scr){
+ if(ch==='o'){const c=cvChat(scr,'tgm','Мрія · зарплати','бот','#7c3aed','М');
+  c.msg('📊 Підсумок дня · 26 грудня\n\nВиручка: 7 200 ₴ (6 візитів)\nНараховано майстрам: 3 090 ₴\nВаш дохід: 4 110 ₴\n\nОксана — 835 ₴ · Ірина — 1 600 ₴ · Марта — 675 ₴').then(()=>c.kbd([['Відомість за місяць',()=>{c.msg('Відомість за місяць',1);c.msg('До виплати за грудень:\nОксана — 26 700 ₴\nІрина — 30 600 ₴\nМарта — 24 550 ₴\nСофія — 12 130 ₴\n\nФайл CSV надіслано ⬇',0,500)}]]));return}
+ const c=cvChat(scr,'tgm','Мрія · зарплати','бот','#7c3aed','М');
+ c.msg('Оксано, ваш день 💅\n\nКлієнтів: 2\nПослуги: 1 850 ₴ → ваші 45% = 835 ₴\nКосметика: 0 ₴\n\nЗа грудень уже: 31 700 ₴\nАванс отримано: 5 000 ₴').then(()=>c.kbd([['Деталі по візитах',()=>{c.msg('Деталі по візитах',1);c.msg('09:30 · Манікюр + покриття · 750 ₴ → 338 ₴\n12:00 · Нарощення нігтів · 1 100 ₴ → 495 ₴',0,500)}],['Є помилка',()=>{c.msg('Є помилка',1);c.msg('Напишіть, що не так — власник отримає повідомлення і перевірить 🙏',0,500)}]]));
+},
+info:`<h2>Як це бачить команда</h2><p class="sub">Кожен майстер увечері бачить у Telegram свій заробіток за день і місяць, а власник — підсумок і відомість. Рахувати в Excel більше не потрібно.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна повністю.</span> Це наша власна система, сторонні дозволи не потрібні.</li>
+<li>Візити беремо з вашої системи онлайн-запису (через її API) або майстри вносять їх однією кнопкою.</li>
+<li>Підтримуємо відсоток від послуг, фікс за зміну, відсоток з продажу косметики, бонуси, штрафи й аванси. Умови кожного майстра налаштовуються окремо.</li>
+<li>Telegram-бот безкоштовний: кожен майстер один раз натискає «Старт», і тоді бачить тільки свої дані.</li>
+<li>Відомість завантажується у CSV або Excel для бухгалтера.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати систему під ваш салон.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
