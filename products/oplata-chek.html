@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Оплата + чек автоматично — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Оплата + чек автоматично</span><span class="badge">Приклад даних · свічкова майстерня «Віск»</span></div>
+<div class="tabs"><button class="tab on" data-t="ord">Замовлення</button><button class="tab" data-t="rc">Чеки</button><button class="tab" data-t="set">Налаштування</button></div>
+<main>
+<section id="ord">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Замовлення з Direct і Telegram</h3>
+   <table><thead><tr><th>№</th><th>Клієнт</th><th>Товари</th><th>Сума</th><th>Статус</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="card"><h3>Нове замовлення</h3>
+   <p class="note" style="margin:0 0 6px">Менеджер вносить замовлення з переписки — система сама робить посилання на оплату і чек.</p>
+   <label class="f">Клієнт</label><input type="text" id="cn" value="Дарина">
+   <label class="f">Телефон або нік</label><input type="text" id="cp" value="@darina.home">
+   <label class="f">Товар</label><select id="ci"></select>
+   <label class="f">Кількість</label><input type="number" id="cq" value="2" min="1">
+   <div class="tg"><span>Доставка Новою поштою (+80 ₴)</span><button class="sw on" id="cd"></button></div>
+   <p style="margin-top:10px;font-weight:800;font-size:18px" id="csum"></p>
+   <button class="btn" style="margin-top:10px;width:100%;padding:11px" id="cgo">Створити посилання на оплату</button>
+  </div>
+ </div>
+</section>
+<section id="rc" class="hide">
+ <div class="card tbl"><h3>Фіскальні чеки</h3><table><thead><tr><th>Фіскальний №</th><th>Замовлення</th><th>Сума</th><th>Оплата</th><th>Надіслано клієнту</th><th></th></tr></thead><tbody id="rrows"></tbody></table>
+ <p class="note">Чеки реєструються в податковій через ПРРО автоматично після оплати. Повернення коштів так само створює чек повернення.</p></div>
+</section>
+<section id="set" class="hide">
+ <div class="set">
+  <div class="card"><h3>Підключення</h3>
+   <div class="tg"><span>ПРРО Checkbox · каса «Віск-онлайн»</span><span class="st ok">підключено</span></div>
+   <div class="tg"><span>Еквайринг monobank · посилання на оплату</span><span class="st ok">підключено</span></div>
+   <div class="tg"><span>Відкривати зміну автоматично о 08:00</span><button class="sw on"></button></div>
+   <div class="tg"><span>Закривати зміну і Z-звіт о 23:50</span><button class="sw on"></button></div>
+   <label class="f">Посилання дійсне</label><select><option>24 години</option><option>3 дні</option><option>1 годину</option></select>
+  </div>
+  <div class="card"><h3>Повідомлення клієнту</h3>
+   <div class="tg"><span>Надсилати чек у той самий месенджер</span><button class="sw on"></button></div>
+   <div class="tg"><span>Дублювати на email, якщо вказано</span><button class="sw"></button></div>
+   <div class="tg"><span>Нагадати про оплату через 3 години</span><button class="sw on"></button></div>
+   <label class="f">Текст після оплати</label><textarea id="tx">{імʼя}, дякуємо за оплату {сума} ₴! 🕯
+Ваш чек: {чек}
+Відправимо замовлення сьогодні, ТТН надішлемо окремо.</textarea>
+   <button class="btn" style="margin-top:12px" id="save">Зберегти</button>
+  </div>
+ </div>
+</section>
+</main>
+<div class="modal" id="mod"><div class="mb"><button class="x2" onclick="this.closest('.modal').classList.remove('on')">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['ord','rc','set'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t))});
+document.querySelectorAll('#set .sw').forEach(b=>b.onclick=()=>b.classList.toggle('on'));$('#cd').onclick=()=>{$('#cd').classList.toggle('on');cs()};$('#save').onclick=()=>toast('Збережено');
+const IT=[['Свічка «Лаванда» 200 мл',420],['Свічка «Кава і ваніль» 200 мл',420],['Набір «Затишок» 3 свічки',1150],['Аромадифузор 100 мл',560]];
+$('#ci').innerHTML=IT.map((x,i)=>`<option value="${i}">${x[0]} — ${x[1]} ₴</option>`).join('');
+let n=1042,O=[{id:1041,c:'Марія',it:'Набір «Затишок» ×1',s:1230,st:'chk',f:'3065119427',pay:'Apple Pay',t:'10:12'},{id:1040,c:'Олег',it:'Свічка «Лаванда» ×2',s:920,st:'chk',f:'3065118870',pay:'Картка',t:'09:47'},{id:1039,c:'Аліна',it:'Аромадифузор ×1',s:640,st:'link',t:'09:20'},{id:1038,c:'Катерина',it:'Свічка «Кава і ваніль» ×3',s:1340,st:'chk',f:'3065117302',pay:'Google Pay',t:'08:31'}];
+const STT={link:['Посилання надіслано','wait'],chk:['Оплачено · чек ✓','ok']};
+function kp(){const p=O.filter(o=>o.st==='chk');$('#kpis').innerHTML=[['Оплачено сьогодні',p.length,''],['Сума',p.reduce((a,o)=>a+o.s,0).toLocaleString('uk')+' ₴',''],['Чеків створено',p.length,'автоматично'],['Чекають оплати',O.filter(o=>o.st==='link').length,'нагадаємо через 3 год'],['Оплат без чека',0,'жодної — штрафів не буде']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function rows(){$('#rows').innerHTML=O.map((o,i)=>`<tr><td>#${o.id}</td><td><b>${o.c}</b></td><td>${o.it}</td><td><b>${o.s.toLocaleString('uk')} ₴</b></td><td><span class="st ${STT[o.st][1]}">${STT[o.st][0]}</span></td><td>${o.st==='link'?`<button class="btn" data-p="${i}">Клієнт оплатив</button>`:`<button class="btn g" data-v="${i}">Чек</button>`}</td></tr>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>pay(+b.dataset.p));document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>showR(O[+b.dataset.v]));
+$('#rrows').innerHTML=O.filter(o=>o.st==='chk').map(o=>`<tr><td class="ttn">${o.f}</td><td>#${o.id} · ${o.c}</td><td>${o.s.toLocaleString('uk')} ₴</td><td>${o.pay}</td><td><span class="st ok">✓ ${o.t}</span></td><td><button class="btn g" data-r="${o.id}">Переглянути</button></td></tr>`).join('');
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showR(O.find(o=>o.id==b.dataset.r)));kp()}
+function pay(i){const o=O[i];toast('Оплата пройшла → створюємо чек…');setTimeout(()=>{o.st='chk';o.f=String(3065120000+Math.floor(Math.random()*9000));o.pay=['Apple Pay','Картка','Google Pay'][Math.floor(Math.random()*3)];o.t=new Date().toTimeString().slice(0,5);rows();toast('Чек '+o.f+' зареєстровано і надіслано клієнту')},1200)}
+function showR(o){$('#mbody').innerHTML=`<h3 style="margin-bottom:10px">Фіскальний чек</h3><div class="rcpt">ФОП Коваль О.В.
+Свічкова майстерня «Віск»
+ІД 3214509876
+---------------------------
+${o.it}
+Доставка                 80.00
+---------------------------
+СУМА              ${o.s.toFixed(2)} грн
+Без ПДВ
+Оплата: ${o.pay}
+---------------------------
+ФН чека: ${o.f}
+ФН ПРРО: 4000123456
+${new Date().toLocaleDateString('uk')} ${o.t}
+ФІСКАЛЬНИЙ ЧЕК · Checkbox</div><p class="note">Клієнт отримав цей чек посиланням у месенджер одразу після оплати.</p>`;$('#mod').classList.add('on')}
+function cs(){const it=IT[$('#ci').value];const s=it[1]*Math.max(1,+$('#cq').value||1)+($('#cd').classList.contains('on')?80:0);$('#csum').textContent='До оплати: '+s.toLocaleString('uk')+' ₴';return s}
+['#ci','#cq'].forEach(s=>$(s).oninput=cs);
+$('#cgo').onclick=()=>{const it=IT[$('#ci').value];const s=cs();O.unshift({id:++n,c:$('#cn').value||'Клієнт',it:it[0].split(' 2')[0].split(' 1')[0]+' ×'+$('#cq').value,s,st:'link',t:''});rows();
+$('#mbody').innerHTML=`<h3 style="margin-bottom:6px">Посилання створено ✓</h3><p class="note" style="margin:0 0 10px">Відправте його клієнту — або система надішле сама в той самий чат.</p><div class="rcpt" style="background:#f5f7ff;border-color:#c9d3ff">pay.mbnk.biz/p2_${Math.random().toString(36).slice(2,10)}</div><p class="note">Коли клієнт оплатить, у таблиці з'явиться «Оплачено · чек ✓». Щоб побачити це в демо, натисніть «Клієнт оплатив».</p>`;$('#mod').classList.add('on')};
+cs();rows();
+</script>
+
+<script>
+window.CV={tabs:[['pay','Оплата'],['chk','Чек']],
+render(ch,scr){
+ const rc='<div style="font-family:ui-monospace,monospace;font-size:11.5px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:10px;line-height:1.5;white-space:pre-wrap">ФОП Коваль О.В. · «Віск»\nНабір «Затишок» ×1   1150.00\nДоставка              80.00\n------------------------\nСУМА            1230.00 грн\nОплата: Apple Pay\nФН чека: 3065119427\nФІСКАЛЬНИЙ ЧЕК · Checkbox</div>';
+ if(ch==='chk'){scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div style="flex:1;overflow:auto;padding:18px;background:#f6f6f6"><div style="text-align:center;margin-bottom:12px"><div style="font-size:34px">🧾</div><b style="font-size:16px">Ваш електронний чек</b><div style="font-size:12px;color:#777">відкривається за посиланням з повідомлення</div></div>'+rc+'<div style="margin-top:12px;font-size:12px;color:#666;text-align:center">Чек зареєстровано в податковій. Його можна завантажити або переслати.</div></div>';return}
+ const c=cvChat(scr,'','viskhandmade','Instagram · Direct','#b5835a','В');scr.querySelector('.body').style.background='#fff';
+ c.msg('Марія, ваше замовлення:\nНабір «Затишок» ×1 — 1 150 ₴\nДоставка — 80 ₴\nРазом: 1 230 ₴\n\nОплатити можна за посиланням 👇').then(()=>c.kbd([['💳 Оплатити 1 230 ₴',()=>{c.msg('Оплатити',1);c.sys('Сторінка оплати monobank · Apple Pay');setTimeout(()=>{c.sys('Оплачено ✓');c.msg('Марія, дякуємо за оплату 1 230 ₴! 🕯\nВаш чек: check.checkbox.ua/…\nВідправимо замовлення сьогодні, ТТН надішлемо окремо.',0,600).then(()=>c.kbd([['Відкрити чек',()=>document.querySelectorAll('#cvTabs button')[1].click()]]))},1200)}]]));
+},
+info:`<h2>Як це бачить покупець</h2><p class="sub">Покупець отримує в Direct або Telegram посилання на оплату. Одразу після оплати йому приходить фіскальний чек, а замовлення в таблиці стає «Оплачено».</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Посилання на оплату через еквайринг (monobank або інший банк), чек — через ПРРО Checkbox за офіційним API.</li>
+<li>ФОП II–IV груп і компанії на загальній системі мають видавати фіскальний чек і при оплаті за посиланням. Тут це відбувається автоматично, без ручного введення.</li>
+<li><span class="warn">Потрібно:</span> зареєстрований ПРРО Checkbox з ключем (КЕП) і еквайринг для ФОП. Допоможемо все підключити.</li>
+<li>Зміна відкривається і закривається автоматично, Z-звіт формується сам.</li>
+<li>Instagram: посилання надсилається в той самий діалог, у межах 24 годин після останнього повідомлення клієнта (правило Instagram).</li></ul>
+<div class="note">Усі дані в демо вигадані, фіскальні номери несправжні.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
