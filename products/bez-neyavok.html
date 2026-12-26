@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Без неявок — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Без неявок</span><span class="badge">Приклад даних · студія краси «Glow»</span></div>
+<div class="tabs"><button class="tab on" data-t="day">Розклад</button><button class="tab" data-t="wait">Лист очікування</button><button class="tab" data-t="rules">Правила</button></div>
+<main>
+<section id="day">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card"><h3>Записи на сьогодні <span class="note" style="margin:0 0 0 auto">кнопки справа — те, що робить адміністратор</span></h3><div id="slots"></div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="card"><h3>Що відбувається зараз</h3><div class="log" id="log"></div></div>
+   <div class="card"><h3>Неявки за 6 місяців</h3><div class="bars" id="bars"></div><div class="lg"><span>Неявки, %</span></div><p class="note">Система запущена у квітні.</p></div>
+  </div>
+ </div>
+</section>
+<section id="wait" class="hide">
+ <div class="set">
+  <div class="card"><h3>Лист очікування <button class="btn g" id="addw" style="margin-left:auto">+ Додати</button></h3><div id="wl"></div><p class="note">Коли хтось скасовує запис, вільне вікно автоматично пропонується людям зі списку на ту саму послугу. Хто перший натисне «Забрати», той і записаний.</p></div>
+  <div class="card"><h3>Повернені вікна цього місяця</h3><div id="ret"></div></div>
+ </div>
+</section>
+<section id="rules" class="hide">
+ <div class="set">
+  <div class="card"><h3>Нагадування і підтвердження</h3>
+   <div class="tg"><span>Нагадування за 24 години з кнопкою «Підтверджую»</span><button class="sw on"></button></div>
+   <div class="tg"><span>Нагадування за 2 години</span><button class="sw on"></button></div>
+   <div class="tg"><span>Якщо не підтвердив за 3 години — подзвонити (завдання адміністратору)</span><button class="sw on"></button></div>
+   <label class="f">Канал</label><select><option>Telegram (якщо підписаний), інакше SMS</option><option>Viber, інакше SMS</option><option>Лише SMS</option></select>
+   <label class="f">Текст нагадування</label><textarea id="tx">{імʼя}, нагадуємо: завтра о {час} — {послуга} у «Glow». Підтвердіть, будь ласка 🙏</textarea>
+  </div>
+  <div class="card"><h3>Депозит для дорогих послуг</h3>
+   <div class="tg"><span>Блокувати депозит на картці</span><button class="sw on" id="dep"></button></div>
+   <label class="f">Для послуг від (₴)</label><input type="number" id="from" value="1500">
+   <label class="f">Розмір депозиту (₴)</label><input type="number" id="amt" value="300">
+   <label class="f">Безкоштовне скасування не пізніше ніж за (год)</label><input type="number" id="hrs" value="12">
+   <div class="tg"><span>Новим клієнтам — завжди депозит</span><button class="sw"></button></div>
+   <p class="note" id="dnote"></p>
+   <button class="btn" style="margin-top:12px" id="save">Зберегти правила</button>
+  </div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['day','wait','rules'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t))});
+document.querySelectorAll('.sw:not(#dep)').forEach(b=>b.onclick=()=>b.classList.toggle('on'));$('#dep').onclick=()=>{$('#dep').classList.toggle('on');dn()};
+const ST={ok:['Підтверджено','ok'],wait:['Чекаємо підтвердження','wait'],dep:['Депозит заблоковано','vi'],cancel:['Скасовано → пропонуємо вікно','late'],came:['Прийшла ✓','way'],no:['Неявка · депозит утримано','back'],taken:['Вікно забрала зі списку','ok']};
+let S=[{t:'09:30',n:'Анна К.',s:'Манікюр + покриття',p:750,st:'came'},{t:'11:00',n:'Олена М.',s:'Фарбування AirTouch',p:4200,st:'dep'},{t:'12:30',n:'Ірина П.',s:'Манікюр + покриття',p:750,st:'ok'},{t:'14:00',n:'Марія Л.',s:'Брови + ламінування',p:900,st:'wait'},{t:'15:00',n:'Вікторія С.',s:'Педикюр',p:850,st:'cancel'},{t:'16:30',n:'Дарина Т.',s:'Стрижка + укладка',p:1600,st:'dep'},{t:'18:00',n:'Юлія Б.',s:'Нарощення вій',p:1100,st:'ok'}];
+let W=[{n:'Христина Г.',s:'Педикюр',w:'будь-який день після 14:00'},{n:'Ольга Д.',s:'Манікюр + покриття',w:'сьогодні–завтра'},{n:'Тетяна Р.',s:'Фарбування',w:'вихідні'}];
+let R=[{t:'Пн 15:30',n:'Світлана К.',s:'Манікюр',p:750},{t:'Ср 12:00',n:'Ліля В.',s:'Брови',p:600},{t:'Пт 17:00',n:'Ксенія О.',s:'Стрижка',p:900}];
+let saved=4250;
+function log(m){const e=document.createElement('div');e.className='lgi';e.innerHTML=m+'<small>щойно</small>';$('#log').prepend(e)}
+function kp(){const conf=S.filter(x=>['ok','dep','came','taken'].includes(x.st)).length;$('#kpis').innerHTML=[['Записів сьогодні',S.length,''],['Підтверджено',Math.round(conf/S.length*100)+'%',conf+' з '+S.length],['Депозитів заблоковано',S.filter(x=>x.st==='dep').length+' · '+S.filter(x=>x.st==='dep').length*300+' ₴','не списано, лише заблоковано'],['Неявки',  '3%','було 14% до запуску'],['Врятовано цього місяця',saved.toLocaleString('uk')+' ₴','вікна зі списку очікування']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function sl(){$('#slots').innerHTML=S.map((x,i)=>{const s=ST[x.st];let b='';
+if(['ok','dep'].includes(x.st))b=`<button class="btn gr" data-a="came" data-i="${i}">Прийшла</button><button class="btn r" data-a="no" data-i="${i}">Неявка</button>`;
+if(x.st==='wait')b=`<button class="btn g" data-a="remind" data-i="${i}">Нагадати ще раз</button>`;
+if(x.st==='cancel')b=`<button class="btn k" data-a="offer" data-i="${i}">Запропонувати листу</button>`;
+return `<div class="slot"><time>${x.t}</time><div><b>${x.n}</b> · ${x.s}<br><small style="color:var(--mute)">${x.p.toLocaleString('uk')} ₴</small> <span class="st ${s[1]}">${s[0]}</span></div><div class="btns">${b}</div></div>`}).join('');
+document.querySelectorAll('#slots [data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,+b.dataset.i));kp()}
+function act(a,i){const x=S[i];
+if(a==='came'){const d=x.st==='dep';x.st='came';log(`<b>${x.n}</b> прийшла.${d?' Депозит розблоковано — гроші залишились у клієнтки.':''}`);toast('Візит відмічено')}
+if(a==='no'){const d=x.st==='dep';x.st='no';log(`<b>${x.n}</b> не прийшла.${d?' Депозит 300 ₴ утримано на ваш рахунок.':' Депозиту не було — додали позначку в картку клієнта.'}`);toast(d?'Депозит утримано':'Неявку записано')}
+if(a==='remind'){x.st='ok';log(`<b>${x.n}</b> отримала повторне нагадування і натиснула «Підтверджую».`);toast('Клієнтка підтвердила')}
+if(a==='offer'){const w=W.find(w=>w.s.split(' ')[0]===x.s.split(' ')[0])||W[0];log(`Вікно ${x.t} (${x.s}) надіслано ${W.length} людям зі списку очікування…`);toast('Пропозицію надіслано');setTimeout(()=>{x.st='taken';x.n=w.n+' (зі списку)';W=W.filter(z=>z!==w);R.unshift({t:'Сьогодні '+x.t,n:w.n,s:x.s,p:x.p});saved+=x.p;log(`<b>${w.n}</b> забрала вікно ${x.t} за 4 хвилини.`);sl();wl();rt()},1800)}
+sl()}
+function wl(){$('#wl').innerHTML=W.length?W.map((w,i)=>`<div class="row"><div class="nm"><b>${w.n}</b><small>${w.s} · ${w.w}</small></div><button class="btn r" data-d="${i}">Прибрати</button></div>`).join(''):'<p class="note">Список порожній</p>';document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{W.splice(+b.dataset.d,1);wl()})}
+function rt(){$('#ret').innerHTML=R.map(r=>`<div class="row"><div class="nm"><b>${r.t} · ${r.s}</b><small>${r.n}</small></div><b style="color:var(--green)">+${r.p.toLocaleString('uk')} ₴</b></div>`).join('')}
+$('#addw').onclick=()=>{W.push({n:'Нова клієнтка',s:'Манікюр + покриття',w:'будь-коли'});wl();toast('Додано в лист очікування')};
+function dn(){$('#dnote').textContent=$('#dep').classList.contains('on')?`Клієнт на послугу від ${$('#from').value} ₴ отримає посилання: на картці заблокується ${$('#amt').value} ₴. Прийшов — блокування знімається. Скасував пізніше ніж за ${$('#hrs').value} год або не прийшов — депозит утримується.`:'Депозит вимкнено: лише нагадування і підтвердження.'}
+['#from','#amt','#hrs'].forEach(s=>$(s).oninput=dn);$('#save').onclick=()=>toast('Правила збережено');
+const mo=[['Лис',14],['Гру',15],['Січ',13],['Лют',12],['Бер',14],['Кві',6],['Тра',4],['Чер',3]];$('#bars').innerHTML=mo.map(m=>`<div class="bar"><u style="height:${m[1]*7}px;${m[1]>10?'background:#fca5a5':''}"></u><em>${m[0]}</em></div>`).join('');
+log('<b>Ірина П.</b> натиснула «Підтверджую» на нагадування за 24 год.');log('<b>Олена М.</b> заблокувала депозит 300 ₴ на фарбування.');log('<b>Вікторія С.</b> скасувала педикюр на 15:00 — вікно можна віддати листу очікування.');
+sl();wl();rt();dn();
+</script>
+
+<script>
+window.CV={tabs:[['rem','Нагадування'],['dep','Депозит'],['wl','Лист очікування']],
+render(ch,scr){
+ if(ch==='dep'){const c=cvChat(scr,'tgm','Glow · запис','бот','#c2185b','G');
+  c.msg('Ви записані на фарбування AirTouch, п’ятниця 11:00 (4 200 ₴) 💇‍♀️\n\nДля дорогих послуг ми блокуємо 300 ₴ на картці. Гроші не списуються: блокування зніметься, щойно ви прийдете.\nБезкоштовно скасувати можна до 12 годин до візиту.').then(()=>c.kbd([['💳 Заблокувати 300 ₴',()=>{c.msg('Заблокувати 300 ₴',1);c.sys('Відкривається сторінка оплати monobank · Apple Pay / Google Pay / картка');setTimeout(()=>c.msg('✅ 300 ₴ заблоковано. Запис підтверджено!\nЧекаємо вас у п’ятницю об 11:00.',0,0),1300)}],['Перенести запис',()=>{c.msg('Перенести запис',1);c.msg('Оберіть інший час: ПТ 15:00 · СБ 10:00 · СБ 13:30',0,500)}]]));return}
+ if(ch==='wl'){const c=cvChat(scr,'tgm','Glow · запис','бот','#c2185b','G');
+  c.msg('Христино, звільнилось вікно на педикюр сьогодні о 15:00 ✨\nВи були в листі очікування — хочете забрати?').then(()=>c.kbd([['Забрати 15:00',()=>{c.msg('Забрати 15:00',1);c.msg('Готово! Ви записані сьогодні на 15:00 💅\nАдреса: вул. Січових Стрільців, 12',0,600)}],['Не цього разу',()=>{c.msg('Не цього разу',1);c.msg('Добре, повідомимо про наступне вікно 🙌',0,400)}]]));return}
+ const c=cvChat(scr,'tgm','Glow · запис','бот','#c2185b','G');
+ c.msg('Ірино, нагадуємо: завтра о 12:30 — манікюр з покриттям у «Glow» 💅\nПідтвердіть, будь ласка 🙏').then(()=>c.kbd([['✅ Підтверджую',()=>{c.msg('Підтверджую',1);c.msg('Дякуємо! Чекаємо вас завтра о 12:30 💛\nЗа 2 години ще нагадаємо.',0,500)}],['Перенести',()=>{c.msg('Перенести',1);c.msg('Оберіть зручний час: ЧТ 15:00 · ПТ 11:00 · ПТ 17:30',0,500)}],['Скасувати',()=>{c.msg('Скасувати',1);c.msg('Запис скасовано. Дякуємо, що попередили! Звільнене вікно отримає інший клієнт.',0,500).then(()=>c.sys('Адміністратор отримав сповіщення, вікно пішло листу очікування'))}]]));
+},
+info:`<h2>Як це бачить клієнт</h2><p class="sub">Клієнт отримує нагадування з кнопками. На дорогу послугу він блокує невеликий депозит, а звільнені вікна автоматично йдуть людям зі списку очікування.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Записи беремо з вашої системи онлайн-запису або з нашого простого розкладу.</li>
+<li><span class="ok">Депозит</span> — через еквайринг monobank з блокуванням коштів (hold). Гроші блокуються на картці клієнта, а не списуються. Утримати їх можна тільки при неявці, а коли клієнт прийшов, блокування знімається.</li>
+<li><span class="warn">Потрібно:</span> еквайринг monobank для ФОП і чіткі правила скасування, які клієнт бачить до оплати.</li>
+<li>Telegram — безкоштовно, якщо клієнт підписався на бота при записі. SMS — на будь-який номер, платно за повідомлення.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати рішення під ваш заклад.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
