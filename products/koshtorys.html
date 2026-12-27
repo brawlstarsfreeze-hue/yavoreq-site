@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кошторис за 2 хвилини — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Кошторис за 2 хвилини</span><span class="badge">Приклад даних · «Клімат Майстер», монтаж кондиціонерів</span></div>
+<div class="tabs"><button class="tab on" data-t="new">Новий кошторис</button><button class="tab" data-t="list">Мої кошториси</button><button class="tab" data-t="price">Прайс</button></div>
+<main>
+<section id="new">
+ <div class="grid">
+  <div class="card"><h3>Роботи й матеріали</h3>
+   <div class="set"><div><label class="f">Клієнт</label><input type="text" id="cl" value="Андрій Коваль"></div><div><label class="f">Обʼєкт</label><input type="text" id="ob" value="Квартира, вул. Наукова 12, кв. 48"></div></div>
+   <table style="margin-top:12px"><thead><tr><th>Позиція</th><th>К-сть</th><th>Ціна</th><th>Сума</th><th></th></tr></thead><tbody id="it"></tbody></table>
+   <div class="set" style="margin-top:10px;align-items:end"><div><label class="f">Додати з прайсу</label><select id="add"></select></div><div><button class="btn" id="addb" style="padding:10px 14px">+ Додати позицію</button></div></div>
+   <div class="set"><div><label class="f">Знижка, %</label><input type="number" id="ds" value="5" min="0" max="50"></div><div><label class="f">Термін виконання, днів</label><input type="number" id="dd" value="1" min="1"></div></div>
+  </div>
+  <div class="card"><h3>Підсумок</h3>
+   <div class="tg"><span>Роботи</span><b id="sw"></b></div><div class="tg"><span>Матеріали</span><b id="sm"></b></div><div class="tg"><span>Знижка</span><b id="sd"></b></div>
+   <div class="tg" style="border:0"><span style="font-weight:800">Разом</span><b id="st" style="font-size:22px"></b></div>
+   <button class="btn" style="width:100%;padding:12px;margin-top:8px" id="mk">Створити пропозицію</button>
+   <p class="note">Клієнт отримає гарну пропозицію з вашим логотипом: посилання й PDF. Ви побачите, коли він її відкрив і погодив.</p>
+  </div>
+ </div>
+</section>
+<section id="list" class="hide"><div class="card tbl"><h3>Мої кошториси</h3><table><thead><tr><th>№</th><th>Клієнт</th><th>Обʼєкт</th><th>Сума</th><th>Статус</th><th></th></tr></thead><tbody id="ls"></tbody></table></div></section>
+<section id="price" class="hide"><div class="card tbl"><h3>Прайс <span class="note" style="margin:0;font-weight:500">Ціни можна змінити — нові кошториси рахуватимуться за ними</span></h3><table><thead><tr><th>Позиція</th><th>Тип</th><th>Одиниця</th><th>Ціна, ₴</th></tr></thead><tbody id="pr"></tbody></table></div></section>
+</main>
+<div class="modal" id="md"><div class="mb" style="width:620px"><button class="x2" onclick="document.getElementById('md').classList.remove('on')">✕</button><div id="printarea"></div>
+ <div class="btns" style="margin-top:14px"><button class="btn" id="send">Надіслати клієнту в Viber / Telegram</button><button class="btn g" id="pdf">⬇ PDF</button><button class="btn g" id="cp">Скопіювати посилання</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2300)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['new','list','price'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+let PR=[{n:'Монтаж кондиціонера до 3,5 кВт',t:'Робота',u:'шт',p:4500},{n:'Монтаж кондиціонера 5–7 кВт',t:'Робота',u:'шт',p:6200},{n:'Додаткова траса',t:'Робота',u:'м',p:450},{n:'Штроблення стіни',t:'Робота',u:'м',p:350},{n:'Демонтаж старого кондиціонера',t:'Робота',u:'шт',p:1200},{n:'Мідна траса 1/4 + 3/8',t:'Матеріал',u:'м',p:520},{n:'Кронштейни для зовнішнього блока',t:'Матеріал',u:'компл',p:650},{n:'Дренажний насос',t:'Матеріал',u:'шт',p:2300},{n:'Кабельний канал',t:'Матеріал',u:'м',p:90}];
+let IT=[{i:0,q:1},{i:2,q:3},{i:5,q:3},{i:6,q:1},{i:8,q:2}];
+let KP=[{no:'К-1042',c:'Олена Мельник',o:'Офіс, вул. Городоцька 45',s:18400,st:'ok'},{no:'К-1041',c:'Ігор Савчук',o:'Будинок, Брюховичі',s:31250,st:'seen'},{no:'К-1040',c:'Марта Гнатів',o:'Квартира, вул. Стрийська 70',s:7690,st:'sent'},{no:'К-1039',c:'ТОВ «Пекарня №1»',o:'Цех',s:46800,st:'ok'}];
+let no=1043;window.LAST=null;
+const fmt=n=>n.toLocaleString('uk')+' ₴';
+function calc(){let w=0,m=0;IT.forEach(x=>{const p=PR[x.i];(p.t==='Робота'?w+=p.p*x.q:m+=p.p*x.q)});const d=Math.round((w+m)*(+$('#ds').value||0)/100);return {w,m,d,t:w+m-d}}
+function it(){$('#it').innerHTML=IT.map((x,k)=>{const p=PR[x.i];return `<tr><td><b>${p.n}</b><br><small style="color:var(--mute)">${p.t}</small></td><td><input type="number" min="1" value="${x.q}" data-k="${k}" style="width:70px"> ${p.u}</td><td>${fmt(p.p)}</td><td><b>${fmt(p.p*x.q)}</b></td><td><button class="btn r" data-del="${k}">✕</button></td></tr>`}).join('');
+document.querySelectorAll('#it input').forEach(x=>x.onchange=()=>{IT[x.dataset.k].q=Math.max(1,+x.value||1);render()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{IT.splice(b.dataset.del,1);render()});
+const c=calc();$('#sw').textContent=fmt(c.w);$('#sm').textContent=fmt(c.m);$('#sd').textContent='−'+fmt(c.d);$('#st').textContent=fmt(c.t)}
+function sel(){$('#add').innerHTML=PR.map((p,i)=>`<option value="${i}">${p.n} — ${fmt(p.p)}/${p.u}</option>`).join('')}
+const SN={ok:['ok','Погоджено ✓'],seen:['wait','Переглянуто'],sent:['way','Надіслано'],draft:['back','Чернетка']};
+function ls(){$('#ls').innerHTML=KP.map(k=>`<tr><td class="ttn">${k.no}</td><td><b>${k.c}</b></td><td>${k.o}</td><td><b>${fmt(k.s)}</b></td><td><span class="st ${SN[k.st][0]}">${SN[k.st][1]}</span></td><td>${k.st==='sent'?'<button class="btn g" onclick="toast(\'Нагадування клієнту надіслано\')">Нагадати</button>':''}</td></tr>`).join('')}
+function pr(){$('#pr').innerHTML=PR.map((p,i)=>`<tr><td><b>${p.n}</b></td><td>${p.t}</td><td>${p.u}</td><td><input type="number" value="${p.p}" data-i="${i}" style="width:100px"></td></tr>`).join('');document.querySelectorAll('#pr input').forEach(x=>x.onchange=()=>{PR[x.dataset.i].p=+x.value||0;toast('Ціну оновлено');sel();it()})}
+function doc(k){const c=calc();return `<div class="doc"><div class="dh"><div><div style="font-weight:800;font-size:18px">❄️ Клімат Майстер</div><small style="color:var(--mute)">Монтаж і обслуговування кондиціонерів · Львів</small></div><div style="text-align:right"><b>Комерційна пропозиція ${k}</b><br><small style="color:var(--mute)">${new Date().toLocaleDateString('uk')}</small></div></div>
+<p style="margin-bottom:8px">Клієнт: <b>${$('#cl').value}</b><br>Обʼєкт: ${$('#ob').value}</p>
+<table><thead><tr><th>Позиція</th><th>К-сть</th><th>Сума</th></tr></thead><tbody>${IT.map(x=>{const p=PR[x.i];return `<tr><td>${p.n}</td><td>${x.q} ${p.u}</td><td>${fmt(p.p*x.q)}</td></tr>`}).join('')}</tbody></table>
+<div style="text-align:right;margin-top:10px">Знижка: −${fmt(c.d)}<br><b style="font-size:20px">Разом: ${fmt(c.t)}</b></div>
+<p class="note">Термін виконання: ${$('#dd').value} дн. · Гарантія на монтаж 24 місяці · Пропозиція дійсна 14 днів</p></div>`}
+$('#addb').onclick=()=>{IT.push({i:+$('#add').value,q:1});render()};$('#ds').oninput=it;
+$('#mk').onclick=()=>{const k='К-'+no;window.LAST={no:k,c:$('#cl').value,o:$('#ob').value,s:calc().t,st:'draft'};$('#printarea').innerHTML=doc(k);$('#md').classList.add('on')};
+$('#send').onclick=()=>{if(!window.LAST)return;if(!KP.find(k=>k.no===window.LAST.no)){window.LAST.st='sent';KP.unshift(window.LAST);no++}$('#md').classList.remove('on');toast('Пропозицію '+window.LAST.no+' надіслано клієнту');render()};
+$('#pdf').onclick=()=>window.print();$('#cp').onclick=()=>{try{navigator.clipboard.writeText('https://klimat-master.com.ua/kp/'+(window.LAST?window.LAST.no:''))}catch(e){}toast('Посилання скопійовано')};
+function render(){it();ls()}
+sel();pr();render();
+</script>
+<script>
+window.CV={tabs:[['kp','Клієнт відкриває пропозицію'],['tg','Майстру (Telegram)']],
+render(ch,scr){
+ const L=(typeof KP!=='undefined'&&window.LAST&&KP.includes(window.LAST))?window.LAST:{no:'К-1043',c:'Андрій Коваль',s:(typeof calc==='function'?calc().t:9862)};
+ const it=(typeof IT!=='undefined'?IT.map(x=>[PR[x.i].n,x.q+' '+PR[x.i].u,PR[x.i].p*x.q]):[['Монтаж кондиціонера до 3,5 кВт','1 шт',4500]]);
+ if(ch==='tg'){const c=cvChat(scr,'tgm','Клімат Майстер · CRM','бот','#0891b2','К');c.msg('👀 '+L.c+' відкрив пропозицію '+L.no+' ('+L.s.toLocaleString('uk')+' ₴)');c.msg('✅ '+L.c+' погодив пропозицію '+L.no+'!\nБажана дата монтажу: 3 січня\nТелефон: +380 67 *** ** 48',0,1200).then(()=>c.kbd([['Подзвонити клієнту',()=>{c.msg('Подзвонити клієнту',1)}],['Записати в календар',()=>{c.msg('Записати в календар',1);c.msg('📅 Монтаж 3 січня о 10:00 записано.',0,500)}]]));return}
+ const done=(t,col)=>{scr.querySelector('.pc').innerHTML=`<div style="text-align:center;padding-top:60px"><div style="font-size:46px">${t[0]}</div><h4>${t[1]}</h4><p style="color:#5d6478">${t[2]}</p></div>`;if(typeof KP!=='undefined'){const k=KP.find(k=>k.no===L.no);if(k&&col){k.st=col;if(typeof render==='function')render()}}};
+ scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div style="padding:8px 14px;border-bottom:1px solid #eee;font-size:11px;color:#888">🔒 klimat-master.com.ua/kp/'+L.no+'</div><div class="pc"><div style="font-weight:800;font-size:15px">❄️ Клімат Майстер</div><div style="font-size:11px;color:#5d6478">Комерційна пропозиція '+L.no+'</div><h4 style="margin-top:10px">Вітаємо, '+L.c.split(' ')[0]+'!</h4><div style="font-size:12px;color:#5d6478">Ось розрахунок робіт для вашого обʼєкта:</div>'+it.map(x=>`<div class="pcard" style="display:flex;gap:8px;margin:6px 0"><span style="flex:1">${x[0]}<br><small style="color:#5d6478">${x[1]}</small></span><b>${x[2].toLocaleString('uk')} ₴</b></div>`).join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin:8px 0">Разом: '+L.s.toLocaleString('uk')+' ₴</div><div style="font-size:11px;color:#5d6478">Гарантія 24 місяці · дійсна 14 днів</div><label>Бажана дата монтажу</label><input type="text" value="3 січня"><button class="pb" id="ok">✅ Погоджую</button><button class="pb l" id="q">Є питання — зателефонуйте</button><button class="pb l" id="pd" style="background:#f4f6fb;color:#0d0f17">⬇ Завантажити PDF</button></div></div>';
+ scr.querySelector('#ok').onclick=()=>done(['✅','Дякуємо! Пропозицію погоджено','Майстер уже отримав сповіщення й зателефонує, щоб підтвердити час.'],'ok');
+ scr.querySelector('#q').onclick=()=>done(['📞','Майстер зателефонує','Ми отримали ваш запит і передзвонимо протягом години.'],'seen');
+ scr.querySelector('#pd').onclick=()=>{scr.querySelector('#pd').textContent='✓ PDF завантажено'}},
+info:`<h2>Як це бачить клієнт</h2><p class="sub">Клієнт отримує посилання на гарну пропозицію, переглядає її з телефону й погоджує однією кнопкою. Майстер одразу бачить, що пропозицію відкрили й погодили.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна повністю.</span> Програма наша, працює в браузері на телефоні й комп'ютері. PDF і сторінку пропозиції генеруємо самі.</li>
+<li>Прайс, логотип і умови (гарантія, термін дії) налаштовуються під ваш бізнес.</li>
+<li>Пропозицію можна надіслати посиланням у Viber, Telegram, Instagram чи email. Сповіщення майстру в Telegram — безкоштовно.</li>
+<li>За потреби підключаємо оплату авансу карткою за посиланням (еквайринг monobank).</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати програму під ваш бізнес.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
