@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Склад і залишки — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Склад і залишки</span><span class="badge">Приклад даних · магазин косметики «Сяйво»</span></div>
+<div class="tabs"><button class="tab on" data-t="stock">Залишки</button><button class="tab" data-t="moves">Рух товару</button><button class="tab" data-t="orders">Замовлення постачальникам</button><button class="tab" data-t="inv">Інвентаризація</button></div>
+<main>
+<section id="stock">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Товари на складі</h3>
+   <div class="flt" id="flt"><button class="chip on" data-f="all">Усі</button><button class="chip" data-f="low">Закінчуються</button><button class="chip" data-f="ok">У нормі</button></div>
+   <table><thead><tr><th>Товар</th><th>Штрихкод</th><th>Залишок</th><th>Мінімум</th><th>Продаж/день</th><th>Вистачить</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="card"><h3>📷 Сканер</h3>
+   <p class="note" style="margin:0 0 6px">На телефоні це камера: навели на штрихкод — товар знайдено. Тут можна ввести код вручну або натиснути «Сканувати».</p>
+   <label class="f">Операція</label>
+   <div class="flt" id="op"><button class="chip on" data-o="sale">Продаж</button><button class="chip" data-o="in">Прихід</button><button class="chip" data-o="off">Списання</button></div>
+   <label class="f">Штрихкод</label><input type="text" id="bc" placeholder="наприклад 4820001230017">
+   <label class="f">Кількість</label><input type="number" id="qty" value="1" min="1">
+   <div class="btns" style="margin-top:10px"><button class="btn" id="go">Провести</button><button class="btn g" id="rnd">📷 Сканувати (демо)</button></div>
+   <div id="found" class="note"></div>
+  </div>
+ </div>
+</section>
+<section id="moves" class="hide"><div class="card tbl"><h3>Рух товару за сьогодні</h3><table><thead><tr><th>Час</th><th>Операція</th><th>Товар</th><th>К-сть</th><th>Хто</th></tr></thead><tbody id="mv"></tbody></table></div></section>
+<section id="orders" class="hide">
+ <div class="card"><h3>Автозамовлення постачальникам</h3>
+  <p class="note" style="margin:0 0 10px">Система сама збирає список товарів, яких менше за мінімум, і пропонує кількість на 2 тижні продажів. Ви перевіряєте й надсилаєте одним натиском.</p>
+  <div id="ord"></div></div>
+</section>
+<section id="inv" class="hide">
+ <div class="grid">
+  <div class="card tbl"><h3>Інвентаризація · полиця «Догляд за обличчям»</h3><table><thead><tr><th>Товар</th><th>За системою</th><th>Пораховано</th><th>Різниця</th></tr></thead><tbody id="iv"></tbody></table>
+   <button class="btn" style="margin-top:12px" id="ivsave">Завершити й оновити залишки</button></div>
+  <div class="card"><h3>Як це відбувається</h3><p class="note" style="margin:0">Працівник іде вздовж полиці й сканує кожну одиницю телефоном. Система сама рахує кількість і показує розбіжності. Немає паперових списків і перерахунків у Excel.</p><div class="ok2" id="ivst">Відскановано 0 з 6 позицій</div></div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2300)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['stock','moves','orders','inv'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+let P=[{n:'Сироватка з вітаміном C 30 мл',bc:'4820001230017',q:4,min:6,d:1.2,pr:420,sup:'Beauty Distribution'},{n:'Крем зволожувальний 50 мл',bc:'4820001230024',q:18,min:8,d:1.5,pr:360,sup:'Beauty Distribution'},{n:'Тонік з AHA/BHA 200 мл',bc:'4820001230031',q:2,min:5,d:0.8,pr:310,sup:'Cosmo Opt'},{n:'Пінка для вмивання 150 мл',bc:'4820001230048',q:23,min:10,d:2.1,pr:280,sup:'Cosmo Opt'},{n:'Патчі під очі 60 шт',bc:'4820001230055',q:7,min:6,d:1.0,pr:390,sup:'Korea Line'},{n:'Сонцезахисний крем SPF 50',bc:'4820001230062',q:3,min:8,d:1.8,pr:450,sup:'Korea Line'},{n:'Бальзам для губ',bc:'4820001230079',q:41,min:15,d:3.2,pr:120,sup:'Cosmo Opt'},{n:'Маска для волосся 250 мл',bc:'4820001230086',q:11,min:5,d:0.6,pr:340,sup:'Beauty Distribution'}];
+let MV=[['09:12','Прихід','Пінка для вмивання 150 мл',12,'Оля'],['10:05','Продаж','Бальзам для губ',2,'Оля'],['11:40','Продаж','Сироватка з вітаміном C 30 мл',1,'Каса'],['12:18','Списання','Тонік з AHA/BHA 200 мл',1,'Оля · пошкоджена упаковка'],['13:02','Продаж','Сонцезахисний крем SPF 50',2,'Instagram']];
+let F='all',OP='sale',sent={};
+const low=p=>p.q<p.min;
+function kp(){const val=P.reduce((a,p)=>a+p.q*p.pr,0),l=P.filter(low).length,sold=MV.filter(m=>m[1]==='Продаж').reduce((a,m)=>a+m[3],0);
+$('#kpis').innerHTML=[['Позицій на складі',P.length,''],['Закінчуються',l,'<span style="color:var(--red)">потрібне замовлення</span>'],['Вартість складу',val.toLocaleString('uk')+' ₴','за роздрібною ціною'],['Продано сьогодні',sold+' шт',''],['Інвентаризація','15 хв','було ~4 год']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function tb(){$('#tb').innerHTML=P.filter(p=>F==='all'||(F==='low'?low(p):!low(p))).map(p=>{const days=Math.floor(p.q/p.d);return `<tr><td><b>${p.n}</b></td><td class="ttn">${p.bc}</td><td><b>${p.q}</b></td><td>${p.min}</td><td>${p.d}</td><td>${days} дн.</td><td>${low(p)?'<span class="st late">Закінчується</span>':days<10?'<span class="st wait">Скоро</span>':'<span class="st ok">У нормі</span>'}</td></tr>`}).join('')}
+function mv(){$('#mv').innerHTML=MV.slice().reverse().map(m=>`<tr><td>${m[0]}</td><td><span class="st ${m[1]==='Прихід'?'ok':m[1]==='Продаж'?'way':'late'}">${m[1]}</span></td><td>${m[2]}</td><td><b>${m[1]==='Прихід'?'+':'−'}${m[3]}</b></td><td>${m[4]}</td></tr>`).join('')}
+function ord(){const g={};P.filter(low).forEach(p=>{(g[p.sup]=g[p.sup]||[]).push(p)});const ks=Object.keys(g);
+$('#ord').innerHTML=ks.length?ks.map(s=>`<div class="rule"><div class="hd2"><b>${s}</b>${sent[s]?'<span class="st ok">Надіслано в Telegram ✓</span>':'<button class="btn" data-s="${s}">Надіслати замовлення</button>'}</div>${g[s].map(p=>`<div class="row"><div class="nm"><b>${p.n}</b><small>залишок ${p.q}, мінімум ${p.min}</small></div><b>${Math.max(p.min*2-p.q,Math.ceil(p.d*14))} шт</b></div>`).join('')}</div>`).join(''):'<div class="ok2">Усі товари в нормі — замовляти нічого не треба.</div>';
+document.querySelectorAll('#ord [data-s]').forEach(b=>b.onclick=()=>{sent[b.dataset.s]=1;toast('Замовлення надіслано постачальнику «'+b.dataset.s+'»');ord()})}
+let IV=P.slice(0,6).map(p=>({n:p.n,s:p.q,c:null}));
+function iv(){$('#iv').innerHTML=IV.map((r,i)=>`<tr><td>${r.n}</td><td>${r.s}</td><td><input type="number" style="width:80px" data-i="${i}" value="${r.c===null?'':r.c}" placeholder="—"></td><td>${r.c===null?'':(r.c-r.s===0?'<span class="st ok">0</span>':'<span class="st late">'+(r.c-r.s>0?'+':'')+(r.c-r.s)+'</span>')}</td></tr>`).join('');
+document.querySelectorAll('#iv input').forEach(x=>x.onchange=()=>{IV[x.dataset.i].c=x.value===''?null:+x.value;iv()});$('#ivst').textContent='Відскановано '+IV.filter(r=>r.c!==null).length+' з '+IV.length+' позицій'}
+$('#ivsave').onclick=()=>{let ch=0;IV.forEach((r,i)=>{if(r.c!==null){P[i].q=r.c;r.s=r.c;ch++}});toast(ch?'Залишки оновлено за '+ch+' позиціями':'Спершу внесіть пораховану кількість');render()};
+document.querySelectorAll('#flt .chip').forEach(c=>c.onclick=()=>{F=c.dataset.f;document.querySelectorAll('#flt .chip').forEach(x=>x.classList.toggle('on',x===c));tb()});
+document.querySelectorAll('#op .chip').forEach(c=>c.onclick=()=>{OP=c.dataset.o;document.querySelectorAll('#op .chip').forEach(x=>x.classList.toggle('on',x===c))});
+$('#bc').oninput=()=>{const p=P.find(p=>p.bc===$('#bc').value.trim());$('#found').innerHTML=p?'Знайдено: <b>'+p.n+'</b> · залишок '+p.q:''};
+$('#rnd').onclick=()=>{const p=P[Math.floor(Math.random()*P.length)];$('#bc').value=p.bc;$('#bc').oninput();toast('📷 Відскановано: '+p.n)};
+$('#go').onclick=()=>{const p=P.find(p=>p.bc===$('#bc').value.trim()),q=Math.max(1,+$('#qty').value||1);if(!p){toast('Товар з таким штрихкодом не знайдено');return}
+ if(OP!=='in'&&q>p.q){toast('На складі лише '+p.q+' шт');return}
+ p.q+=OP==='in'?q:-q;const t=new Date();MV.push([String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),OP==='in'?'Прихід':OP==='sale'?'Продаж':'Списання',p.n,q,'Ви']);
+ toast((OP==='in'?'Прихід':OP==='sale'?'Продаж':'Списання')+': '+p.n+' × '+q+(low(p)?' · ⚠️ товар закінчується':''));$('#found').innerHTML='Залишок тепер: <b>'+p.q+'</b>';render()};
+function render(){kp();tb();mv();ord();iv()}
+render();
+</script>
+<script>
+window.CV={tabs:[['scan','Працівник (телефон)'],['sup','Постачальник (Telegram)'],['own','Власник (Telegram)']],
+render(ch,scr){
+ const Pp=(typeof P!=='undefined'?P:[]);
+ if(ch==='sup'){const c=cvChat(scr,'tgm','Сяйво · замовлення','бот','#db2777','С');const g=Pp.filter(p=>p.q<p.min&&p.sup==='Korea Line');
+  c.msg('📦 Нове замовлення від магазину «Сяйво»\n\n'+(g.length?g:Pp.slice(4,6)).map(p=>'• '+p.n+' — '+Math.max(p.min*2-p.q,Math.ceil(p.d*14))+' шт').join('\n')+'\n\nДоставка: Нова пошта, Львів, відд. №12').then(()=>c.kbd([['✅ Прийнято, відправимо завтра',()=>{c.msg('✅ Прийнято, відправимо завтра',1);c.msg('Дякуємо! Магазин отримав підтвердження. ТТН прийде сюди автоматично після відправки.',0,600)}],['Немає в наявності',()=>{c.msg('Немає в наявності',1);c.msg('Зрозуміло. Магазин отримав сповіщення і зможе замовити в іншого постачальника.',0,600)}]]));return}
+ if(ch==='own'){const c=cvChat(scr,'tgm','Сяйво · склад','бот','#db2777','С');const l=Pp.filter(p=>p.q<p.min);c.msg('☀️ Ранковий звіт складу\n\nПродано вчора: 27 шт на 9 840 ₴\nЗакінчується: '+l.length+' позиції\n'+l.map(p=>'• '+p.n+' — '+p.q+' шт').join('\n')+'\n\nЗамовлення постачальникам готові до відправки.');c.kbd([['Надіслати всі замовлення',()=>{c.msg('Надіслати всі замовлення',1);c.msg('✅ Надіслано 3 постачальникам. Повідомлю, коли підтвердять.',0,600)}]]);return}
+ const go=()=>{scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div class="pc" style="background:#0a0b10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="width:220px;height:150px;border:3px solid #3d6bff;border-radius:16px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 7px,transparent 7px 11px);opacity:.85"><div style="position:absolute;left:0;right:0;height:2px;background:#ef4444;top:50%;box-shadow:0 0 12px #ef4444"></div></div><div style="font-weight:700">Наведіть камеру на штрихкод…</div></div></div>';
+  setTimeout(()=>{const p=Pp[Math.floor(Math.random()*Pp.length)]||{n:'Товар',q:5,bc:'—',pr:100};scr.querySelector('.pc').outerHTML=`<div class="pc"><div style="font-size:11px;color:#16a34a;font-weight:800">✓ ВІДСКАНОВАНО</div><h4>${p.n}</h4><div class="ttn">${p.bc}</div><div class="pcard">На складі: <b id="cq">${p.q}</b> шт · ціна ${p.pr} ₴</div><label>Кількість</label><input type="number" id="cn" value="1" min="1"><button class="pb" id="cs">Продаж</button><button class="pb l" id="ci">Прихід</button><button class="pb l" id="cg" style="background:#f4f6fb;color:#0d0f17">📷 Сканувати наступний</button></div>`;
+   const q=()=>Math.max(1,+scr.querySelector('#cn').value||1);
+   scr.querySelector('#cs').onclick=()=>{if(q()>p.q){scr.querySelector('#cq').textContent=p.q+' (недостатньо)';return}p.q-=q();scr.querySelector('#cq').textContent=p.q;if(typeof render==='function')render()};
+   scr.querySelector('#ci').onclick=()=>{p.q+=q();scr.querySelector('#cq').textContent=p.q;if(typeof render==='function')render()};
+   scr.querySelector('#cg').onclick=go},1600)};go()},
+info:`<h2>Як цим користується команда</h2><p class="sub">Працівник сканує товар камерою телефону, постачальник отримує готове замовлення в Telegram, а власник щоранку бачить звіт.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Програма працює в браузері на телефоні й комп'ютері, встановлювати нічого не треба. Камера телефону читає штрихкоди прямо в браузері.</li>
+<li>Товари завантажуємо з вашої таблиці Excel або з каси, якщо вона це дозволяє.</li>
+<li>Продажі можна підтягувати автоматично з каси чи сайту, якщо в них є API. Інакше працівник проводить продаж сканером.</li>
+<li>Telegram-повідомлення постачальнику й власнику — безкоштовно. Постачальник має один раз натиснути «Старт» у боті, або отримує замовлення на пошту.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати систему під ваш магазин.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
