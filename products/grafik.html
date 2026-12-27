@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Графік змін — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Графік змін</span><span class="badge">Приклад даних · кав'ярня «Зерно», 29 груд – 4 січ</span></div>
+<div class="tabs"><button class="tab on" data-t="week">Графік тижня</button><button class="tab" data-t="req">Запити на обмін <span id="rc" class="st late" style="margin-left:4px">2</span></button><button class="tab" data-t="tab">Табель годин</button></div>
+<main>
+<section id="week">
+ <div class="kpis k4" id="kpis"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Тиждень <span class="note" style="margin:0;font-weight:500">Натисніть на клітинку, щоб змінити зміну: Р — ранок 07–15, В — вечір 14–22, — вихідний</span></h3>
+   <table><thead><tr><th>Працівник</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Нд</th><th>Годин</th></tr></thead><tbody id="gr"></tbody>
+   <tfoot><tr id="cov"></tr></tfoot></table>
+   <div id="warns"></div>
+   <div class="btns" style="margin-top:12px"><button class="btn" id="pub">Опублікувати графік команді</button><button class="btn g" id="auto">✨ Заповнити автоматично</button></div>
+  </div>
+  <div class="card"><h3>Правила</h3>
+   <div class="tg"><span>Мінімум на ранок</span><b>2 людини</b></div>
+   <div class="tg"><span>Мінімум на вечір</span><b>2 людини</b></div>
+   <div class="tg"><span>Максимум на тиждень</span><b>40 годин</b></div>
+   <div class="tg"><span>Не ставити вечір → ранок</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div>
+   <div class="tg"><span>Нагадати про зміну за 12 год</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div>
+   <p class="note">Система підсвічує, якщо на зміні бракує людей, хтось перепрацьовує або стоїть вечір, а наступного дня одразу ранок.</p>
+  </div>
+ </div>
+</section>
+<section id="req" class="hide"><div class="card"><h3>Запити на обмін змінами</h3><div id="rq"></div></div></section>
+<section id="tab" class="hide"><div class="card tbl"><h3>Табель за грудень <button class="btn g" id="csv" style="margin-left:auto">⬇ Завантажити CSV</button></h3>
+ <table><thead><tr><th>Працівник</th><th>Посада</th><th>Змін</th><th>Годин</th><th>Ставка за год</th><th>Нараховано</th></tr></thead><tbody id="tt"></tbody></table>
+ <p class="note">Години рахуються з опублікованого графіка й погоджених обмінів. Табель можна передати бухгалтеру або в розрахунок зарплати.</p></div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2300)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['week','req','tab'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+const D=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+let E=[{n:'Анна',r:'Бариста',rate:95,s:'RRV-RR-',m:22},{n:'Максим',r:'Бариста',rate:95,s:'VV-RRVV',m:21},{n:'Іра',r:'Бариста',rate:90,s:'R-VVR-R',m:19},{n:'Денис',r:'Бариста',rate:90,s:'-VRV-RV',m:20},{n:'Катя',r:'Кухня',rate:100,s:'RR-RRR-',m:22},{n:'Олег',r:'Кухня',rate:100,s:'V-RV-VR',m:18}].map(e=>({...e,s:e.s.split('')}));
+let RQ=[{who:2,day:4,to:3,txt:'Іра просить обмінятися з Денисом: пт ранок ↔ пт вихідний'},{who:1,day:6,to:0,txt:'Максим просить Анну замінити його в нд (вечір)'}];
+let pub=false;
+const H=c=>c==='-'?0:8;
+const hrs=e=>e.s.reduce((a,c)=>a+H(c),0);
+function warns(){const w=[];D.forEach((d,i)=>{const r=E.filter(e=>e.s[i]==='R').length,v=E.filter(e=>e.s[i]==='V').length;if(r<2)w.push(d+': на ранок лише '+r);if(v<2)w.push(d+': на вечір лише '+v)});E.forEach(e=>{if(hrs(e)>40)w.push(e.n+': '+hrs(e)+' год — більше за 40');for(let i=0;i<6;i++)if(e.s[i]==='V'&&e.s[i+1]==='R')w.push(e.n+': вечір у '+D[i]+', а в '+D[i+1]+' одразу ранок')});return w}
+function kp(){const w=warns();$('#kpis').innerHTML=[['Людей у графіку',E.length,''],['Годин на тиждень',E.reduce((a,e)=>a+hrs(e),0),''],['Попереджень',w.length,w.length?'<span style="color:var(--amber)">перевірте графік</span>':'<span style="color:var(--green)">усе гаразд</span>'],['Запитів на обмін',RQ.length,'']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i>${k[2]}</i></div>`).join('');$('#rc').textContent=RQ.length;$('#rc').classList.toggle('hide',!RQ.length)}
+function gr(){$('#gr').innerHTML=E.map((e,ei)=>`<tr><td><b>${e.n}</b><br><small style="color:var(--mute)">${e.r}</small></td>${e.s.map((c,i)=>`<td><div class="cell ${c==='R'?'r':c==='V'?'v':'x'}" data-e="${ei}" data-d="${i}">${c==='R'?'Р':c==='V'?'В':'—'}</div></td>`).join('')}<td><b style="color:${hrs(e)>40?'var(--red)':'inherit'}">${hrs(e)}</b></td></tr>`).join('');
+$('#cov').innerHTML='<td style="font-size:11px;color:var(--mute);font-weight:700">Ранок / вечір</td>'+D.map((d,i)=>{const r=E.filter(e=>e.s[i]==='R').length,v=E.filter(e=>e.s[i]==='V').length;return `<td style="font-size:12px;font-weight:700;color:${r<2||v<2?'var(--amber)':'var(--green)'}">${r} / ${v}</td>`}).join('')+'<td></td>';
+document.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{const e=E[c.dataset.e],i=+c.dataset.d;e.s[i]={'R':'V','V':'-','-':'R'}[e.s[i]];pub=false;render()});
+const w=warns();$('#warns').innerHTML=w.length?w.slice(0,5).map(x=>`<div class="warn">⚠️ ${x}</div>`).join(''):'<div class="ok2">✓ Графік без конфліктів: на кожній зміні достатньо людей.</div>';
+$('#pub').textContent=pub?'✓ Опубліковано':'Опублікувати графік команді'}
+function rq(){$('#rq').innerHTML=RQ.length?RQ.map((r,i)=>`<div class="row"><div class="av2" style="background:#7c3aed">${E[r.who].n[0]}</div><div class="nm"><b>${r.txt}</b><small>${E[r.to].n} уже погодився(-лась) у застосунку</small></div><div class="btns"><button class="btn gr" data-a="${i}">Погодити</button><button class="btn r" data-x="${i}">Відхилити</button></div></div>`).join(''):'<div class="ok2">Нових запитів немає.</div>';
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const r=RQ[b.dataset.a],a=E[r.who].s,c=E[r.to].s,t=a[r.day];a[r.day]=c[r.day];c[r.day]=t;RQ.splice(b.dataset.a,1);toast('Обмін погоджено — обидва отримали сповіщення');render()});
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{RQ.splice(b.dataset.x,1);toast('Запит відхилено');render()})}
+function tt(){$('#tt').innerHTML=E.map(e=>`<tr><td><b>${e.n}</b></td><td>${e.r}</td><td>${e.m}</td><td>${e.m*8}</td><td>${e.rate} ₴</td><td><b>${(e.m*8*e.rate).toLocaleString('uk')} ₴</b></td></tr>`).join('')}
+$('#pub').onclick=()=>{const w=warns();pub=true;toast(w.length?'Опубліковано, але є '+w.length+' попереджень':'Графік опубліковано — команда отримала його в телефоні');render()};
+$('#auto').onclick=()=>{const pat=['RRVV-R-','VVRR-RV','RR-VVR-','VV-RRVV','-RRVVR-','R-VRVVR'];E.forEach((e,i)=>e.s=pat[i].split(''));pub=false;toast('Графік заповнено з урахуванням правил');render()};
+$('#csv').onclick=()=>{const rows=[['Працівник','Посада','Змін','Годин','Ставка','Нараховано']].concat(E.map(e=>[e.n,e.r,e.m,e.m*8,e.rate,e.m*8*e.rate]));const b=new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tabel-gruden.csv';a.click()};
+function render(){kp();gr();rq();tt()}
+render();
+</script>
+<script>
+window.CV={tabs:[['me','Працівник (застосунок)'],['tg','Нагадування (Telegram)']],
+render(ch,scr){
+ const Ee=(typeof E!=='undefined'?E:[]),Dd=['Пн 29','Вт 30','Ср 31','Чт 1','Пт 2','Сб 3','Нд 4'];
+ if(ch==='tg'){const c=cvChat(scr,'tgm','Зерно · графік','бот','#6d4c2f','З');c.msg('📅 Графік на 29 груд – 4 січ опубліковано\n\nВаші зміни, Іро:\nПн — ранок 07–15\nСр — вечір 14–22\nЧт — вечір 14–22\nПт — ранок 07–15\nНд — ранок 07–15');c.msg('⏰ Нагадування: завтра о 07:00 ваша ранкова зміна.',0,900).then(()=>c.kbd([['👍 Буду',()=>{c.msg('👍 Буду',1)}],['Не можу — шукаю заміну',()=>{c.msg('Не можу — шукаю заміну',1);c.msg('Запит надіслано Денису й Анні. Щойно хтось погодиться, адміністратор отримає його на підтвердження.',0,600)}]]));return}
+ const me=Ee[2]||{n:'Іра',s:'R-VVR-R'.split('')};
+ const draw=(msg)=>{scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div class="pc"><div style="font-size:12px;color:#5d6478;font-weight:700">Кав\'ярня «Зерно»</div><h4>Мої зміни, '+me.n+'</h4>'+(msg?'<div class="ok2" style="margin:0 0 8px">'+msg+'</div>':'')+Dd.map((d,i)=>{const c=me.s[i];return `<div class="pcard" style="display:flex;align-items:center;gap:10px;margin:6px 0"><b style="width:44px">${d}</b><span style="flex:1;font-weight:700;color:${c==='R'?'#3d6bff':c==='V'?'#7c3aed':'#9aa1b2'}">${c==='R'?'Ранок 07–15':c==='V'?'Вечір 14–22':'Вихідний'}</span>${c!=='-'?`<button class="opt" data-i="${i}" style="margin:0">⇄ Обмін</button>`:''}</div>`}).join('')+'<div style="font-size:12px;color:#5d6478;margin-top:8px">Цього тижня: <b>'+me.s.filter(c=>c!=='-').length*8+' год</b></div></div></div>';
+  scr.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,free=Ee.filter(e=>e!==me&&e.s[i]==='-');scr.querySelector('.pc').innerHTML='<h4>Обмін: '+Dd[i]+'</h4><div style="font-size:12px;color:#5d6478">Хто з колег вільний цього дня:</div>'+(free.length?free:Ee.slice(3,4)).map(e=>`<button class="pb l" data-n="${e.n}">Попросити ${e.n}</button>`).join('')+'<button class="pb" style="background:#f4f6fb;color:#0d0f17" id="bk">Назад</button>';
+   scr.querySelector('#bk').onclick=()=>draw();scr.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{draw('Запит надіслано: '+x.dataset.n+'. Коли колега погодиться, адміністратор підтвердить обмін.');setTimeout(()=>{if(scr.querySelector('.ok2'))scr.querySelector('.ok2').textContent='✓ '+x.dataset.n+' погодився(-лась). Адміністратор підтвердив обмін.'},2200)})})};
+ draw()},
+info:`<h2>Як цим користується команда</h2><p class="sub">Кожен працівник бачить свої зміни в телефоні, просить обмін у колег і отримує нагадування перед зміною.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна повністю.</span> Це наша власна система, сторонні дозволи не потрібні.</li>
+<li>Працівники відкривають графік за посиланням у телефоні. Можна додати його на головний екран як застосунок.</li>
+<li>Нагадування й сповіщення про обмін приходять у Telegram безкоштовно, якщо працівник один раз натиснув «Старт» у боті.</li>
+<li>Табель годин можна передати в розрахунок зарплати або завантажити для бухгалтера.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо налаштувати графік під ваш заклад.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
