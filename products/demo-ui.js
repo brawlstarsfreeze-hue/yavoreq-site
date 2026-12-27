@@ -51,3 +51,34 @@ const api={body,
  sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;body.appendChild(d);body.scrollTop=1e5},
  kbd(list){const k=document.createElement('div');k.className='kbd';list.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{k.remove();f()};k.appendChild(b)});body.appendChild(k);body.scrollTop=1e5;return k}};
 return api};
+(function(){
+var key=(location.pathname.split('/').pop()||'').replace('.html','');
+if(['sklad','grafik','koshtorys'].indexOf(key)<0)return;
+var q=location.search,inF=window.self!==window.top,css='';
+if(/[?&]m\b/.test(q)){document.documentElement.classList.add('mobv');
+css+='html.mobv body{font-size:13px}html.mobv .top{padding:46px 14px 10px;gap:8px;flex-wrap:nowrap}html.mobv .top .cvbtn,html.mobv .top .cvback,html.mobv .top .badge,html.mobv .top .sep,html.mobv .top .demo-b,html.mobv #hToast,html.mobv #gd{display:none!important}'
++'html.mobv .top .pn{margin-left:auto;font-size:13px;overflow:hidden;text-overflow:ellipsis}html.mobv .tabs{overflow-x:auto;flex-wrap:nowrap;padding:10px 12px 0;scrollbar-width:none}html.mobv .tabs::-webkit-scrollbar{display:none}html.mobv .tab{white-space:nowrap;padding:8px 11px;font-size:13px}'
++'html.mobv main{padding:12px 12px 30px}html.mobv .grid,html.mobv .set{grid-template-columns:1fr!important}html.mobv .kpis{grid-template-columns:repeat(2,1fr)!important;gap:8px}html.mobv .kpi{padding:10px 12px}html.mobv .kpi b{font-size:18px}'
++'html.mobv .card{padding:12px;border-radius:14px}html.mobv .tbl,html.mobv .card{overflow-x:auto}html.mobv table{font-size:12px}html.mobv .daygrid{grid-template-columns:repeat(7,minmax(40px,1fr))}html.mobv .toast{bottom:14px;max-width:90%;text-align:center}';}
+else if(inF){css+='.top .cvbtn,.top .cvback,#hToast,#gd{display:none!important}';}
+else if(!/[?&#]client/.test(location.href)&&innerWidth>=1000){
+document.body.classList.add('devon');
+css+='body.devon{background:radial-gradient(110% 80% at 30% 0,#eef2fd 0,#e3e8f5 55%,#d7deef 100%);min-height:100vh;overflow-x:hidden}'
++'body.devon>*:not(.top):not(#dvs):not(#cv):not(#gd):not(#hTip):not(script):not(style){display:none!important}body.devon #hToast{display:none!important}'
++'#dvs{display:flex;justify-content:center;align-items:flex-end;gap:0;padding:34px 28px 30px;font-family:Manrope,Inter,system-ui,sans-serif}'
++'#dvs .dl{width:var(--lw);flex:none}#dvs .lsc{background:#111;border-radius:22px 22px 0 0;padding:16px 16px 20px;box-shadow:0 30px 60px -28px rgba(13,15,23,.55)}'
++'#dvs .lsc>div{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#fff}#dvs .lsc>div:before{content:"";position:absolute;top:-11px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#333}'
++'#dvs .lb{height:16px;margin:0 -7%;background:linear-gradient(#d5d9e2,#9fa6b6);border-radius:0 0 18px 18px;position:relative;box-shadow:0 18px 30px -16px rgba(13,15,23,.5)}#dvs .lb:before{content:"";position:absolute;left:43%;right:43%;top:0;height:6px;background:#8c93a4;border-radius:0 0 8px 8px}'
++'#dvs .dp{flex:none;width:300px;margin-left:34px;position:relative;z-index:2}#dvs .phf{background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(13,15,23,.6)}'
++'#dvs .phf>div{position:relative;width:100%;height:600px;overflow:hidden;border-radius:35px;background:#fff}#dvs .phf>div:before{content:"";position:absolute;top:9px;left:50%;width:86px;height:22px;margin-left:-43px;border-radius:20px;background:#111;z-index:3;pointer-events:none}'
++'#dvs iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}#dvs .cap{text-align:center;margin-top:14px;font-weight:700;font-size:13px;color:#5d6478}#dvs .cap b{color:#0d0f17}';
+var st=document.createElement('div');st.id='dvs';
+st.innerHTML='<div class="dl"><div class="lsc"><div><iframe id="dvL" src="'+key+'.html?in" title="Програма на комп\u02bcютері"></iframe></div></div><div class="lb"></div><div class="cap"><b>🖥 На комп\u02bcютері</b> · повна панель керування</div></div>'
++'<div class="dp"><div class="phf"><div><iframe id="dvP" src="'+key+'.html?m" title="Програма на телефоні"></iframe></div></div><div class="cap"><b>📱 На телефоні</b> · та сама програма</div></div>';
+var tp=document.querySelector('.top');tp.parentNode.insertBefore(st,tp.nextSibling);
+function fit(){var lw=Math.min(1060,innerWidth-420,(innerHeight-150)*1.6*0.93);st.style.setProperty('--lw',Math.max(560,lw)+'px');
+var L=document.getElementById('dvL'),Lw=L.parentElement.clientWidth,s=Lw/1280;L.style.width='1280px';L.style.height=(Lw/1.6/s)+'px';L.style.transform='scale('+s+')';
+var P=document.getElementById('dvP'),Pw=P.parentElement.clientWidth,ps=Pw/375;P.style.width='375px';P.style.height=(600/ps)+'px';P.style.transform='scale('+ps+')';}
+var s0=document.createElement('style');s0.textContent=css;document.head.appendChild(s0);css='';fit();addEventListener('resize',fit);addEventListener('load',fit);}
+var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
