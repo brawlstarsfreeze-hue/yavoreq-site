@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Статус ремонту онлайн — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Статус ремонту онлайн</span><span class="badge">Приклад даних · сервіс «ФіксПро», ремонт телефонів і техніки</span></div>
+<div class="tabs"><button class="tab on" data-t="ord">Замовлення</button><button class="tab" data-t="cfg">Етапи й сповіщення</button></div>
+<main>
+<section id="ord">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Замовлення в роботі</h3><table><thead><tr><th>№</th><th>Клієнт</th><th>Пристрій</th><th>Етап</th><th>Готово до</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="card" id="det"></div>
+ </div>
+</section>
+<section id="cfg" class="hide"><div class="set">
+ <div class="card"><h3>Етапи ремонту</h3><div id="stg"></div><p class="note">Клієнт бачить ці етапи на сайті у вигляді шкали.</p></div>
+ <div class="card"><h3>Сповіщення клієнту</h3>
+  <div class="tg"><span>При зміні етапу</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div>
+  <div class="tg"><span>Коли потрібне погодження доп. робіт</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div>
+  <div class="tg"><span>Коли готово до видачі</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div>
+  <label class="f">Канал</label><select><option>Telegram (безкоштовно)</option><option>Viber / SMS (платно за повідомлення)</option></select>
+ </div>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2300)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['ord','cfg'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+const STG=['Прийнято','Діагностика','Очікує погодження','Ремонт','Перевірка якості','Готово до видачі'];
+let R=[{no:'2481',c:'Ольга Гуменюк',dv:'iPhone 13 · не заряджається',st:2,dt:'29.12',ex:{n:'Заміна шлейфа зарядки',p:1450,ok:null},log:['26.12 10:14 · Прийнято, видано квитанцію','26.12 15:40 · Діагностика: окислення роз\'єму, пошкоджено шлейф']},
+{no:'2479',c:'Петро Іваненко',dv:'Samsung A54 · розбитий екран',st:3,dt:'28.12',ex:null,log:['24.12 · Прийнято','24.12 · Діагностика','25.12 · Погоджено 3 200 ₴','26.12 · Очікуємо дисплей від постачальника']},
+{no:'2476',c:'Ірина Тимчук',dv:'MacBook Air M1 · залито кавою',st:1,dt:'03.01',ex:null,log:['27.12 · Прийнято']},
+{no:'2470',c:'Дмитро Олійник',dv:'iPad 9 · не вмикається',st:5,dt:'27.12',ex:null,log:['20.12 · Прийнято','21.12 · Діагностика','21.12 · Погоджено 1 900 ₴','23.12 · Ремонт','26.12 · Перевірка якості','27.12 · Готово до видачі']},
+{no:'2468',c:'Катерина Лук\'янець',dv:'Xiaomi 12 · не працює динамік',st:4,dt:'28.12',ex:null,log:['22.12 · Прийнято','23.12 · Діагностика','23.12 · Погоджено 750 ₴','26.12 · Ремонт']}];
+let cur=0;
+function kp(){$('#kpis').innerHTML=[['У роботі',R.filter(r=>r.st<5).length,''],['Чекають погодження',R.filter(r=>r.st===2).length,''],['Готово до видачі',R.filter(r=>r.st===5).length,''],['Дзвінків «ну що там?»','−60%','клієнт бачить усе сам'],['Середній ремонт','2,4 дня','']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+const cls=s=>s===5?'ok':s===2?'wait':'way';
+function tb(){$('#tb').innerHTML=R.map((r,i)=>`<tr style="cursor:pointer;${i===cur?'background:#f5f7ff':''}" data-i="${i}"><td class="ttn">#${r.no}</td><td><b>${r.c}</b></td><td>${r.dv}</td><td><span class="st ${cls(r.st)}">${STG[r.st]}</span></td><td>${r.dt}</td></tr>`).join('');document.querySelectorAll('#tb tr').forEach(t=>t.onclick=()=>{cur=+t.dataset.i;render()})}
+function det(){const r=R[cur];$('#det').innerHTML=`<h3>#${r.no} · ${r.c}</h3><div class="note" style="margin:0 0 8px">${r.dv}</div>
+<label class="f">Етап</label><select id="ss">${STG.map((s,i)=>`<option value="${i}" ${i===r.st?'selected':''}>${s}</option>`).join('')}</select>
+<div class="tl" style="margin-top:12px">${STG.map((s,i)=>`<div class="${i<r.st?'d':i===r.st?'c':''}"><i></i><span><b>${s}</b></span></div>`).join('')}</div>
+<label class="f">Додаткова робота на погодження</label>${r.ex?`<div class="rule"><b>${r.ex.n}</b> — ${r.ex.p.toLocaleString('uk')} ₴<br>${r.ex.ok===null?'<span class="st wait">Чекаємо відповідь клієнта</span>':r.ex.ok?'<span class="st ok">Клієнт погодив ✓</span>':'<span class="st late">Клієнт відмовився</span>'}</div>`:`<div class="set"><input type="text" id="en" placeholder="Що потрібно зробити"><input type="number" id="ep" placeholder="Ціна, ₴"></div><button class="btn g" id="eb" style="margin-top:8px">Надіслати на погодження</button>`}
+<label class="f">Додати фото</label><button class="btn g" id="ph">📷 Фото пристрою</button>
+<div class="log" style="margin-top:12px">${r.log.slice().reverse().map(l=>`<div class="lgi">${l}</div>`).join('')}</div>`;
+$('#ss').onchange=e=>{r.st=+e.target.value;r.log.push('Сьогодні · '+STG[r.st]);toast('Етап змінено — клієнт отримав сповіщення');render()};
+const eb=$('#eb');if(eb)eb.onclick=()=>{const n=$('#en').value.trim(),p=+$('#ep').value;if(!n||!p){toast('Вкажіть роботу і ціну');return}r.ex={n,p,ok:null};r.st=2;r.log.push('Сьогодні · Запит на погодження: '+n+' ('+p+' ₴)');toast('Клієнт отримав запит на погодження');render()};
+$('#ph').onclick=()=>{r.log.push('Сьогодні · Додано фото');toast('Фото додано — клієнт побачить його на сайті');render()}}
+$('#stg').innerHTML=STG.map((s,i)=>`<div class="tg"><span>${i+1}. ${s}</span></div>`).join('');
+function render(){kp();tb();det()}
+render();
+</script>
+<script>
+window.CV={tabs:[['site','Клієнт на сайті'],['tg','Сповіщення (Telegram)']],
+render(ch,scr){
+ const Rr=(typeof R!=='undefined'?R:[]),St=(typeof STG!=='undefined'?STG:[]);
+ if(ch==='tg'){const c=cvChat(scr,'tgm','ФіксПро · ремонт','бот','#0f766e','Ф');c.msg('🔧 Замовлення #2481 · iPhone 13\nЕтап: Діагностика завершена\n\nЗнайдено: окислення роз\'єму, пошкоджено шлейф зарядки.');c.msg('Потрібна додаткова робота:\nЗаміна шлейфа зарядки — 1 450 ₴',0,900).then(()=>c.kbd([['✅ Погоджую',()=>{c.msg('✅ Погоджую',1);c.msg('Дякуємо! Беремо в ремонт. Орієнтовно готово 29.12 ⏱',0,500)}],['Відмовитись',()=>{c.msg('Відмовитись',1);c.msg('Зрозуміли. Пристрій можна забрати після 14:00, діагностика безкоштовна.',0,500)}]]));return}
+ const draw=(no)=>{const r=Rr.find(x=>x.no===no);scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div style="padding:8px 14px;border-bottom:1px solid #eee;font-size:11px;color:#888">🔒 fixpro.com.ua/status</div><div class="pc"><div style="font-weight:800;font-size:15px">🔧 ФіксПро</div>'+(!r?'<h4 style="margin-top:12px">Статус ремонту</h4><div style="font-size:12px;color:#5d6478">Введіть номер з квитанції</div><label>Номер замовлення</label><input id="n" value="2481"><button class="pb" id="f">Перевірити</button><div style="font-size:11px;color:#5d6478;margin-top:8px">Спробуйте також 2470 або 2479</div>':
+  `<h4 style="margin-top:8px">#${r.no} · ${r.dv.split(' · ')[0]}</h4><div style="font-size:12px;color:#5d6478">${r.dv.split(' · ')[1]||''} · орієнтовно готово ${r.dt}</div><div class="pcard"><div class="tl">${St.map((s,i)=>`<div class="${i<r.st?'d':i===r.st?'c':''}"><i></i><span><b>${s}</b></span></div>`).join('')}</div></div>`+
+  (r.ex&&r.ex.ok===null?`<div class="pcard" style="background:#fff7ed"><b>Потрібне ваше погодження</b><br>${r.ex.n} — <b>${r.ex.p.toLocaleString('uk')} ₴</b><button class="pb" id="y">✅ Погоджую</button><button class="pb l" id="x">Відмовитись</button></div>`:'')+
+  (r.st===5?'<div class="pcard" style="background:#f0fdf4"><b>✅ Готово до видачі</b><br>Пн–Сб 10:00–19:00 · вул. Городоцька 15</div>':'')+
+  `<div style="font-size:11px;font-weight:800;color:#5d6478;margin-top:10px">ФОТО ВІД МАЙСТРА</div><div style="display:flex;gap:6px;margin-top:6px"><div style="flex:1;height:70px;border-radius:10px;background:linear-gradient(135deg,#cbd5e1,#94a3b8)"></div><div style="flex:1;height:70px;border-radius:10px;background:linear-gradient(135deg,#e2e8f0,#a3b2c7)"></div></div>`+
+  `<div style="font-size:11px;font-weight:800;color:#5d6478;margin-top:10px">ІСТОРІЯ</div>${r.log.slice().reverse().map(l=>`<div style="font-size:12px;padding:5px 0;border-bottom:1px solid #eee">${l}</div>`).join('')}<button class="pb l" id="b" style="background:#f4f6fb;color:#0d0f17">Інший номер</button>`)+'</div></div>';
+  const q=s=>scr.querySelector(s);
+  if(!r){q('#f').onclick=()=>{const v=q('#n').value.trim();if(Rr.find(x=>x.no===v))draw(v);else q('#f').textContent='Номер не знайдено'};return}
+  q('#b').onclick=()=>draw();
+  const ans=ok=>{r.ex.ok=ok;r.st=ok?3:5;r.log.push('Сьогодні · Клієнт '+(ok?'погодив':'відмовився від')+': '+r.ex.n);if(typeof render==='function')render();draw(r.no)};
+  if(q('#y')){q('#y').onclick=()=>ans(true);q('#x').onclick=()=>ans(false)}};
+ draw()},
+info:`<h2>Як це бачить клієнт</h2><p class="sub">Клієнт вводить номер з квитанції й бачить, на якому етапі ремонт, фото від майстра й орієнтовну дату. Додаткові роботи погоджує прямо на сайті або в Telegram.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Сайт і панель майстра наші. Етап змінюється одним кліком, клієнт бачить його одразу.</li>
+<li>Номери замовлень можна брати з вашої програми обліку, якщо в неї є API, або вести прямо в нашій панелі.</li>
+<li>Сповіщення в Telegram — безкоштовно, якщо клієнт при здачі пристрою один раз підписався на бота (QR на квитанції). Viber і SMS — платно за повідомлення.</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо зробити сайт під ваш сервіс.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
