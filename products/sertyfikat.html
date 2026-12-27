@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подарункові сертифікати онлайн — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Подарункові сертифікати онлайн</span><span class="badge">Приклад даних · масажна студія «Тепла хвиля»</span></div>
+<div class="tabs"><button class="tab on" data-t="sold">Продані сертифікати</button><button class="tab" data-t="chk">Перевірка й списання</button><button class="tab" data-t="cfg">Налаштування</button></div>
+<main>
+<section id="sold">
+ <div class="kpis" id="kpis"></div>
+ <div class="card tbl"><h3>Сертифікати</h3>
+  <div class="flt" id="flt"><button class="chip on" data-f="all">Усі</button><button class="chip" data-f="act">Активні</button><button class="chip" data-f="used">Використані</button></div>
+  <table><thead><tr><th>Код</th><th>Номінал</th><th>Залишок</th><th>Кому</th><th>Від кого</th><th>Куплено</th><th>Дійсний до</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section id="chk" class="hide"><div class="grid">
+ <div class="card"><h3>📷 Перевірити сертифікат</h3><p class="note" style="margin:0 0 6px">На телефоні адміністратор сканує QR-код камерою. Тут можна ввести код вручну.</p>
+  <div class="set" style="align-items:end"><div><label class="f">Код сертифіката</label><input type="text" id="cc" placeholder="наприклад TH-5821"></div><div class="btns"><button class="btn" id="cb">Перевірити</button><button class="btn g" id="cr">📷 Сканувати (демо)</button></div></div>
+  <div id="res"></div></div>
+ <div class="card"><h3>Як це захищено</h3><p class="note" style="margin:0">Кожен сертифікат має унікальний код. Система перевіряє, що він оплачений, не прострочений і на ньому є залишок. Підробити або використати двічі не вийде.</p></div>
+</div></section>
+<section id="cfg" class="hide"><div class="set">
+ <div class="card"><h3>Номінали й послуги</h3><div id="nm"></div><button class="btn g" style="margin-top:8px" id="nadd">+ Додати номінал</button></div>
+ <div class="card"><h3>Правила</h3><label class="f">Термін дії, місяців</label><input type="number" id="mo" value="6"><div class="tg"><span>Можна списувати частинами</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div><div class="tg"><span>Надіслати отримувачу в день свята</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div><div class="tg"><span>Нагадати за 2 тижні до кінця терміну</span><button class="sw on" onclick="this.classList.toggle('on')"></button></div></div>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2300)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['sold','chk','cfg'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+let NM=[{n:'1 000 ₴',v:1000},{n:'1 500 ₴',v:1500},{n:'2 000 ₴',v:2000},{n:'Масаж спини 60 хв',v:900},{n:'Релакс-програма 90 хв',v:1600}];
+let C=[{c:'TH-5821',v:1500,r:1500,to:'Марина',fr:'Олег',d:'24.12',e:'24.06'},{c:'TH-5817',v:2000,r:800,to:'Оксана',fr:'колеги з роботи',d:'21.12',e:'21.06'},{c:'TH-5809',v:900,r:0,to:'Тетяна',fr:'Андрій',d:'14.12',e:'14.06'},{c:'TH-5803',v:1600,r:1600,to:'Юлія',fr:'Ліза',d:'12.12',e:'12.06'},{c:'TH-5790',v:1000,r:1000,to:'Ірина',fr:'сестра',d:'02.12',e:'02.06'},{c:'TH-5784',v:2000,r:2000,to:'Наталя',fr:'Максим',d:'28.11',e:'28.05'}];
+let F='all';
+const fmt=n=>n.toLocaleString('uk')+' ₴';
+function kp(){$('#kpis').innerHTML=[['Продано за грудень',C.length+' шт',''],['Сума продажів',fmt(C.reduce((a,c)=>a+c.v,0)),'гроші вже на рахунку'],['Ще не використано',fmt(C.reduce((a,c)=>a+c.r,0)),''],['Активних',C.filter(c=>c.r>0).length,''],['Продажі без адміністратора','24/7','клієнт купує сам']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function tb(){$('#tb').innerHTML=C.filter(c=>F==='all'||(F==='act'?c.r>0:c.r===0)).map(c=>`<tr><td class="ttn"><b>${c.c}</b></td><td>${fmt(c.v)}</td><td><b>${fmt(c.r)}</b></td><td>${c.to}</td><td>${c.fr}</td><td>${c.d}</td><td>${c.e}</td><td>${c.r===0?'<span class="st back">Використано</span>':c.r<c.v?'<span class="st wait">Частково</span>':'<span class="st ok">Активний</span>'}</td></tr>`).join('')}
+function nm(){$('#nm').innerHTML=NM.map((x,i)=>`<div class="tg"><span>${x.n}</span><b>${fmt(x.v)}</b></div>`).join('')}
+function check(code){const c=C.find(c=>c.c.toLowerCase()===code.trim().toLowerCase());if(!c){$('#res').innerHTML='<div class="warn" style="background:#fef2f2;color:var(--red)">✕ Сертифікат не знайдено. Перевірте код.</div>';return}
+ if(c.r===0){$('#res').innerHTML=`<div class="warn" style="background:#fef2f2;color:var(--red)">✕ ${c.c} уже повністю використано.</div>`;return}
+ $('#res').innerHTML=`<div class="ok2">✓ Сертифікат дійсний · ${c.c}</div><div class="rule" style="margin-top:8px"><div class="tg"><span>Отримувач</span><b>${c.to}</b></div><div class="tg"><span>Номінал</span><b>${fmt(c.v)}</b></div><div class="tg"><span>Залишок</span><b style="color:var(--green)">${fmt(c.r)}</b></div><div class="tg" style="border:0"><span>Дійсний до</span><b>${c.e}</b></div>
+ <label class="f">Списати суму</label><div class="set" style="align-items:end"><input type="number" id="wo" value="${Math.min(c.r,900)}"><button class="btn" id="wb">Списати</button></div></div>`;
+ $('#wb').onclick=()=>{const v=Math.min(c.r,Math.max(0,+$('#wo').value||0));if(!v)return;c.r-=v;toast('Списано '+fmt(v)+' · залишок '+fmt(c.r));render();check(c.c)}}
+$('#cb').onclick=()=>check($('#cc').value);$('#cr').onclick=()=>{const a=C.filter(c=>c.r>0);const c=a[Math.floor(Math.random()*a.length)];$('#cc').value=c.c;toast('📷 QR відскановано');check(c.c)};
+$('#nadd').onclick=()=>{NM.push({n:'3 000 ₴',v:3000});nm();toast('Номінал додано на сайт')};
+document.querySelectorAll('#flt .chip').forEach(c=>c.onclick=()=>{F=c.dataset.f;document.querySelectorAll('#flt .chip').forEach(x=>x.classList.toggle('on',x===c));tb()});
+function render(){kp();tb()}
+nm();render();
+</script>
+<script>
+window.CV={tabs:[['buy','Покупець на сайті'],['adm','Адміністратор (сканер)']],
+render(ch,scr){
+ const Nm=(typeof NM!=='undefined'?NM:[{n:'1 000 ₴',v:1000}]),Cc=(typeof C!=='undefined'?C:[]);
+ const qr=(seed)=>{let s='';let x=seed;for(let i=0;i<81;i++){x=(x*9301+49297)%233280;const on=(x/233280)>.5||[0,1,2,9,10,11,18,19,20,6,7,8,15,16,17,24,25,26,54,55,56,63,64,65,72,73,74].includes(i);s+=`<i style="display:block;background:${on?'#0d0f17':'#fff'}"></i>`}return `<div style="display:grid;grid-template-columns:repeat(9,1fr);width:72px;height:72px;background:#fff;padding:4px;border-radius:6px">${s}</div>`};
+ const D=[['linear-gradient(135deg,#f97316,#db2777)','Тепло'],['linear-gradient(135deg,#0f766e,#22c55e)','Спокій'],['linear-gradient(135deg,#1e1b4b,#7c3aed)','Вечір']];
+ if(ch==='adm'){scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div class="pc" style="background:#0a0b10;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="width:200px;height:200px;border:3px solid #3d6bff;border-radius:18px;display:flex;align-items:center;justify-content:center">'+qr(7)+'</div><div style="font-weight:700">Сканую QR-код сертифіката…</div></div></div>';
+  setTimeout(()=>{const c=Cc.find(c=>c.r>0)||{c:'TH-5821',v:1500,r:1500,to:'Марина',e:'24.06'};scr.querySelector('.pc').outerHTML=`<div class="pc"><div style="font-size:11px;color:#16a34a;font-weight:800">✓ СЕРТИФІКАТ ДІЙСНИЙ</div><h4>${c.c}</h4><div class="pcard">Отримувач: <b>${c.to}</b><br>Номінал: ${c.v.toLocaleString('uk')} ₴<br>Залишок: <b id="rr" style="color:#16a34a">${c.r.toLocaleString('uk')} ₴</b><br>Дійсний до ${c.e}</div><label>Списати</label><input type="number" id="wv" value="${Math.min(c.r,900)}"><button class="pb" id="wo">Списати</button></div>`;
+   scr.querySelector('#wo').onclick=()=>{const v=Math.min(c.r,Math.max(0,+scr.querySelector('#wv').value||0));c.r-=v;scr.querySelector('#rr').textContent=c.r.toLocaleString('uk')+' ₴';scr.querySelector('#wo').textContent='✓ Списано '+v.toLocaleString('uk')+' ₴';if(typeof render==='function')render()}},1600);return}
+ let S={n:1,d:0,to:'Марина',fr:'Олег',m:'З днем народження! Відпочинь 💛'};
+ const draw=()=>{scr.className='scr';scr.innerHTML='<div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div><div class="ph"><div style="padding:8px 14px;border-bottom:1px solid #eee;font-size:11px;color:#888">🔒 teplakhvylia.com.ua/podarunok</div><div class="pc"><h4>Подарунковий сертифікат</h4>'+
+ `<div class="cert" style="background:${D[S.d][0]}"><div style="font-size:11px;opacity:.85;font-weight:700">МАСАЖНА СТУДІЯ «ТЕПЛА ХВИЛЯ»</div><div style="font-size:22px;font-weight:800;margin:6px 0">${Nm[S.n].n}</div><div style="font-size:12px">Для: <b>${S.to||'…'}</b> · від ${S.fr||'…'}</div><div style="font-size:11px;opacity:.9;margin-top:4px">${S.m}</div></div>`+
+ '<label>Номінал або послуга</label>'+Nm.map((x,i)=>`<span class="opt ${S.n===i?'on':''}" data-n="${i}">${x.n}</span>`).join('')+
+ '<label>Дизайн</label>'+D.map((x,i)=>`<span class="opt ${S.d===i?'on':''}" data-d="${i}">${x[1]}</span>`).join('')+
+ `<label>Кому</label><input id="to" value="${S.to}"><label>Від кого</label><input id="fr" value="${S.fr}"><label>Побажання</label><input id="m" value="${S.m}">`+
+ `<button class="pb" id="pay">Оплатити ${Nm[S.n].v.toLocaleString('uk')} ₴</button></div></div>`;
+  const q=s=>scr.querySelector(s),keep=()=>{const y=q('.pc').scrollTop;draw();scr.querySelector('.pc').scrollTop=y};
+  scr.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;keep()});scr.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.d=+b.dataset.d;keep()});
+  ['to','fr','m'].forEach(k=>q('#'+k).onchange=()=>{S[k]=q('#'+k).value;keep()});
+  q('#pay').onclick=()=>{['to','fr','m'].forEach(k=>S[k]=q('#'+k).value);const code='TH-'+(5822+Cc.length);
+   q('.pc').innerHTML=`<div style="text-align:center;font-size:12px;color:#16a34a;font-weight:800;margin-bottom:8px">✓ ОПЛАЧЕНО · сертифікат надіслано на пошту</div><div class="cert" style="background:${D[S.d][0]}"><div style="font-size:11px;opacity:.85;font-weight:700">МАСАЖНА СТУДІЯ «ТЕПЛА ХВИЛЯ»</div><div style="font-size:22px;font-weight:800;margin:6px 0">${Nm[S.n].n}</div><div style="font-size:12px">Для: <b>${S.to}</b> · від ${S.fr}</div><div style="font-size:11px;opacity:.9;margin-top:4px">${S.m}</div><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px"><div style="font-size:11px">Код: <b>${code}</b><br>Дійсний 6 місяців</div>${qr(code.length*31+Cc.length)}</div></div><button class="pb">⬇ Завантажити PDF</button><button class="pb l">Надіслати отримувачу в Telegram</button>`;
+   if(typeof C!=='undefined'){C.unshift({c:code,v:Nm[S.n].v,r:Nm[S.n].v,to:S.to,fr:S.fr,d:'сьогодні',e:'через 6 міс.'});if(typeof render==='function')render()}}};
+ draw()},
+info:`<h2>Як це бачить клієнт</h2><p class="sub">Покупець сам обирає номінал або послугу, дизайн і побажання, оплачує карткою й одразу отримує гарний сертифікат з QR-кодом. Адміністратор сканує QR і списує суму.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Сайт, PDF і QR-коди генеруємо самі. Перевірка й списання — у нашій панелі з телефону.</li>
+<li><span class="warn">Потрібно:</span> еквайринг monobank (або іншого банку) для ФОП, щоб приймати оплату карткою, Apple Pay чи Google Pay.</li>
+<li>Сертифікат приходить на пошту або в Telegram. Надіслати отримувачу в день свята можна автоматично.</li>
+<li>Якщо ви працюєте з ПРРО, після оплати можна автоматично створювати фіскальний чек, як у рішенні «Оплата + чек».</li></ul>
+<div class="note">Усі дані в демо вигадані. Це приклад того, як ми можемо зробити сайт під ваш заклад.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
