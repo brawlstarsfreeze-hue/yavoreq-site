@@ -122,6 +122,10 @@ textarea{min-height:110px;resize:vertical}
    <label class="f">Розмір депозиту (₴)</label><input type="number" id="amt" value="300">
    <label class="f">Безкоштовне скасування не пізніше ніж за (год)</label><input type="number" id="hrs" value="12">
    <div class="tg"><span>Новим клієнтам — завжди депозит</span><button class="sw"></button></div>
+   <div id="trust" style="margin-top:12px;border:1.5px solid #fde68a;background:#fffbeb;border-radius:14px;padding:12px">
+    <div class="tg" style="border:0;padding:0 0 6px"><span><b>⭐ Довірені клієнти — без депозиту</b><br><small style="color:var(--mute)">Постійних не просимо блокувати гроші, щоб не ображались</small></span><button class="sw on" id="tron"></button></div>
+    <label class="f">Довірений, якщо був не менше (візитів) і без неявок</label><input type="number" id="trn" value="5" min="1">
+    <div id="trl" style="margin-top:8px"></div></div>
    <p class="note" id="dnote"></p>
    <button class="btn" style="margin-top:12px" id="save">Зберегти правила</button>
   </div>
@@ -134,7 +138,7 @@ const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textC
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['day','wait','rules'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t))});
 document.querySelectorAll('.sw:not(#dep)').forEach(b=>b.onclick=()=>b.classList.toggle('on'));$('#dep').onclick=()=>{$('#dep').classList.toggle('on');dn()};
 const ST={ok:['Підтверджено','ok'],wait:['Чекаємо підтвердження','wait'],dep:['Депозит заблоковано','vi'],cancel:['Скасовано → пропонуємо вікно','late'],came:['Прийшла ✓','way'],no:['Неявка · депозит утримано','back'],taken:['Вікно забрала зі списку','ok']};
-let S=[{t:'09:30',n:'Анна К.',s:'Манікюр + покриття',p:750,st:'came'},{t:'11:00',n:'Олена М.',s:'Фарбування AirTouch',p:4200,st:'dep'},{t:'12:30',n:'Ірина П.',s:'Манікюр + покриття',p:750,st:'ok'},{t:'14:00',n:'Марія Л.',s:'Брови + ламінування',p:900,st:'wait'},{t:'15:00',n:'Вікторія С.',s:'Педикюр',p:850,st:'cancel'},{t:'16:30',n:'Дарина Т.',s:'Стрижка + укладка',p:1600,st:'dep'},{t:'18:00',n:'Юлія Б.',s:'Нарощення вій',p:1100,st:'ok'}];
+let S=[{t:'09:30',n:'Анна К.',s:'Манікюр + покриття',p:750,st:'came'},{t:'11:00',n:'Олена М.',s:'Фарбування AirTouch',p:4200,st:'dep'},{t:'12:30',n:'Ірина П.',s:'Манікюр + покриття',p:750,st:'ok'},{t:'14:00',n:'Марія Л.',s:'Брови + ламінування',p:900,st:'wait'},{t:'15:00',n:'Вікторія С.',s:'Педикюр',p:850,st:'cancel'},{t:'16:30',n:'Дарина Т.',s:'Стрижка + укладка',p:1600,st:'ok',tr:1},{t:'18:00',n:'Юлія Б.',s:'Нарощення вій',p:1100,st:'ok'}];
 let W=[{n:'Христина Г.',s:'Педикюр',w:'будь-який день після 14:00'},{n:'Ольга Д.',s:'Манікюр + покриття',w:'сьогодні–завтра'},{n:'Тетяна Р.',s:'Фарбування',w:'вихідні'}];
 let R=[{t:'Пн 15:30',n:'Світлана К.',s:'Манікюр',p:750},{t:'Ср 12:00',n:'Ліля В.',s:'Брови',p:600},{t:'Пт 17:00',n:'Ксенія О.',s:'Стрижка',p:900}];
 let saved=4250;
@@ -144,7 +148,7 @@ function sl(){$('#slots').innerHTML=S.map((x,i)=>{const s=ST[x.st];let b='';
 if(['ok','dep'].includes(x.st))b=`<button class="btn gr" data-a="came" data-i="${i}">Прийшла</button><button class="btn r" data-a="no" data-i="${i}">Неявка</button>`;
 if(x.st==='wait')b=`<button class="btn g" data-a="remind" data-i="${i}">Нагадати ще раз</button>`;
 if(x.st==='cancel')b=`<button class="btn k" data-a="offer" data-i="${i}">Запропонувати листу</button>`;
-return `<div class="slot"><time>${x.t}</time><div><b>${x.n}</b> · ${x.s}<br><small style="color:var(--mute)">${x.p.toLocaleString('uk')} ₴</small> <span class="st ${s[1]}">${s[0]}</span></div><div class="btns">${b}</div></div>`}).join('');
+return `<div class="slot"><time>${x.t}</time><div><b>${x.n}</b>${x.tr?' <span class="st" style="background:#fef3c7;color:#b45309">⭐ Постійна · без депозиту</span>':''} · ${x.s}<br><small style="color:var(--mute)">${x.p.toLocaleString('uk')} ₴</small> <span class="st ${s[1]}">${s[0]}</span></div><div class="btns">${b}</div></div>`}).join('');
 document.querySelectorAll('#slots [data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,+b.dataset.i));kp()}
 function act(a,i){const x=S[i];
 if(a==='came'){const d=x.st==='dep';x.st='came';log(`<b>${x.n}</b> прийшла.${d?' Депозит розблоковано — гроші залишились у клієнтки.':''}`);toast('Візит відмічено')}
@@ -155,11 +159,14 @@ sl()}
 function wl(){$('#wl').innerHTML=W.length?W.map((w,i)=>`<div class="row"><div class="nm"><b>${w.n}</b><small>${w.s} · ${w.w}</small></div><button class="btn r" data-d="${i}">Прибрати</button></div>`).join(''):'<p class="note">Список порожній</p>';document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{W.splice(+b.dataset.d,1);wl()})}
 function rt(){$('#ret').innerHTML=R.map(r=>`<div class="row"><div class="nm"><b>${r.t} · ${r.s}</b><small>${r.n}</small></div><b style="color:var(--green)">+${r.p.toLocaleString('uk')} ₴</b></div>`).join('')}
 $('#addw').onclick=()=>{W.push({n:'Нова клієнтка',s:'Манікюр + покриття',w:'будь-коли'});wl();toast('Додано в лист очікування')};
-function dn(){$('#dnote').textContent=$('#dep').classList.contains('on')?`Клієнт на послугу від ${$('#from').value} ₴ отримає посилання: на картці заблокується ${$('#amt').value} ₴. Прийшов — блокування знімається. Скасував пізніше ніж за ${$('#hrs').value} год або не прийшов — депозит утримується.`:'Депозит вимкнено: лише нагадування і підтвердження.'}
+function dn(){$('#dnote').textContent=$('#dep').classList.contains('on')?`Клієнт на послугу від ${$('#from').value} ₴ отримає посилання: на картці заблокується ${$('#amt').value} ₴. Прийшов — блокування знімається. Скасував пізніше ніж за ${$('#hrs').value} год або не прийшов — депозит утримується.`+($('#tron')&&$('#tron').classList.contains('on')?` Довірені клієнти (від ${$('#trn').value} візитів) записуються без депозиту.`:''):'Депозит вимкнено: лише нагадування і підтвердження.'}
+const TR=[['Анна К.',23],['Дарина Т.',12],['Юлія Б.',8],['Ірина П.',6],['Марія Л.',3]];
+function trl(){const n=+$('#trn').value||1,on=$('#tron').classList.contains('on');$('#trl').innerHTML=on?TR.map(t=>`<div class="row" style="padding:5px 0"><div class="nm"><b>${t[0]}</b><small>${t[1]} візитів, без неявок</small></div>${t[1]>=n?'<span class="st" style="background:#fef3c7;color:#b45309">⭐ без депозиту</span>':'<span class="st wait">ще '+(n-t[1])+' візити</span>'}</div>`).join(''):'<p class="note" style="margin:0">Депозит для всіх за правилами вище.</p>';dn()}
+$('#tron').onclick=()=>{$('#tron').classList.toggle('on');trl()};$('#trn').oninput=trl;
 ['#from','#amt','#hrs'].forEach(s=>$(s).oninput=dn);$('#save').onclick=()=>toast('Правила збережено');
 const mo=[['Лис',14],['Гру',15],['Січ',13],['Лют',12],['Бер',14],['Кві',6],['Тра',4],['Чер',3]];$('#bars').innerHTML=mo.map(m=>`<div class="bar"><u style="height:${m[1]*7}px;${m[1]>10?'background:#fca5a5':''}"></u><em>${m[0]}</em></div>`).join('');
 log('<b>Ірина П.</b> натиснула «Підтверджую» на нагадування за 24 год.');log('<b>Олена М.</b> заблокувала депозит 300 ₴ на фарбування.');log('<b>Вікторія С.</b> скасувала педикюр на 15:00 — вікно можна віддати листу очікування.');
-sl();wl();rt();dn();
+sl();wl();rt();trl();
 </script>
 
 <script>
