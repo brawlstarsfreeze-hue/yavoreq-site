@@ -39,7 +39,7 @@ document.body.appendChild(gd);
 $c('#gdOpen').onclick=()=>gd.classList.toggle('on');$c('#gdX').onclick=()=>gd.classList.remove('on');
 $c('#gdCv').onclick=()=>{gd.classList.remove('on');open()};
 let seen=false;try{seen=sessionStorage.getItem('yq_of_'+key)==='1'}catch(e){}
-if(!seen&&window.self===window.top&&!/[?&#]client/.test(location.href)){setTimeout(()=>gd.classList.add('on'),500);try{sessionStorage.setItem('yq_of_'+key,'1')}catch(e){}}
+if(!seen&&window.self===window.top&&!/[?&#](client|tour)/.test(location.href)){setTimeout(()=>{window.yqIntro?window.yqIntro():gd.classList.add('on')},500);try{sessionStorage.setItem('yq_of_'+key,'1')}catch(e){}}
 }
 })();
 window.cvChat=function(scr,cls,name,sub,color,letter){
@@ -64,7 +64,7 @@ else if(inF){css+='.top .cvbtn,.top .cvback,#hToast,#gd{display:none!important}'
 else if(!/[?&#]client/.test(location.href)&&innerWidth>=1000){
 document.body.classList.add('devon');
 css+='body.devon{background:radial-gradient(110% 80% at 30% 0,#eef2fd 0,#e3e8f5 55%,#d7deef 100%);min-height:100vh;overflow-x:hidden}'
-+'body.devon>*:not(.top):not(#dvs):not(#cv):not(#gd):not(#hTip):not(script):not(style){display:none!important}body.devon #hToast{display:none!important}'
++'body.devon>*:not(.top):not(#dvs):not(#cv):not(#gd):not(#hTip):not(#tri):not(#trs):not(#trc):not(script):not(style){display:none!important}body.devon #hToast{display:none!important}'
 +'#dvs{display:flex;justify-content:center;align-items:flex-end;gap:0;padding:34px 28px 30px;font-family:Manrope,Inter,system-ui,sans-serif}'
 +'#dvs .dl{width:var(--lw);flex:none}#dvs .lsc{background:#111;border-radius:22px 22px 0 0;padding:16px 16px 20px;box-shadow:0 30px 60px -28px rgba(13,15,23,.55)}'
 +'#dvs .lsc>div{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#fff}#dvs .lsc>div:before{content:"";position:absolute;top:-11px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#333}'
@@ -81,4 +81,102 @@ var L=document.getElementById('dvL'),Lw=L.parentElement.clientWidth,s=Lw/1280;L.
 var P=document.getElementById('dvP'),Pw=P.parentElement.clientWidth,ps=Pw/375;P.style.width='375px';P.style.height=(600/ps)+'px';P.style.transform='scale('+ps+')';}
 var s0=document.createElement('style');s0.textContent=css;document.head.appendChild(s0);css='';fit();addEventListener('resize',fit);addEventListener('load',fit);}
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+})();
+
+/* YAVOREQ guided tour */
+(function(){
+var key=(location.pathname.split('/').pop()||'').replace('.html','');
+var TOURS={
+pracivnyk:[
+ {tab:'day',el:'#loss',h:'Скільки ви втрачаєте зараз',p:'Посуньте повзунки під свій бізнес: побачите, скільки грошей щомісяця йде до конкурентів через пропущені дзвінки.'},
+ {tab:'day',el:'#feed',up:1,act:function(){var b=document.getElementById('sim');b&&b.click()},h:'Нова заявка, а вас немає',p:'Ми щойно натиснули «Нова заявка»: працівник сам відповів клієнту й записав його. Новий рядок зверху стрічки.'},
+ {cv:0,h:'Що бачить клієнт',p:'Клієнт подзвонив, ви не взяли. За 5 секунд у нього у Viber повідомлення з вибором часу. Понатискайте кнопки в телефоні.'},
+ {cv:1,h:'Відповідає в Direct 24/7',p:'Напишіть у телефоні, наприклад, «скільки коштує заміна мастила»: відповідь прийде з вашого прайсу.'},
+ {tab:'acc',el:'#vrnd',up:1,h:'Облік голосом',p:'Майстер надиктовує «взяв 2400 за мастило», і сума сама потрапляє в таблицю. Натисніть «Надиктувати».'},
+ {tab:'day',el:'#rep',h:'Звіт щовечора о 20:00',p:'У Telegram приходить підсумок: заявки, записи, дохід і прибуток за день.'}],
+nevykup:[
+ {tab:'dash',el:'#kpis',h:'Гроші в дорозі на одному екрані',p:'Одразу видно, скільки посилок чекає у відділенні і скільки грошей ви ще не отримали.'},
+ {tab:'dash',el:'#risk',h:'Ризик невикупу ще до відправки',p:'Нові замовлення система оцінює за історією номера у вашому магазині. Ризиковим пропонує передоплату. Спробуйте кнопки.'},
+ {tab:'dash',el:'#rows',up:1,h:'Нагадування в один клік',p:'Натисніть «Нагадати» біля посилки: покупець отримає повідомлення. У демо за 2 секунди він «забере» посилку.'},
+ {cv:0,h:'Що отримає покупець',p:'Нагадування у Viber з кнопками: як пройти до відділення, продовжити зберігання або відмовитись.'},
+ {tab:'set',el:'#tpl',up:1,h:'Ваш текст і канали',p:'Коли нагадувати, яким каналом і якими словами. Імʼя, суму й ТТН система підставляє сама.'}],
+'bez-neyavok':[
+ {tab:'day',el:'#kpis',h:'Неявки під контролем',p:'Скільки записів підтверджено, скільки депозитів і скільки грошей повернули зі списку очікування.'},
+ {tab:'day',el:'#slots',up:1,h:'Скасували? Вікно не пропаде',p:'Біля скасованого запису натисніть «Запропонувати листу»: вікно забере інша клієнтка за кілька хвилин.'},
+ {cv:0,h:'Нагадування з кнопками',p:'Клієнтка отримує нагадування за 24 години й підтверджує, переносить або скасовує одним дотиком.'},
+ {cv:1,h:'Депозит без штрафів',p:'На дорогі послуги блокується невелика сума на картці. Прийшла — блокування знімається.'},
+ {tab:'rules',el:'#trust',h:'Постійним клієнтам без депозиту',p:'Ті, хто ходить давно, записуються без депозиту і не ображаються. Нових попросить система.'}],
+'oplata-chek':[
+ {tab:'ord',el:'#cgo',up:1,h:'Посилання на оплату за 10 секунд',p:'Менеджер обирає товар з переписки, а система робить посилання на оплату. Натисніть «Створити посилання».'},
+ {tab:'ord',el:'#rows',up:1,h:'Оплатив, і чек створився сам',p:'Натисніть «Клієнт оплатив»: чек реєструється в податковій і одразу йде покупцю.'},
+ {cv:0,h:'Що бачить покупець',p:'Посилання в Direct, оплата Apple Pay чи карткою, і за секунду чек у тому ж чаті.'},
+ {tab:'rc',el:'#rrows',up:1,h:'Усі чеки в одному місці',p:'Жодної оплати без чека: зміна відкривається й закривається сама.'}],
+zarplata:[
+ {tab:'today',el:'#kpis',h:'Зарплата рахується сама',p:'Виручка, нараховано команді і ваш дохід після зарплат. Без Excel і вечорів з калькулятором.'},
+ {tab:'today',el:'#lvl',h:'Шкала відсотків, яка мотивує',p:'Кожен майстер бачить, скільки лишилось до вищого відсотка. Це штовхає продавати більше.'},
+ {tab:'today',el:'#vadd',up:1,h:'Додали візит, і все перерахувалось',p:'Натисніть «Додати і порахувати»: зарплата майстра й шкала оновляться одразу.'},
+ {cv:0,h:'Майстер бачить свій заробіток',p:'Щовечора в Telegram: скільки заробив за день, за місяць і скільки до наступного відсотка.'},
+ {tab:'sheet',el:'#sh',up:1,h:'Відомість за місяць',p:'Бонуси, штрафи й аванси змінюються прямо в таблиці. Файл для бухгалтера в один клік.'}],
+koshtorys:[
+ {tab:'new',el:'#it',up:1,h:'Кошторис з вашого прайсу',p:'Додаєте позиції зі списку, кількість, знижку, і сума рахується сама.'},
+ {tab:'new',el:'#pk',h:'3 варіанти замість одного',p:'Клієнт отримує Економ, Стандарт і Преміум і обирає сам, а не порівнює вас з іншими лише за ціною.'},
+ {cv:0,h:'Клієнт погоджує з телефону',p:'Красива сторінка з вашим логотипом: обрав варіант, натиснув «Погоджую», за бажанням вніс аванс.'},
+ {tab:'list',el:'#ls',up:1,h:'Ви бачите, хто відкрив і погодив',p:'Якщо клієнт мовчить 2 дні, нагадування піде само.'}],
+status:[
+ {tab:'ord',el:'#tb',up:1,h:'Усі ремонти на одному екрані',p:'Етап, термін і хто чекає погодження. Клацніть замовлення, щоб відкрити деталі.'},
+ {tab:'ord',el:'#ins',act:function(){window.yqPick&&yqPick(0)},h:'Огляд з фото 🔴🟡🟢',p:'Майстер фотографує й позначає: терміново, можна пізніше, усе добре. Клієнт бачить те саме, що й майстер.'},
+ {cv:0,h:'Клієнт погоджує сам',p:'На сайті клієнт бачить фото й погоджує кожен пункт або відкладає на потім. Спробуйте в телефоні.'},
+ {tab:'ord',el:'#later',h:'Відкладені ремонти = майбутні продажі',p:'Усе, що клієнт відклав, система нагадає йому через 2 місяці. Гроші не губляться.'}]
+};
+window.YQ_TOURS=TOURS;
+var T=TOURS[key];
+if(!T||window.self!==window.top||/[?&]m\b|[?&]in\b/.test(location.search))return;
+var css='#trs{position:fixed;z-index:1001;border-radius:14px;box-shadow:0 0 0 4px #3d6bff,0 0 0 9999px rgba(8,10,20,.6);pointer-events:none;transition:all .3s ease}'
++'#trc{position:fixed;z-index:1003;width:340px;max-width:calc(100vw - 24px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px 18px 16px;font:500 14px/1.5 Manrope,Inter,system-ui,sans-serif;color:#0d0f17;transition:top .3s,left .3s}'
++'#trc .tn{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#3d6bff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}#trc .tn i{flex:1;height:4px;border-radius:9px;background:#e6e9f2;overflow:hidden}#trc .tn i u{display:block;height:100%;background:#3d6bff;transition:width .3s}'
++'#trc h3{margin:0 0 6px;font-size:18px;line-height:1.25}#trc p{margin:0;color:#4a5164}#trc .tb{display:flex;gap:8px;margin-top:14px;align-items:center}'
++'#trc button,#tri button{border:0;border-radius:11px;padding:10px 14px;font:700 13px inherit;cursor:pointer}#trc .nx{background:#3d6bff;color:#fff;margin-left:auto}#trc .bk{background:#f0f2f7;color:#0d0f17}#trc .x{position:absolute;right:10px;top:8px;background:none;font-size:18px;color:#8a91a5;padding:4px 8px}'
++'#trc .cta{display:block;text-align:center;background:#0d0f17;color:#fff;text-decoration:none;border-radius:12px;padding:12px;font-weight:800;margin-top:12px}'
++'#tri{position:fixed;inset:0;z-index:1004;background:rgba(8,10,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Manrope,Inter,system-ui,sans-serif}'
++'#tri .bx{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center}#tri .em{font-size:40px}#tri h2{margin:6px 0 6px;font-size:22px}#tri p{color:#4a5164;margin:0 0 16px;font-size:14px;line-height:1.5}'
++'#tri .go{display:block;width:100%;background:#3d6bff;color:#fff;font-size:15px;padding:14px;border-radius:14px}#tri .row2{display:flex;gap:8px;margin-top:8px}#tri .row2 button{flex:1;background:#f0f2f7;color:#0d0f17}'
++'.trbtn{background:#3d6bff!important;color:#fff!important}'
++'.grid>*,.set>*{min-width:0}@media(max-width:980px){html,body{overflow-x:hidden}}'
++'@media(max-width:700px){#trc{left:10px!important;right:10px;width:auto;max-width:none;top:auto!important;bottom:10px;padding:14px}#trc h3{font-size:16px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var title=(document.querySelector('.top .pn')||{}).textContent||'Демо';
+var cur=-1,spot,card,wasDev=false;
+function q(s){return document.querySelector(s)}
+function setTab(t){var b=q('.tabs .tab[data-t="'+t+'"]');if(b&&!b.classList.contains('on'))b.click()}
+function cvOpen(i){var cv=q('#cv');if(!cv.classList.contains('on'))q('#cvOpen').click();var b=document.querySelectorAll('#cvTabs button')[i];b&&b.click()}
+function cvClose(){var cv=q('#cv');cv&&cv.classList.remove('on')}
+function target(s){if(s.cv!=null)return q('#cvPh');var e=q(s.el);if(e&&s.up){var c=e.closest('.card');if(c)e=c}return e}
+function place(){if(cur<0)return;var s=T[cur],e=target(s);if(!e)return;var r=e.getBoundingClientRect(),pd=8;
+ spot.style.left=(r.left-pd)+'px';spot.style.top=(r.top-pd)+'px';spot.style.width=(r.width+pd*2)+'px';spot.style.height=(r.height+pd*2)+'px';
+ var W=innerWidth,H=innerHeight,cw=card.offsetWidth,ch=card.offsetHeight,x,y,g=18;
+ if(r.right+g+cw<W-8){x=r.right+g;y=r.top}else if(r.left-g-cw>8){x=r.left-g-cw;y=r.top}else if(r.bottom+g+ch<H-8){x=r.left;y=r.bottom+g}else{x=r.left;y=r.top-g-ch}
+ x=Math.max(10,Math.min(x,W-cw-10));y=Math.max(10,Math.min(y,H-ch-10));card.style.left=x+'px';card.style.top=y+'px'}
+function show(i){cur=i;var s=T[i],last=i===T.length-1;
+ if(s.cv!=null){cvOpen(s.cv)}else{cvClose();if(s.tab)setTab(s.tab)}
+ var gd=q('#gd');gd&&gd.classList.remove('on');
+ if(s.act)setTimeout(s.act,250);
+ card.innerHTML='<button class="x" title="Закрити">×</button><div class="tn">Крок '+(i+1)+' з '+T.length+'<i><u style="width:'+((i+1)/T.length*100)+'%"></u></i></div><h3>'+s.h+'</h3><p>'+s.p+'</p>'
+  +(last?'<a class="cta" href="https://ig.me/m/yavoreq" target="_blank" rel="noopener">Хочу таке у свій бізнес → Direct</a>':'')
+  +'<div class="tb">'+(i?'<button class="bk">← Назад</button>':'')+'<button class="nx">'+(last?'Дослідити самому':'Далі →')+'</button></div>';
+ card.querySelector('.x').onclick=end;card.querySelector('.nx').onclick=function(){last?end():show(i+1)};var bk=card.querySelector('.bk');if(bk)bk.onclick=function(){show(i-1)};
+ setTimeout(function(){var e=target(s);if(e&&s.cv==null)e.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(place,380)},s.act?420:60)}
+function start(){var it=q('#tri');it&&it.remove();
+ if(document.body.classList.contains('devon')){wasDev=true;document.body.classList.remove('devon')}
+ if(!spot){spot=document.createElement('div');spot.id='trs';card=document.createElement('div');card.id='trc';document.body.appendChild(spot);document.body.appendChild(card)}
+ spot.style.display=card.style.display='block';show(0)}
+function end(){cur=-1;if(spot){spot.style.display=card.style.display='none'}cvClose();setTab(T[0].tab||'');scrollTo({top:0,behavior:'smooth'});if(wasDev){document.body.classList.add('devon');wasDev=false;dispatchEvent(new Event('resize'))}}
+addEventListener('resize',place);addEventListener('scroll',place,true);
+document.addEventListener('keydown',function(e){if(cur<0)return;if(e.key==='Escape')end();if(e.key==='ArrowRight'&&cur<T.length-1)show(cur+1);if(e.key==='ArrowLeft'&&cur>0)show(cur-1)});
+var bt=q('.cvbtn');if(bt){var b=document.createElement('button');b.className='trbtn';b.textContent='▶ Тур · 1 хв';b.onclick=start;bt.prepend(b)}
+window.yqTour=start;
+window.yqIntro=function(){var d=document.createElement('div');d.id='tri';
+ d.innerHTML='<div class="bx"><div class="em">👋</div><h2>'+title+'</h2><p>Це живе демо з вигаданими даними: усе можна натискати. Покажу головне за 1 хвилину, '+T.length+' коротких кроків.</p><button class="go">▶ Почати тур</button><div class="row2"><button class="me">Дослідити самому</button><button class="of">📦 Що ви отримаєте</button></div></div>';
+ document.body.appendChild(d);d.querySelector('.go').onclick=start;d.querySelector('.me').onclick=function(){d.remove()};
+ d.querySelector('.of').onclick=function(){d.remove();var g=q('#gd');g&&g.classList.add('on')};d.onclick=function(e){if(e.target===d)d.remove()}};
+if(/[?&#]tour/.test(location.href))setTimeout(start,600);
 })();
