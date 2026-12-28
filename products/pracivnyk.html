@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ШІ-працівник — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">ШІ-працівник</span><span class="badge">Приклад даних · СТО «АвтоДок», 2 бокси</span></div>
+<div class="tabs"><button class="tab on" data-t="day">Що зроблено сьогодні</button><button class="tab" data-t="bk">Записи</button><button class="tab" data-t="acc">Облік голосом</button><button class="tab" data-t="cfg">Що він знає і вміє</button></div>
+<main>
+<section id="day">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card"><div class="hd2"><h3 style="margin:0">Стрічка роботи за сьогодні</h3><button class="btn" id="sim" style="margin-left:auto">▶ Нова заявка (демо)</button></div>
+   <p class="note" style="margin:0 0 10px">Кожен рядок — те, що ШІ-працівник зробив сам, без участі людини. Натисніть кнопку, щоб побачити, як він обробляє нову заявку.</p>
+   <div class="feed" id="feed"></div></div>
+  <div class="card"><h3>Потребує вашої уваги</h3><div id="need"></div>
+   <h3 style="margin-top:16px">Звіт, який прийде о 20:00</h3><div class="rcpt" id="rep"></div></div>
+ </div>
+</section>
+<section id="bk" class="hide">
+ <div class="card tbl"><h3>Записи на сьогодні й завтра</h3><p class="note" style="margin:0 0 10px">Синім позначено записи, які ШІ-працівник зробив сам — з пропущеного дзвінка, Direct чи Viber.</p>
+ <div class="flt" id="dayf"><button class="chip on" data-d="0">Сьогодні, 28 груд</button><button class="chip" data-d="1">Завтра, 29 груд</button></div>
+ <table><thead><tr><th>Час</th><th>Бокс 1</th><th>Бокс 2</th></tr></thead><tbody id="slots"></tbody></table></div>
+</section>
+<section id="acc" class="hide">
+ <div class="kpis k4" id="akpi"></div>
+ <div class="grid">
+  <div class="card tbl"><h3>Доходи й витрати</h3><table><thead><tr><th>Час</th><th>Що</th><th>Звідки</th><th style="text-align:right">Сума</th></tr></thead><tbody id="ops"></tbody></table></div>
+  <div class="card"><h3>🎙 Надиктуйте як голосове</h3>
+   <p class="note" style="margin:0 0 6px">Насправді майстер просто записує голосове боту в Telegram. Тут можна написати фразу або натиснути «Надиктувати».</p>
+   <input type="text" id="vt" placeholder="напр.: взяв 1800 за колодки на Пассаті">
+   <div class="btns" style="margin-top:10px"><button class="btn" id="vadd">Записати</button><button class="btn g" id="vrnd">🎙 Надиктувати (демо)</button></div>
+   <div id="vres"></div>
+   <p class="note">Розуміє: «взяв / отримав / клієнт оплатив» — дохід; «витратив / купив / заплатив за» — витрата.</p></div>
+ </div>
+</section>
+<section id="cfg" class="hide"><div class="set">
+ <div class="card"><h3>Обов'язки працівника</h3><div id="mods"></div><p class="note">Можна почати з одного модуля, наприклад з дзвінків, і підключати інші пізніше.</p></div>
+ <div class="card"><h3>Що він знає про ваш бізнес</h3><p class="note" style="margin:0 0 8px">Відповідає клієнтам тільки з цих даних. Чого тут немає, те передає вам, а не вигадує.</p>
+  <div id="kb"></div>
+  <label class="f">Робочі години</label><input type="text" value="Пн–Сб 8:00–19:00, неділя — вихідний">
+  <label class="f">Адреса</label><input type="text" value="вул. Промислова, 14 (заїзд з боку АЗС)">
+  <label class="f">Стиль спілкування</label><select><option>Дружньо, на «ви», з емодзі</option><option>Коротко й по-діловому</option></select></div>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2400)};
+const TABS=['day','bk','acc','cfg'];
+document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.toggle('on',x===b));TABS.forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t));render()});
+const fmt=n=>n.toLocaleString('uk')+' ₴';
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let PRICES=[['Заміна мастила з фільтром',600],['Заміна передніх колодок',700],['Комп\'ютерна діагностика',500],['Діагностика ходової',400],['Розвал-сходження',900],['Заміна ГРМ',3500]];
+let FEED=[
+ {t:'07:12',i:'📞',h:'Пропущений дзвінок · +380 67 *** 21 14',x:'Майстрів ще не було. Надіслав у Viber: «Ми відкриваємось о 8:00, запишу вас зараз». Клієнт обрав завтра 9:00.',r:'Записано',m:700},
+ {t:'08:05',i:'🎙',h:'Голосове від майстра Олега',x:'«Купив два фільтри по 350». Записав у витрати: 700 ₴, запчастини.',r:'Облік',m:0},
+ {t:'09:31',i:'💬',h:'Direct · @andrii.kv',x:'Питав ціну заміни мастила на Skoda. Відповів з прайсу (600 ₴ робота), запропонував сьогодні 16:00 — погодився.',r:'Записано',m:1800},
+ {t:'10:47',i:'📞',h:'Пропущений дзвінок · +380 93 *** 08 52',x:'Майстер під машиною. Написав клієнту, той відповів: «стукає підвіска». Записав на діагностику ходової завтра 11:00.',r:'Записано',m:400},
+ {t:'12:20',i:'⭐',h:'Запит відгуку · Віктор, Toyota Camry',x:'Після ремонту надіслав подяку й посилання на Google. Віктор поставив 5★.',r:'Відгук',m:0},
+ {t:'13:58',i:'💬',h:'Viber · Наталя',x:'Питала «а гарантія на роботу є?». Такої відповіді в базі немає — передав вам.',r:'Вам',m:0}];
+let NEED=[{t:'13:58',x:'Наталя у Viber питає про гарантію на роботу. Відповісти?',b:'Відповісти'},{t:'11:15',x:'Петро не прийшов на 11:00. Запропонувати йому інший час?',b:'Запропонувати'}];
+let BK={0:{'08:00':['Toyota Camry · ТО','Віктор',0],'09:00':['VW Passat · колодки','Сергій',0],'10:00':[null,null,0,'Renault Megane · ходова','Петро',0],'12:00':['Skoda Fabia · мастило','Ірина',0],'14:00':[null,null,0,'BMW E90 · діагностика','Максим',1],'16:00':['Skoda Octavia · мастило','@andrii.kv',1]},
+ 1:{'09:00':['Ford Focus · колодки','Іван',1],'11:00':[null,null,0,'Opel Astra · ходова','Олександр',1],'13:00':['Kia Ceed · ГРМ','Роман',0]}};
+const HOURS=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+let D=0;
+let OPS=[{t:'08:05',x:'Два масляні фільтри',s:-700,src:'🎙 голос'},{t:'09:40',x:'ТО Toyota Camry',s:3200,src:'🎙 голос'},{t:'11:10',x:'Колодки VW Passat',s:2100,src:'🎙 голос'},{t:'12:30',x:'Обід для бригади',s:-450,src:'🎙 голос'},{t:'13:20',x:'Мастило Skoda Fabia',s:1900,src:'📸 фото чека'}];
+const SIM=[
+ {i:'📞',h:'Пропущений дзвінок · +380 50 *** 77 03',x:'Майстри зайняті. Надіслав у Viber пропозицію запису — клієнт обрав завтра 13:00, розвал-сходження.',r:'Записано',m:900,bk:[1,'13:00','Mazda 6 · розвал','Юрій']},
+ {i:'💬',h:'Direct · @olena_car',x:'Запитала, скільки коштує діагностика. Відповів: 500 ₴, ~30 хв. Записав на сьогодні 15:00.',r:'Записано',m:500,bk:[0,'15:00','Hyundai i30 · діагностика','@olena_car']},
+ {i:'💬',h:'Viber · Андрій',x:'«Ви працюєте в неділю?» — відповів, що неділя вихідний, і запропонував понеділок 8:00.',r:'Відповів',m:0},
+ {i:'📞',h:'Пропущений дзвінок · +380 97 *** 45 19',x:'Клієнт не відповів на повідомлення 15 хв. Нагадав ще раз і поставив вам задачу передзвонити.',r:'Вам',m:0,need:'Клієнт +380 97 *** 45 19 не відповів. Передзвонити?'}];
+let si=0;
+function kp(){const f=FEED,b=f.filter(x=>x.r==='Записано').length,calls=f.filter(x=>x.i==='📞').length,money=f.reduce((a,x)=>a+x.m,0);
+$('#kpis').innerHTML=[['Заявок оброблено',f.filter(x=>x.i!=='🎙').length,'без участі людей'],['Пропущених дзвінків урятовано',calls,'кожному відповів за 5 сек'],['Нових записів',b,''],['Принесено грошей',fmt(money),'за сьогодні'],['Ваш час',f.length*4+' хв','зекономлено']].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+const rc=r=>r==='Записано'?'ok':r==='Вам'?'wait':'way';
+function fd(){$('#feed').innerHTML=FEED.slice().reverse().map(e=>`<div class="fi"><div class="av2" style="background:#eef2ff;font-size:17px">${e.i}</div><div class="tx"><b>${e.h}</b><div style="color:var(--mute);margin-top:2px">${e.x}</div></div><div style="text-align:right;flex:none"><div class="ttn">${e.t}</div><span class="st ${rc(e.r)}">${e.r}</span>${e.m?`<div style="font-weight:800;margin-top:4px">+${fmt(e.m)}</div>`:''}</div></div>`).join('')}
+function nd(){$('#need').innerHTML=NEED.length?NEED.map((n,i)=>`<div class="rule"><div class="ttn">${n.t}</div><div style="margin:4px 0 8px">${n.x}</div><button class="btn" data-n="${i}">${n.b}</button></div>`).join(''):'<div class="ok2">Усе під контролем — питань до вас немає.</div>';
+document.querySelectorAll('#need [data-n]').forEach(b=>b.onclick=()=>{NEED.splice(+b.dataset.n,1);toast('Готово — ШІ-працівник надіслав відповідь клієнту');render()})}
+function rp(){const inc=OPS.filter(o=>o.s>0).reduce((a,o)=>a+o.s,0),out=-OPS.filter(o=>o.s<0).reduce((a,o)=>a+o.s,0),bk=Object.keys(BK[1]).length;
+$('#rep').textContent=`📊 АвтоДок · підсумок дня\n\nЗаявок: ${FEED.filter(x=>x.i!=='🎙').length} (урятовано дзвінків: ${FEED.filter(x=>x.i==='📞').length})\nНових записів: ${FEED.filter(x=>x.r==='Записано').length}\nДохід: ${fmt(inc)}\nВитрати: ${fmt(out)}\nПрибуток: ${fmt(inc-out)}\n\nЗавтра записано: ${bk} авто\nЧекають вашої відповіді: ${NEED.length}`}
+function sl(){const day=BK[D];$('#slots').innerHTML=HOURS.map(h=>{const r=day[h]||[];const cell=(a,c,ai)=>a?`<div class="rule" style="margin:0;padding:8px;${ai?'background:#eef2ff;border-color:#c7d4ff':''}"><b>${a}</b><div class="note" style="margin:2px 0 0">${c}${ai?' · <b style="color:var(--blue)">записав ШІ</b>':''}</div></div>`:'<span style="color:#b6bccb">вільно</span>';return `<tr><td class="ttn">${h}</td><td>${cell(r[0],r[1],r[2])}</td><td>${cell(r[3],r[4],r[5])}</td></tr>`}).join('')}
+document.querySelectorAll('#dayf .chip').forEach(c=>c.onclick=()=>{D=+c.dataset.d;document.querySelectorAll('#dayf .chip').forEach(x=>x.classList.toggle('on',x===c));sl()});
+function ac(){const inc=OPS.filter(o=>o.s>0).reduce((a,o)=>a+o.s,0),out=-OPS.filter(o=>o.s<0).reduce((a,o)=>a+o.s,0);
+$('#akpi').innerHTML=[['Дохід сьогодні',fmt(inc)],['Витрати',fmt(out)],['Прибуток',fmt(inc-out)],['Записів голосом',OPS.filter(o=>o.src.includes('голос')).length]].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b></div>`).join('');
+$('#ops').innerHTML=OPS.slice().reverse().map(o=>`<tr><td class="ttn">${o.t}</td><td>${o.x}</td><td>${o.src}</td><td style="text-align:right;font-weight:800;color:${o.s>0?'var(--green)':'var(--red)'}">${o.s>0?'+':'−'}${fmt(Math.abs(o.s))}</td></tr>`).join('')}
+function parse(t){const s=t.toLowerCase();let m=s.match(/(\d[\d\s]*)(?:\s*(тис|тисяч|k))?/);if(!m)return null;let n=parseInt(m[1].replace(/\s/g,''));if(m[2])n*=1000;
+const out=/(витрат|купи|заплати|оренд|комуналк|зарплат|обід)/.test(s)&&!/(клієнт оплатив|взяв|отримав)/.test(s);
+let x=t.replace(m[0],'').replace(/^(я\s)?(взяв|отримав|витратив|купив|заплатив|клієнт оплатив)\s*/i,'').replace(/^\s*(грн|гривень|₴)?\s*(за|на)?\s*/i,'').trim();x=x.charAt(0).toUpperCase()+x.slice(1);
+return {t:now(),x:x||(out?'Витрата':'Оплата'),s:out?-n:n,src:'🎙 голос'}}
+const PH=['взяв 2400 за мастило на Октавії','купив колодки за 1150','клієнт оплатив 3500 за ГРМ','заплатив 800 за вивіз шин','отримав 900 за розвал на Мазді'];let pi=0;
+$('#vrnd').onclick=()=>{$('#vt').value=PH[pi++%PH.length];$('#vadd').click()};
+$('#vadd').onclick=()=>{const o=parse($('#vt').value);if(!o){$('#vres').innerHTML='<div class="warn">Не знайшов суму. Скажіть, наприклад: «взяв 1500 за діагностику».</div>';return}
+OPS.push(o);FEED.push({t:o.t,i:'🎙',h:'Голосове від майстра',x:`«${$('#vt').value}». Записав: ${o.s>0?'дохід':'витрата'} ${fmt(Math.abs(o.s))}.`,r:'Облік',m:0});
+$('#vres').innerHTML=`<div class="ok2">✅ Зрозумів так: <b>${o.s>0?'Дохід':'Витрата'} ${fmt(Math.abs(o.s))}</b> — ${o.x}</div>`;$('#vt').value='';render()};
+$('#sim').onclick=()=>{const s=SIM[si++%SIM.length];FEED.push({t:now(),i:s.i,h:s.h,x:s.x,r:s.r,m:s.m});if(s.bk){const [d,h,a,c]=s.bk;BK[d][h]=BK[d][h]&&BK[d][h][0]?[BK[d][h][0],BK[d][h][1],BK[d][h][2],a,c,1]:[a,c,1]}if(s.need)NEED.unshift({t:now(),x:s.need,b:'Передзвоню'});toast(s.r==='Записано'?'Нова заявка — і вже записано без вас':'Нова заявка оброблена');render()};
+const MODS=[['📞 Пропущені дзвінки','Пише клієнту у Viber/SMS за 5 секунд і записує',1],['💬 Direct і Viber','Відповідає на питання з вашого прайсу 24/7',1],['📅 Записи й нагадування','Веде графік боксів, нагадує клієнтам за день',1],['🎙 Облік голосом','Голосові й фото чеків — у таблицю доходів і витрат',1],['⭐ Відгуки в Google','Після візиту просить відгук, скарги — вам',1],['📊 Звіт щовечора','Підсумок дня в Telegram о 20:00',1],['🗣 Голосом бере трубку','Преміум: ШІ сам відповідає на дзвінок',0]];
+$('#mods').innerHTML=MODS.map(m=>`<div class="tg"><span><b>${m[0]}</b><br><small style="color:var(--mute)">${m[1]}</small></span><button class="sw ${m[2]?'on':''}" onclick="this.classList.toggle('on')"></button></div>`).join('');
+function kbd(){$('#kb').innerHTML=PRICES.map((p,i)=>`<div class="row"><div class="nm">${p[0]}</div><input type="number" data-i="${i}" value="${p[1]}" style="width:100px"> ₴</div>`).join('');document.querySelectorAll('#kb input').forEach(x=>x.onchange=()=>{PRICES[x.dataset.i][1]=+x.value;toast('Ціну оновлено — працівник уже відповідає з новою')})}
+kbd();
+function render(){kp();fd();nd();rp();sl();ac()}
+render();
+</script>
+<script>
+window.CV={tabs:[['call','Клієнт дзвонить'],['direct','Клієнт пише в Direct'],['own','Власник у Telegram']],
+render(ch,scr){
+ const P=(typeof PRICES!=='undefined'?PRICES:[]),pr=n=>{const p=P.find(x=>x[0].includes(n));return p?p[1].toLocaleString('uk')+' ₴':'—'};
+ const push=(e,bk)=>{if(typeof FEED!=='undefined'){FEED.push(Object.assign({t:now()},e));if(bk){const o=BK[bk[0]][bk[1]];BK[bk[0]][bk[1]]=o&&o[0]?[o[0],o[1],o[2],bk[2],bk[3],1]:[bk[2],bk[3],1]}render()}};
+ if(ch==='own'){const c=cvChat(scr,'tgm','ШІ-працівник · АвтоДок','бот','#1d4ed8','Ш');
+  c.msg('📞 Новий запис з пропущеного дзвінка\n\nІван · Ford Focus 2012\nПроблема: скрипить при гальмуванні\nЗаписано: завтра 9:00, бокс 1\nОрієнтовно: колодки, '+pr('колодок')+' робота');
+  c.msg('🎙 0:04  «Взяв 2400 за мастило на Октавії»',1,900);
+  c.msg('✅ Записав: дохід 2 400 ₴ — мастило, Skoda Octavia',0,1700).then(()=>c.kbd([['📊 Звіт за день',()=>{c.msg('📊 Звіт за день',1);c.msg((typeof $!=='undefined'&&document.querySelector('#rep'))?document.querySelector('#rep').textContent:'Звіт готовий',0,600)}],['❓ Що чекає на мене',()=>{c.msg('❓ Що чекає на мене',1);c.msg((typeof NEED!=='undefined'&&NEED.length)?NEED.map(n=>'• '+n.x).join('\n'):'Нічого — усе оброблено 👌',0,600)}]]));return}
+ if(ch==='direct'){const c=cvChat(scr,'sms','autodok.lviv','Instagram · відповідає ШІ','#c026d3','А');
+  const inp=document.createElement('div');inp.style.cssText='display:flex;gap:6px;padding:8px;border-top:1px solid #eee;background:#fff';inp.innerHTML='<input placeholder="Напишіть питання…" style="flex:1;border:1px solid #e3e6ef;border-radius:18px;padding:8px 12px;font:inherit;font-size:13px"><button style="border:0;background:#3d6bff;color:#fff;border-radius:18px;padding:0 12px;font-weight:700;cursor:pointer">→</button>';scr.appendChild(inp);
+  const I=inp.querySelector('input'),B=inp.querySelector('button');
+  const R=[[/мастил|масл|олив/,()=>'Заміна мастила з фільтром — '+pr('мастила')+' за роботу 🛢 Мастило можна своє або наше. Записати вас? Вільно сьогодні о 17:00 або завтра о 10:00.'],
+   [/колодк|гальм|скрип/,()=>'Заміна передніх колодок — '+pr('колодок')+' за роботу, колодки підберемо під ваше авто. Записати на завтра 9:00 чи 14:00?'],
+   [/діагност|check|чек|помилк/,()=>'Комп\'ютерна діагностика — '+pr('Комп')+', займає близько 30 хвилин 🔍 Можемо сьогодні о 15:00.'],
+   [/стук|ходов|підвіск/,()=>'Схоже, треба глянути ходову. Діагностика ходової — '+pr('ходової')+'. Записати вас на завтра 11:00?'],
+   [/адрес|де ви|як доїхати|знаход/,()=>'Ми на вул. Промисловій, 14 — заїзд з боку АЗС 📍'],
+   [/працюєте|графік|години|неділ|субот|відкрит/,()=>'Працюємо Пн–Сб з 8:00 до 19:00, неділя — вихідний 🙂'],
+   [/запиш|записат|давайте|^так|^ок/,()=>'#BOOK'],
+   [/ціна|скільки|вартість|коштує/,()=>'Підкажіть, будь ласка, що саме потрібно зробити? Наприклад: мастило, колодки, діагностика, ходова 🙂']];
+  const reply=t=>{const s=t.toLowerCase();const r=R.find(x=>x[0].test(s));
+   if(!r){c.sys('ШІ передав питання власнику');c.msg('Хороше питання! Уточню в майстра й відпишу протягом 15 хвилин 🙌',0,900);push({i:'💬',h:'Direct · autodok.lviv',x:'Питання «'+t+'» — відповіді в базі немає, передав вам.',r:'Вам',m:0});return}
+   const a=r[1]();if(a==='#BOOK'){c.msg('Чудово! Оберіть зручний час 👇',0,700).then(()=>c.kbd([['Сьогодні 17:00',()=>bk('сьогодні 17:00',0,'17:00')],['Завтра 10:00',()=>bk('завтра 10:00',1,'10:00')]]));return}
+   c.msg(a,0,900)};
+  const bk=(lbl,d,h)=>{c.msg(lbl,1);c.msg('✅ Записала вас на '+lbl+'. Адреса: вул. Промислова, 14. За день нагадаю 🙌',0,600);push({i:'💬',h:'Direct · новий клієнт',x:'Поспілкувався в Direct і записав на '+lbl+'.',r:'Записано',m:600},[d,h,'Запис з Direct','новий клієнт'])};
+  const send=()=>{const t=I.value.trim();if(!t)return;I.value='';c.msg(t,1);reply(t)};B.onclick=send;I.onkeydown=e=>{if(e.key==='Enter')send()};
+  c.msg('Привіт! Це СТО «АвтоДок» 👋 Чим допомогти?');
+  c.msg('Спробуйте написати: «скільки коштує заміна мастила?», «стукає підвіска», «де ви?», «запишіть мене»',0,500).then(d=>{d.style.background='#fff7ed';d.style.fontSize='12px'});return}
+ // call
+ scr.className='scr';scr.innerHTML='<div class="sb" style="color:#fff;background:#0a0b10"><span>9:41</span><span>●●● 5G ▮</span></div><div style="flex:1;background:linear-gradient(#1e293b,#0a0b10);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px"><div style="width:84px;height:84px;border-radius:50%;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:34px">🔧</div><div style="font-size:20px;font-weight:800">СТО «АвтоДок»</div><div id="cs" style="color:#94a3b8">Виклик…</div><button id="cb" style="margin-top:30px;width:64px;height:64px;border-radius:50%;border:0;background:#ef4444;color:#fff;font-size:26px;cursor:pointer">✆</button><div style="font-size:11px;color:#64748b;margin-top:10px">Майстер зараз під машиною і не бере трубку</div></div>';
+ let done=false;const go=()=>{if(done)return;done=true;const c=cvChat(scr,'viber','АвтоДок','Viber · ШІ-працівник','#7360f2','А');
+  c.sys('Пропущений дзвінок · щойно');
+  c.msg('Вітаємо! Це СТО «АвтоДок» 🔧 Вибачте, майстри зараз на роботі й не змогли взяти трубку. Що сталося з авто?',0,400).then(()=>c.kbd([['Скрипить при гальмуванні',()=>st('Скрипить при гальмуванні','Схоже на колодки. Заміна — '+pr('колодок')+' за роботу.')],['Горить «Check Engine»',()=>st('Горить «Check Engine»','Потрібна комп\'ютерна діагностика — '+pr('Комп')+', ~30 хв.')],['Треба замінити мастило',()=>st('Треба замінити мастило','Заміна мастила з фільтром — '+pr('мастила')+' за роботу.')]]));
+  const st=(a,b)=>{c.msg(a,1);c.msg(b+' Коли вам зручно приїхати?',0,700).then(()=>c.kbd([['Завтра 9:00',()=>fin('завтра 9:00',1,'09:00',a)],['Завтра 15:00',()=>fin('завтра 15:00',1,'15:00',a)],['Передзвоніть мені',()=>{c.msg('Передзвоніть мені',1);c.msg('Добре! Майстер передзвонить вам протягом години 📞',0,600);push({i:'📞',h:'Пропущений дзвінок · новий клієнт',x:'Клієнт попросив передзвонити ('+a.toLowerCase()+'). Поставив задачу майстру.',r:'Вам',m:0})}]]))};
+  const fin=(lbl,d,h,a)=>{c.msg(lbl,1);c.msg('✅ Записали вас на '+lbl+'.\n📍 вул. Промислова, 14\nЗа день нагадаємо. Гарного дня! 🙌',0,600);push({i:'📞',h:'Пропущений дзвінок · новий клієнт',x:'Майстри були зайняті. Написав у Viber, клієнт: «'+a+'». Записав на '+lbl+'.',r:'Записано',m:700},[d,h,a,'новий клієнт'])}};
+ setTimeout(()=>{const s=scr.querySelector('#cs');if(s)s.textContent='Абонент не відповідає…'},1600);
+ setTimeout(go,3200);scr.querySelector('#cb').onclick=go},
+info:`<h2>Як працює ШІ-працівник</h2><p class="sub">Один помічник бере на себе пропущені дзвінки, листування в Direct і Viber, записи, облік і звіти. Власник бачить усе в Telegram і втручається лише тоді, коли справді потрібно.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Пропущені дзвінки: ваш номер переадресовує дзвінки без відповіді на віртуальний номер (Binotel, Ringostat тощо), і система за секунди пише клієнту у Viber чи SMS.</li>
+<li><span class="ok">Можна.</span> Direct: через офіційне API Instagram. <span class="warn">Потрібно:</span> бізнес-акаунт Instagram, підключений до сторінки Facebook.</li>
+<li><span class="ok">Можна.</span> Відповіді дає ШІ, але тільки з вашого прайсу й правил. Чого немає в базі, те він не вигадує, а передає вам.</li>
+<li><span class="ok">Можна.</span> Облік голосом: голосове в Telegram перетворюється на текст і запис у таблиці. Бот завжди показує, що зрозумів, і дає кнопку «Виправити».</li>
+<li><span class="warn">Потрібно:</span> Viber і SMS платні за кожне повідомлення. Голосовий ШІ, який сам бере трубку, — окремий преміум-модуль з оплатою за хвилини.</li></ul>
+<div class="note">Усі дані в демо вигадані. Відповіді в Direct тут імітує простий сценарій. Справжній ШІ розуміє будь-яке формулювання.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
