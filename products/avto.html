@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоматизації під ключ — YAVOREQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#16a34a;--amber:#d97706;--red:#dc2626;--violet:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0a0b10;color:#fff;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--blue)}
+.top .sep{opacity:.3}.top .pn{font-weight:600}
+.badge{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:99px;color:#c9cfe0}
+.tabs{display:flex;gap:6px;padding:14px 24px 0}
+.tab{border:0;background:transparent;padding:9px 14px;border-radius:10px;font-weight:600;color:var(--mute);cursor:pointer}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+main{padding:16px 24px 40px;max-width:1280px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi s{text-decoration:none;font-size:12px;color:var(--mute);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.st{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.st.way{background:#eef2ff;color:var(--blue)}.st.wait{background:#fff7ed;color:var(--amber)}.st.late{background:#fef2f2;color:var(--red)}.st.ok{background:#f0fdf4;color:var(--green)}.st.back{background:#f4f4f5;color:#52525b}
+.ttn{font-family:ui-monospace,monospace;font-size:12px;color:var(--mute)}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.g{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.45;cursor:default}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:stretch;position:relative}
+.bar u{display:block;border-radius:5px 5px 0 0;background:var(--blue)}.bar u.r{background:#fca5a5;border-radius:0}
+.bar em{font-style:normal;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--blue)}.lg span.r:before{background:#fca5a5}
+.log{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.lgi{font-size:12px;padding:8px 10px;background:var(--bg);border-radius:9px}.lgi b{font-weight:700}.lgi small{display:block;color:var(--mute);margin-top:2px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{width:40px;height:23px;border-radius:99px;background:#d4d8e3;position:relative;cursor:pointer;border:0;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--blue)}.sw.on:after{left:20px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.vars button{border:1px dashed #b9c3e8;background:#f5f7ff;color:var(--blue);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer}
+.phone{background:#e9ecf4;border-radius:22px;padding:16px;min-height:260px}
+.bub{background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:92%;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.06);white-space:pre-wrap}
+.ch{font-size:11px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--violet)}.dot.t{background:#229ed9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0a0b10;color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hide{display:none!important}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.set{grid-template-columns:1fr}.tbl{overflow:auto}}
+
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block}.row .nm small{color:var(--mute);font-size:12px}
+.av2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn.r{background:#fef2f2;color:var(--red)}.btn.gr{background:#f0fdf4;color:var(--green)}.btn.k{background:var(--ink)}
+.st.vi{background:#f5f3ff;color:var(--violet)}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rule .hd2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rule .hd2 b{flex:1}
+.kw{display:inline-block;background:#eef2ff;color:var(--blue);font-weight:700;font-size:12px;border-radius:7px;padding:3px 8px;margin:2px 4px 2px 0}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.fi{display:flex;gap:10px;padding:10px;border-radius:12px;background:var(--bg);animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+.fi .tx{flex:1;font-size:13px}.fi .tx small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(10,11,16,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}.modal .mb{background:#fff;border-radius:18px;padding:22px;width:420px;max-width:94vw;max-height:90vh;overflow:auto;position:relative}
+.modal .x2{position:absolute;right:12px;top:10px;border:0;background:#eef0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.rcpt{font-family:ui-monospace,monospace;font-size:12px;background:#fffdf5;border:1px dashed #d6d0b8;border-radius:10px;padding:14px;line-height:1.6;white-space:pre-wrap}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.slot time{font-weight:800;font-size:15px}
+.ph{display:flex;flex-direction:column;height:100%}.ph .pc{flex:1;overflow:auto;padding:14px;font-size:13px;line-height:1.4}
+.ph h4{font-size:16px;margin:2px 0 8px}.ph .pb{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#3d6bff;color:#fff;margin-top:10px}
+.ph .pb.l{background:#eef2ff;color:#3d6bff}.ph .pcard{background:#f4f6fb;border-radius:12px;padding:11px;margin:8px 0}
+.ph .opt{display:inline-block;border:1.5px solid #e3e6ef;border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12px;cursor:pointer;background:#fff}
+.ph .opt.on{border-color:#3d6bff;background:#eef2ff;color:#3d6bff}.ph label{display:block;font-size:11px;font-weight:800;color:#5d6478;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.ph input,.ph select{width:100%;border:1px solid #e3e6ef;border-radius:10px;padding:9px;font:inherit;background:#fff}
+.cell{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-weight:700;font-size:12px;cursor:pointer;user-select:none;background:#fff}
+.cell.r{background:#eef2ff;color:var(--blue);border-color:#c7d4ff}.cell.v{background:#f5f3ff;color:var(--violet);border-color:#ddd3fe}.cell.x{color:#b6bccb}
+.warn{background:#fff7ed;color:var(--amber);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.ok2{background:#f0fdf4;color:var(--green);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px}.tl i{width:14px;height:14px;border-radius:50%;background:#d4d8e3;flex:none;margin-top:2px}.tl .d i{background:var(--green)}.tl .c i{background:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.tl .c b{color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+.load{height:6px;border-radius:9px;background:#e3e6ef;overflow:hidden;margin-top:6px}.load u{display:block;height:100%;background:var(--blue)}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dg{border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;background:#fff;font-size:12px}.dg b{font-size:13px}.dg.full{background:#fef2f2;border-color:#fecaca}
+.cert{border-radius:14px;padding:16px;color:#fff;position:relative;overflow:hidden}
+@media print{body *{visibility:hidden}#printarea,#printarea *{visibility:visible}#printarea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">Автоматизації під ключ</span><span class="badge">Приклад даних · онлайн-магазин «Затишок», дім і декор</span></div>
+<div class="tabs"><button class="tab on" data-t="run">Мої сценарії</button><button class="tab" data-t="new">Новий сценарій</button><button class="tab" data-t="cat">Готові сценарії</button><button class="tab" data-t="log">Історія</button><button class="tab" data-t="int">Підключення</button></div>
+<style>
+.fl{display:flex;flex-direction:column;gap:6px}
+.nd{border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff;transition:all .3s}
+.nd small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--mute);text-transform:uppercase;margin-bottom:3px}
+.nd b{font-size:14px}.nd .dt{font-size:12.5px;color:var(--mute);margin-top:2px}
+.nd.on{border-color:var(--blue);box-shadow:0 0 0 4px #dbe5ff}.nd.ok{border-color:var(--green);background:#f0fdf4}.nd.no{border-color:#fca5a5;background:#fef2f2}
+.ar{text-align:center;color:#b6bccb;font-size:15px;line-height:1}
+.acl div{font-size:13px;padding:3px 0;opacity:.35;transition:opacity .3s}.acl div.d{opacity:1}
+.scn{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;background:#fff}
+.scn .ic{width:40px;height:40px;border-radius:12px;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.scn .rl{font-size:12.5px;color:var(--mute);margin-top:2px}.scn .rl i{font-style:normal;font-weight:700;color:var(--ink)}
+.scn.off{opacity:.55}
+.bld{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.bk{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:#fff}.bk>small{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.bk.k1>small{color:var(--blue)}.bk.k2>small{color:var(--amber)}.bk.k3>small{color:var(--green)}
+.ac{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;margin:3px 3px 0 0;font-weight:700;font-size:12.5px;cursor:pointer;background:#fff;user-select:none}.ac.on{border-color:var(--blue);background:#eef2ff;color:var(--blue)}
+.nl{background:linear-gradient(120deg,#0d0f17,#1c2340);color:#fff;border:0}.nl textarea{color:#0d0f17;background:#fff;width:100%;min-height:64px;border-radius:12px;border:0;padding:12px;font:inherit;font-size:15px;resize:vertical}
+.nl .ex{display:inline-block;background:rgba(255,255,255,.1);color:#dfe5ff;border-radius:999px;padding:5px 11px;margin:6px 6px 0 0;font-size:12.5px;cursor:pointer}
+.tpl{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.tpl .tg2{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}.tpl p{margin:0;font-size:13px;color:var(--mute)}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ig .row{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+@media(max-width:980px){.bld,.cg{grid-template-columns:1fr}.ig{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section id="run">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card"><div class="hd2"><h3 style="margin:0">Працюють зараз</h3><button class="btn g" id="addsc" style="margin-left:auto">+ Новий сценарій</button></div>
+   <p class="note" style="margin:4px 0 10px">Кожен сценарій — це правило «Коли → Якщо → Зробити». Вимкнути можна одним перемикачем.</p>
+   <div id="scl"></div></div>
+  <div class="card" id="flow"><div class="hd2"><h3 style="margin:0">Живий запуск</h3><button class="btn" id="go" style="margin-left:auto">▶ Запустити подію (демо)</button></div>
+   <p class="note" style="margin:4px 0 10px">Так кожне спрацювання виглядає зсередини. Натискайте кілька разів: події різні, і не всі проходять умову.</p>
+   <div class="fl" id="fl"></div></div>
+ </div>
+</section>
+<section id="new" class="hide">
+ <div class="card nl" id="nl"><h3 style="color:#fff;margin-bottom:4px">✨ Опишіть правило звичайними словами</h3>
+  <p style="color:#aab4d4;margin:0 0 10px;font-size:13.5px">Не треба розбиратися в налаштуваннях. Напишіть, що має відбуватися, і система складе сценарій. Ви лише перевіряєте й вмикаєте.</p>
+  <textarea id="nlt" placeholder="Наприклад: коли приходить замовлення більше 3000 грн — напиши мені в Telegram і додай у таблицю"></textarea>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="nlb" style="padding:11px 16px">Скласти сценарій →</button><span style="color:#aab4d4;font-size:12.5px">Спробуйте приклад:</span></div>
+  <div id="nlx"></div></div>
+ <div class="card" style="margin-top:16px"><div class="hd2"><h3 style="margin:0">Сценарій</h3><input type="text" id="bn" value="Мій новий сценарій" style="max-width:340px;margin-left:auto"></div>
+  <div class="bld">
+   <div class="bk k1"><small>① Коли</small><select id="bt"></select><div class="note" id="btn2" style="margin:8px 0 0"></div></div>
+   <div class="bk k2"><small>② Якщо</small><input type="text" id="bc" placeholder="Без умови — спрацьовує завжди"><div class="note" style="margin:8px 0 0">Наприклад: «Сума &gt; 2000 ₴», «Днів ≥ 3», «Місто = Київ»</div></div>
+   <div class="bk k3"><small>③ Зробити</small><div id="ba"></div></div>
+  </div>
+  <div class="btns" style="margin-top:14px"><button class="btn g" id="btest">🧪 Перевірити на прикладі</button><button class="btn" id="bsave">Зберегти й увімкнути</button></div>
+  <div id="bres"></div></div>
+</section>
+<section id="cat" class="hide">
+ <div class="card"><h3>Готові сценарії під вашу нішу</h3><p class="note" style="margin:0 0 10px">Перевірені сценарії для українського бізнесу: з Новою Поштою, Prom, Checkbox, monobank, Viber і Telegram. Обираєте — ми налаштовуємо під вас.</p>
+ <div class="flt" id="cf"></div><div class="cg" id="cg"></div></div>
+</section>
+<section id="log" class="hide">
+ <div class="card tbl" id="lg"><h3>Історія спрацювань</h3><p class="note" style="margin:0 0 10px">Коли, що сталося і що зробила система. Якщо щось не вдалося, вона пробує ще раз або іншим каналом і повідомляє вас.</p>
+ <table><thead><tr><th>Час</th><th>Сценарій</th><th>Подія</th><th>Результат</th></tr></thead><tbody id="lgb"></tbody></table></div>
+</section>
+<section id="int" class="hide">
+ <div class="card"><h3>Підключені сервіси</h3><p class="note" style="margin:0 0 10px">Звідки беруться події і куди йдуть дії. Підключення робимо ми під час запуску.</p><div class="ig" id="ig"></div></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2400)};
+const TABS=['run','new','cat','log','int'];
+const tab=t=>{document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));TABS.forEach(id=>$('#'+id).classList.toggle('hide',id!==t))};
+document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const TR={order:['🛒','Нове замовлення','з Prom або сайту'],lead:['📝','Нова заявка','форма на сайті або Direct'],unpaid:['⏳','Замовлення не оплачене','минув заданий час'],parcel:['📦','Посилка чекає у відділенні','дані Нової Пошти'],stock:['📉','Закінчується товар','залишок на складі'],task:['⏰','Завдання прострочене','термін минув'],visit:['📅','Наближається запис клієнта','за заданий час'],review:['⭐','Новий відгук','Google або сайт'],paid:['💳','Замовлення оплачене','monobank'],sched:['🕗','За розкладом','щодня, щотижня']};
+const AC={tg:'✈️ Написати мені в Telegram',viber:'💜 Надіслати клієнту у Viber',pay:'💳 Посилання на оплату',sheet:'📊 Рядок у Google Таблицю',task:'📝 Завдання менеджеру',crm:'🗂 Картка клієнта',chk:'🧾 Фіскальний чек',email:'✉️ Лист на email'};
+let SC=[
+ {n:'Велике замовлення → одразу вам',t:'order',c:'Сума > 2 000 ₴',a:['tg','sheet'],on:1,r:14},
+ {n:'Нагадування про оплату',t:'unpaid',c:'Минуло 3 год',a:['viber','pay'],on:1,r:9},
+ {n:'Оплатили → чек і подяка',t:'paid',c:'',a:['chk','viber'],on:1,r:21},
+ {n:'Посилка 3 дні у відділенні',t:'parcel',c:'Днів ≥ 3',a:['viber'],on:1,r:6},
+ {n:'Закінчується товар',t:'stock',c:'Залишок < 5 шт',a:['tg','task'],on:1,r:2},
+ {n:'Нова заявка → картка й менеджер',t:'lead',c:'',a:['crm','task'],on:1,r:11},
+ {n:'Поганий відгук → вам негайно',t:'review',c:'Оцінка ≤ 3★',a:['tg'],on:0,r:0}];
+let LOG=[
+ ['13:52','Оплатили → чек і подяка','Замовлення #4817 · 1 680 ₴ оплачено','ok','Чек 3065124410 надіслано у Viber'],
+ ['13:40','Велике замовлення → одразу вам','Замовлення #4816 · 4 200 ₴ · Prom','ok','Telegram ✓ · Таблиця ✓'],
+ ['13:31','Велике замовлення → одразу вам','Замовлення #4815 · 640 ₴','skip','Умова не виконалась: сума менша за 2 000 ₴'],
+ ['13:05','Нагадування про оплату','#4809 не оплачено 3 год','retry','Viber не доставлено → надіслано SMS ✓'],
+ ['12:48','Нова заявка → картка й менеджер','Заявка з сайту · Ігор, «Пледи на замовлення»','ok','Картка ✓ · Завдання Марині ✓'],
+ ['12:10','Посилка 3 дні у відділенні','ТТН 2045…7731 · Ірина К.','ok','Нагадування у Viber ✓'],
+ ['11:22','Закінчується товар','«Свічка Лаванда 200 мл» — 3 шт','ok','Telegram ✓ · Завдання на закупівлю ✓'],
+ ['10:15','Оплатили → чек і подяка','Замовлення #4805 · 920 ₴ оплачено','ok','Чек 3065121187 надіслано']];
+const EV=[
+ {t:'order',x:'Замовлення #4821 з Prom · Олена, Київ · 3 450 ₴',v:'Сума 3 450 ₴ > 2 000 ₴',p:1,res:'Власник отримав повідомлення, рядок додано в таблицю',cv:0},
+ {t:'order',x:'Замовлення #4822 з сайту · Андрій · 890 ₴',v:'Сума 890 ₴ < 2 000 ₴',p:0,res:'Нічого не робимо: замовлення звичайне'},
+ {t:'unpaid',x:'Замовлення #4823 · Олена Ш. · 1 240 ₴ не оплачене',v:'Минуло 3 год 05 хв ≥ 3 год',p:1,res:'Клієнтка отримала нагадування з кнопкою оплати',cv:1},
+ {t:'stock',x:'«Плед бежевий 150×200» — залишилось 4 шт',v:'Залишок 4 < 5 шт',p:1,res:'Вам повідомлення, менеджеру завдання на закупівлю',cv:0},
+ {t:'lead',x:'Заявка з Direct · Ігор: «Чи робите пледи з вишивкою?»',v:'Без умови',p:1,res:'Створено картку клієнта, Марина отримала завдання передзвонити',cv:2}];
+let ei=0,busy=0;
+const ic=t=>TR[t][0];
+function kp(){const on=SC.filter(s=>s.on).length,runs=SC.reduce((a,s)=>a+s.r,0),ok=LOG.filter(l=>l[3]!=='skip').length;
+$('#kpis').innerHTML=[['Сценаріїв працює',on,'з '+SC.length],['Спрацювань сьогодні',runs,'без участі людей'],['Зекономлено часу',(Math.round(runs*3/6)/10).toLocaleString('uk')+' год','≈ 3 хв на кожну дію'],['Помилок',0,'1 повторено автоматично'],['Сервісів підключено',INT.filter(i=>i[2]).length,'з '+INT.length]].map(k=>`<div class="kpi"><s>${k[0]}</s><b>${k[1]}</b><i style="color:var(--mute)">${k[2]}</i></div>`).join('')}
+function scl(){$('#scl').innerHTML=SC.map((s,i)=>`<div class="scn ${s.on?'':'off'}"><div class="ic">${ic(s.t)}</div><div style="flex:1;min-width:0"><b>${s.n}</b><div class="rl">Коли <i>${TR[s.t][1].toLowerCase()}</i>${s.c?` · якщо <i>${s.c}</i>`:''} → <i>${s.a.map(a=>{const x=AC[a].slice(AC[a].indexOf(' ')+1);return x.charAt(0).toLowerCase()+x.slice(1)}).join(', ')}</i></div></div><div style="text-align:right;flex:none"><div class="ttn">${s.r} раз сьогодні</div><button class="sw ${s.on?'on':''}" data-s="${i}" style="margin-top:4px"></button></div></div>`).join('');
+document.querySelectorAll('#scl [data-s]').forEach(b=>b.onclick=()=>{const s=SC[+b.dataset.s];s.on=!s.on;toast(s.on?'Сценарій увімкнено':'Сценарій на паузі');render()})}
+function flIdle(){$('#fl').innerHTML=`<div class="nd"><small>① Коли</small><b>Чекаємо на подію…</b><div class="dt">Натисніть «Запустити подію»</div></div><div class="ar">↓</div><div class="nd"><small>② Якщо</small><b>Перевірка умови</b></div><div class="ar">↓</div><div class="nd"><small>③ Зробити</small><b>Дії</b></div>`}
+function run(){if(busy)return;busy=1;const e=EV[ei++%EV.length];const s=SC.find(x=>x.t===e.t)||SC[0];
+$('#fl').innerHTML=`<div class="nd" id="n1"><small>① Коли · ${TR[e.t][1]}</small><b>${ic(e.t)} ${e.x}</b><div class="dt">Сценарій «${s.n}»</div></div><div class="ar">↓</div><div class="nd" id="n2"><small>② Якщо · ${s.c||'без умови'}</small><b id="n2b">Перевіряю…</b></div><div class="ar">↓</div><div class="nd" id="n3"><small>③ Зробити</small><div class="acl">${s.a.map(a=>`<div>${AC[a]}</div>`).join('')}</div></div><div id="fres"></div>`;
+const st=(id,c)=>{$(id).className='nd '+c};
+setTimeout(()=>st('#n1','on'),50);
+setTimeout(()=>{st('#n1','ok');st('#n2','on')},700);
+setTimeout(()=>{$('#n2b').textContent=(e.p?'✅ ':'⛔ ')+e.v;st('#n2',e.p?'ok':'no');if(e.p)st('#n3','on')},1400);
+let k=0;const L=document.querySelectorAll('#n3 .acl div');
+const fin=()=>{busy=0;if(e.p){st('#n3','ok');s.r++}LOG.unshift([now(),s.n,e.x,e.p?'ok':'skip',e.p?e.res:'Умова не виконалась'+(e.t==='order'?': сума менша за 2 000 ₴':'')]);
+$('#fres').innerHTML=`<div class="${e.p?'ok2':'warn'}">${e.p?'✅ ':'⏭ '}${e.res}${e.cv!=null?' <a href="#" id="seecv" style="color:inherit;font-weight:800">Подивитися, що отримали →</a>':''}</div>`;
+const sc=$('#seecv');if(sc)sc.onclick=ev=>{ev.preventDefault();const o=document.getElementById('cvOpen');if(o){o.click();setTimeout(()=>{const b=document.querySelectorAll('#cvTabs button')[e.cv];b&&b.click()},50)}};render(1)};
+if(!e.p){setTimeout(fin,1700);return}
+const step=()=>{if(k<L.length){L[k].classList.add('d');L[k].textContent='✓ '+L[k].textContent;k++;setTimeout(step,450)}else fin()};setTimeout(step,1900)}
+$('#go').onclick=run;
+// builder
+$('#bt').innerHTML=Object.keys(TR).map(k=>`<option value="${k}">${TR[k][0]} ${TR[k][1]}</option>`).join('');
+const bnote=()=>{$('#btn2').textContent='Джерело: '+TR[$('#bt').value][2]};$('#bt').onchange=bnote;
+let BA=new Set(['tg']);
+function ba(){$('#ba').innerHTML=Object.keys(AC).map(k=>`<span class="ac ${BA.has(k)?'on':''}" data-a="${k}">${AC[k]}</span>`).join('');document.querySelectorAll('#ba .ac').forEach(x=>x.onclick=()=>{BA.has(x.dataset.a)?BA.delete(x.dataset.a):BA.add(x.dataset.a);ba()})}
+const EX=['коли приходить замовлення більше 3000 грн — напиши мені в Telegram і додай у таблицю','якщо клієнт не оплатив за 2 години — нагадай йому у Viber і дай посилання на оплату','коли товару залишилось менше 3 шт — створи завдання менеджеру','коли посилка лежить у відділенні 4 дні — нагадай клієнту','кожен вечір о 20:00 надсилай мені підсумок дня'];
+$('#nlx').innerHTML=EX.map((x,i)=>`<span class="ex" data-x="${i}">${x}</span>`).join('');
+document.querySelectorAll('#nlx .ex').forEach(x=>x.onclick=()=>{$('#nlt').value=EX[+x.dataset.x];$('#nlb').click()});
+function parse(t){const s=t.toLowerCase();let tr='order';
+const R=[[/не оплат|не сплат|неоплач/,'unpaid'],[/оплатив|оплачен|оплат(а|у) пройшла/,'paid'],[/посилк|відділен|ттн/,'parcel'],[/залиш|закінч|склад/,'stock'],[/завдан|простроч|дедлайн/,'task'],[/запис|візит/,'visit'],[/відгук|оцінк/,'review'],[/заявк|форм|direct|дірект/,'lead'],[/щодня|кожен вечір|кожного дня|щовечора|щотиж|о \d\d[:.]\d\d/,'sched'],[/замовлен/,'order']];
+for(const [r,k] of R)if(r.test(s)){tr=k;break}
+let c='',m;
+if((m=s.match(/(\d[\d\s]*)\s*(грн|₴|гривень)/)))c='Сума > '+(+m[1].replace(/\s/g,'')).toLocaleString('uk')+' ₴';
+else if((m=s.match(/(\d+)\s*(дн|день|дні)/)))c='Днів ≥ '+m[1];
+else if((m=s.match(/(\d+)\s*(год|годин)/)))c='Минуло '+m[1]+' год';
+else if((m=s.match(/(\d+)\s*(шт|штук|одиниц)/)))c='Залишок < '+m[1]+' шт';
+else if((m=s.match(/о (\d\d[:.]\d\d)/)))c='Щодня о '+m[1].replace('.',':');
+const a=new Set();
+if(/телеграм|telegram|мені|напиши мені|повідом мене|власник/.test(s))a.add('tg');
+if(/viber|вайбер|нагадай (йому|їй|клієнт)|клієнту|покупцю/.test(s))a.add('viber');
+if(/посилання на оплат|посилання/.test(s))a.add('pay');
+if(/таблиц|sheet|ексель|excel/.test(s))a.add('sheet');
+if(/менеджер|завдання/.test(s)&&tr!=='task')a.add('task');
+if(/картк|crm|срм/.test(s))a.add('crm');
+if(/чек/.test(s))a.add('chk');
+if(/email|e-mail|пошт(у|ою)|лист/.test(s))a.add('email');
+if(tr==='task'&&!a.size)a.add('tg');
+if(!a.size)a.add('tg');
+return {tr,c,a}}
+$('#nlb').onclick=()=>{const t=$('#nlt').value.trim();if(!t){toast('Напишіть, що має відбуватися');return}const p=parse(t);$('#bt').value=p.tr;bnote();$('#bc').value=p.c;BA=p.a;ba();
+$('#bn').value=t.length>48?t.slice(0,46).replace(/^./,x=>x.toUpperCase())+'…':t.replace(/^./,x=>x.toUpperCase());
+$('#bres').innerHTML=`<div class="ok2">✨ Я зрозумів так: коли <b>${TR[p.tr][1].toLowerCase()}</b>${p.c?`, якщо <b>${p.c}</b>`:''} → <b>${[...p.a].map(a=>{const x=AC[a].slice(AC[a].indexOf(' ')+1);return x.charAt(0).toLowerCase()+x.slice(1)}).join(', ')}</b>. Перевірте блоки нижче — будь-що можна змінити.</div>`;
+document.querySelector('.bld').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#btest').onclick=()=>{const t=$('#bt').value;const ex={order:'Замовлення #4830 · 3 800 ₴',lead:'Заявка з сайту · Оксана',unpaid:'#4831 не оплачено 3 год',parcel:'ТТН 2045…2290 · 4-й день',stock:'«Свічка Ваніль» — 2 шт',task:'«Відповісти постачальнику» — прострочено 1 год',visit:'Запис завтра 11:00 · Марія',review:'Відгук 2★ від Петра',paid:'#4832 · 1 150 ₴ оплачено',sched:'20:00 · підсумок дня'}[t];
+$('#bres').innerHTML=`<div class="rule" style="margin-top:12px"><b>🧪 Тест:</b> ${ic(t)} ${ex}<br>${$('#bc').value?'✅ Умова «'+$('#bc').value+'» виконалась':'✅ Без умови'}<br>${[...BA].map(a=>'✓ '+AC[a]).join('<br>')}<div class="note" style="margin:6px 0 0">Це тестовий запуск: насправді нікому нічого не надіслано.</div></div>`};
+$('#bsave').onclick=()=>{if(!BA.size){toast('Оберіть хоча б одну дію');return}SC.unshift({n:$('#bn').value||'Новий сценарій',t:$('#bt').value,c:$('#bc').value.trim(),a:[...BA],on:1,r:0});tab('run');render();toast('Сценарій збережено й увімкнено ✓')};
+$('#addsc').onclick=()=>{tab('new');$('#nlt').focus()};
+// catalog
+const NI=[['*','Усі'],['shop','🛍 Інтернет-магазини'],['salon','💅 Салони'],['sto','🔧 СТО і сервіси'],['school','🎓 Онлайн-школи'],['build','🏗 Майстри й будівельники']];
+const CT=[
+ {g:'shop',n:'Невикуп: посилка 3 дні у відділенні',t:'parcel',c:'Днів ≥ 3',a:['viber'],d:'Покупець отримує нагадування з адресою відділення, поки посилка не повернулась.'},
+ {g:'shop',n:'Замовлення з Prom → Google Таблиця',t:'order',c:'',a:['sheet'],d:'Кожне замовлення саме падає в таблицю: товар, сума, місто, телефон.'},
+ {g:'shop',n:'Оплатили → чек і подяка',t:'paid',c:'',a:['chk','viber'],d:'Фіскальний чек Checkbox і подяка покупцю одразу після оплати.'},
+ {g:'shop',n:'Повторний продаж через 30 днів',t:'sched',c:'30 днів після покупки',a:['viber'],d:'Покупцю приходить добірка і промокод, коли час купувати знову.'},
+ {g:'salon',n:'Нагадування за 24 год до запису',t:'visit',c:'За 24 год',a:['viber'],d:'Клієнт підтверджує або переносить запис кнопкою.'},
+ {g:'salon',n:'Не приходив 60 днів → повернути',t:'sched',c:'Без візиту 60 днів',a:['viber'],d:'Делікатне повідомлення з вільними вікнами на цей тиждень.'},
+ {g:'salon',n:'Після візиту → прохання про відгук',t:'visit',c:'Через 2 год після візиту',a:['viber'],d:'Задоволених веде на Google, незадоволених — до вас особисто.'},
+ {g:'sto',n:'Ремонт готовий → клієнту',t:'task',c:'Статус = Готово',a:['viber'],d:'Клієнт дізнається першим і не дзвонить «ну що там?».'},
+ {g:'sto',n:'Через 6 місяців після ТО → запросити',t:'sched',c:'6 міс після ТО',a:['viber','tg'],d:'Нагадування про наступне ТО з кнопкою запису.'},
+ {g:'school',n:'Нова заявка на курс → менеджеру за хвилину',t:'lead',c:'',a:['crm','task','tg'],d:'Поки людина гаряча, менеджер уже має завдання передзвонити.'},
+ {g:'school',n:'Не оплатив курс → нагадування',t:'unpaid',c:'Минуло 24 год',a:['viber','pay'],d:'Нагадування з посиланням на оплату частинами або повністю.'},
+ {g:'build',n:'Кошторис без відповіді 2 дні',t:'sched',c:'Без відповіді 2 дні',a:['viber','tg'],d:'Клієнту м’яке нагадування, вам — сигнал передзвонити.'},
+ {g:'build',n:'Завдання прострочене → відповідальному',t:'task',c:'',a:['tg','task'],d:'Відповідальний і ви бачите, що об’єкт затримується.'},
+ {g:'*',n:'Підсумок дня о 20:00',t:'sched',c:'Щодня о 20:00',a:['tg'],d:'Замовлення, оплати, заявки й проблеми за день одним повідомленням.'}];
+let CG='*';
+function cat(){$('#cf').innerHTML=NI.map(n=>`<button class="chip ${CG===n[0]?'on':''}" data-g="${n[0]}">${n[1]}</button>`).join('');document.querySelectorAll('#cf .chip').forEach(c=>c.onclick=()=>{CG=c.dataset.g;cat()});
+$('#cg').innerHTML=CT.filter(c=>CG==='*'||c.g===CG||c.g==='*').map(c=>{const i=CT.indexOf(c),has=SC.some(s=>s.n===c.n);return `<div class="tpl"><span class="tg2">${NI.find(n=>n[0]===c.g)[1].replace(/^\S+\s/,'')}</span><b>${ic(c.t)} ${c.n}</b><p>${c.d}</p><div class="rl" style="font-size:12px;color:var(--mute)">${c.a.map(a=>AC[a]).join(' · ')}</div><button class="btn ${has?'g':''}" data-c="${i}" style="margin-top:auto">${has?'✓ Увімкнено':'Увімкнути'}</button></div>`}).join('');
+document.querySelectorAll('#cg [data-c]').forEach(b=>b.onclick=()=>{const c=CT[+b.dataset.c];if(SC.some(s=>s.n===c.n))return;SC.push({n:c.n,t:c.t,c:c.c,a:c.a.slice(),on:1,r:0});toast('«'+c.n+'» увімкнено');render()})}
+// log
+const LR={ok:['ok','Виконано'],skip:['way','Пропущено'],retry:['wait','Повторено']};
+function lg(){$('#lgb').innerHTML=LOG.map(l=>`<tr><td class="ttn">${l[0]}</td><td><b>${l[1]}</b></td><td>${l[2]}</td><td><span class="st ${LR[l[3]][0]}">${LR[l[3]][1]}</span><div class="note" style="margin:3px 0 0">${l[4]}</div></td></tr>`).join('')}
+// integrations
+let INT=[['Нова Пошта','📦',1,'статуси ТТН'],['Prom.ua','🛒',1,'замовлення'],['Rozetka','🟢',0,'замовлення'],['KeyCRM','🗂',0,'клієнти й замовлення'],['Checkbox','🧾',1,'фіскальні чеки'],['monobank','💳',1,'оплати за посиланням'],['Telegram','✈️',1,'вам і команді'],['Viber','💜',1,'клієнтам'],['Google Таблиці','📊',1,'облік'],['Instagram Direct','📸',0,'заявки'],['Форма на сайті','📝',1,'заявки'],['Email','✉️',1,'листи']];
+function ig(){$('#ig').innerHTML=INT.map((x,i)=>`<div class="row"><div class="nm"><b>${x[1]} ${x[0]}</b><small>${x[3]}</small></div><button class="btn ${x[2]?'g':''}" data-i="${i}" style="padding:6px 10px;font-size:12px">${x[2]?'✓ Підключено':'Підключити'}</button></div>`).join('');
+document.querySelectorAll('#ig [data-i]').forEach(b=>b.onclick=()=>{const x=INT[+b.dataset.i];x[2]=!x[2];toast(x[2]?x[0]+' підключено':x[0]+' відключено');render()})}
+function render(keep){kp();scl();cat();lg();ig();if(!keep&&!busy&&!$('#n1'))flIdle()}
+ba();bnote();render();flIdle();
+</script>
+<script>
+window.CV={tabs:[['own','Вам у Telegram'],['cl','Клієнту у Viber'],['mgr','Менеджеру: завдання']],
+render(ch,scr){
+ if(ch==='cl'){const c=cvChat(scr,'viber','Затишок · дім і декор','Бізнес-акаунт ✓','#7360f2','З');
+  c.msg('Олено, ваше замовлення #4823 на 1 240 ₴ чекає оплати 🧺\nПлед бежевий 150×200 ×1\n\nОплатити можна за посиланням — відправимо сьогодні 👇').then(()=>c.kbd([['💳 Оплатити 1 240 ₴',()=>{c.msg('Оплатити 1 240 ₴',1);c.sys('Сторінка оплати monobank · Apple Pay / Google Pay');setTimeout(()=>c.msg('✅ Дякуємо, оплату отримано!\nЧек: check.checkbox.ua/…\nВідправимо сьогодні, ТТН надішлемо сюди.',0,0),1200)}],['Оплачу при отриманні',()=>{c.msg('Оплачу при отриманні',1);c.msg('Добре! Відправимо накладеним платежем 📦',0,500).then(()=>c.sys('Менеджер отримав позначку в замовленні'))}],['Скасувати',()=>{c.msg('Скасувати',1);c.msg('Замовлення скасовано. Дякуємо, що повідомили 🙏',0,500)}]]));return}
+ if(ch==='mgr'){const c=cvChat(scr,'tgm','Затишок · завдання','бот','#0f766e','З');
+  c.msg('📝 Нове завдання для вас, Марино\n\nПередзвонити: Ігор, +380 67 *** 14 02\nДжерело: Direct\nПитання: «Чи робите пледи з вишивкою?»\n\nТермін: 15 хвилин ⏱').then(()=>c.kbd([['✅ Виконано',()=>{c.msg('✅ Виконано',1);c.msg('Чудово! Позначила в картці клієнта. Додати замовлення?',0,500).then(()=>c.kbd([['+ Створити замовлення',()=>c.sys('Відкривається картка клієнта')]]))}],['⏰ Відкласти на 1 год',()=>{c.msg('Відкласти на 1 год',1);c.msg('Добре, нагадаю о '+(new Date(Date.now()+36e5)).toTimeString().slice(0,5)+'. Власник це бачить.',0,500)}]]));return}
+ const c=cvChat(scr,'tgm','YAVOREQ · Автоматизації','бот','#1d4ed8','Y');
+ c.msg('🛒 Велике замовлення #4821 · 3 450 ₴\nОлена, Київ · Prom\nПлед бежевий ×2, свічка «Ваніль» ×1\n\n📊 Додано в таблицю «Замовлення»');
+ c.msg('📉 Закінчується «Плед бежевий 150×200» — залишилось 4 шт.\nМарина отримала завдання на закупівлю.',0,1000).then(()=>c.kbd([['📊 Підсумок дня',()=>{c.msg('📊 Підсумок дня',1);c.msg('📊 Затишок · 28 грудня\n\nЗамовлень: 17 · 23 840 ₴\nОплачено: 12 · чеки надіслано ✓\nНагадувань про оплату: 9 → оплатили 5\nНових заявок: 6 → усі в роботі\nПроблем: немає 👌',0,600)}],['⏸ Пауза для сценарію',()=>{c.msg('⏸ Пауза для сценарію',1);c.msg('Який сценарій поставити на паузу?',0,500).then(()=>c.kbd([['Велике замовлення → одразу вам',()=>{c.msg('Велике замовлення',1);c.msg('⏸ Поставлено на паузу. Увімкнути знову можна тут або в кабінеті.',0,400)}]]))}]]))},
+info:`<h2>Як працюють Автоматизації</h2><p class="sub">Ви обираєте готові сценарії або описуєте свій словами, а система сама виконує рутину: нагадує, повідомляє, створює завдання й записи. Ви бачите кожне спрацювання в історії.</p>
+<h4>Як це працюватиме насправді</h4><ul>
+<li><span class="ok">Можна.</span> Сценарії працюють на сервері 24/7. Ми налаштовуємо їх під ваш бізнес і стежимо, щоб усе спрацьовувало.</li>
+<li><span class="ok">Можна.</span> Нова Пошта, Prom, Rozetka, KeyCRM, Checkbox і monobank підключаються через їхні офіційні API. Ключі ви отримуєте у своїх кабінетах, ми допомагаємо.</li>
+<li><span class="ok">Можна.</span> Опис словами: ШІ складає правило з вашої фрази й показує його. Увімкнеться воно лише після вашої перевірки.</li>
+<li>Telegram вам і команді — безкоштовно. <span class="warn">Потрібно:</span> Viber і SMS клієнтам платні за кожне повідомлення через офіційного партнера.</li>
+<li><span class="warn">Потрібно:</span> для Instagram Direct — бізнес-акаунт, підключений до сторінки Facebook.</li>
+<li>Якщо дія не вдалася (наприклад, Viber не доставлено), система пробує ще раз або іншим каналом і повідомляє вас.</li></ul>
+<div class="note">Усі дані в демо вигадані. Опис словами в демо розуміє прості фрази, справжній ШІ розуміє будь-яке формулювання.</div>`};
+</script>
+<script src="demo-ui.js"></script>
+</body>
+</html>
