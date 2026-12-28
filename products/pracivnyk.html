@@ -108,7 +108,16 @@ textarea{min-height:110px;resize:vertical}
 <div class="top"><span class="logo">YAVOREQ<b>.</b></span><span class="sep">/</span><span class="pn">ШІ-працівник</span><span class="badge">Приклад даних · СТО «АвтоДок», 2 бокси</span></div>
 <div class="tabs"><button class="tab on" data-t="day">Що зроблено сьогодні</button><button class="tab" data-t="bk">Записи</button><button class="tab" data-t="acc">Облік голосом</button><button class="tab" data-t="cfg">Що він знає і вміє</button></div>
 <main>
+<style>@media(max-width:980px){#loss{grid-template-columns:1fr!important;gap:14px!important}#loss>div:first-child>div:first-child{font-size:44px!important}}</style>
 <section id="day">
+ <div class="card" id="loss" style="display:grid;grid-template-columns:260px 1fr 260px;gap:22px;align-items:center;margin-bottom:16px;background:linear-gradient(120deg,#0d0f17,#1c2340);color:#fff;border:0">
+  <div><div style="font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em">5 сек</div><div style="color:#aab4d4;margin-top:6px;font-weight:600">стільки клієнт чекає на відповідь, навіть коли майстер під машиною</div></div>
+  <div><div style="font-weight:800;font-size:15px;margin-bottom:8px">Порахуйте свої втрати від пропущених дзвінків</div>
+   <label class="f" style="color:#aab4d4">Пропущених дзвінків за тиждень: <b id="lcV" style="color:#fff"></b></label><input type="range" id="lc" min="2" max="60" value="15" style="width:100%">
+   <label class="f" style="color:#aab4d4">Середній чек: <b id="lpV" style="color:#fff"></b></label><input type="range" id="lp" min="300" max="10000" step="100" value="1500" style="width:100%">
+   <label class="f" style="color:#aab4d4">Скільки з них іде до інших (ваша оцінка): <b id="lrV" style="color:#fff"></b></label><input type="range" id="lr" min="10" max="90" step="5" value="40" style="width:100%"></div>
+  <div style="background:rgba(255,255,255,.08);border-radius:16px;padding:16px;text-align:center"><div style="color:#aab4d4;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Ви втрачаєте приблизно</div><div id="lsum" style="font-size:34px;font-weight:800;margin:6px 0;color:#ffb38a"></div><div style="color:#aab4d4;font-size:12px">на місяць. Орієнтовний розрахунок на ваших цифрах.</div></div>
+ </div>
  <div class="kpis" id="kpis"></div>
  <div class="grid">
   <div class="card"><div class="hd2"><h3 style="margin:0">Стрічка роботи за сьогодні</h3><button class="btn" id="sim" style="margin-left:auto">▶ Нова заявка (демо)</button></div>
@@ -198,6 +207,8 @@ const MODS=[['📞 Пропущені дзвінки','Пише клієнту �
 $('#mods').innerHTML=MODS.map(m=>`<div class="tg"><span><b>${m[0]}</b><br><small style="color:var(--mute)">${m[1]}</small></span><button class="sw ${m[2]?'on':''}" onclick="this.classList.toggle('on')"></button></div>`).join('');
 function kbd(){$('#kb').innerHTML=PRICES.map((p,i)=>`<div class="row"><div class="nm">${p[0]}</div><input type="number" data-i="${i}" value="${p[1]}" style="width:100px"> ₴</div>`).join('');document.querySelectorAll('#kb input').forEach(x=>x.onchange=()=>{PRICES[x.dataset.i][1]=+x.value;toast('Ціну оновлено — працівник уже відповідає з новою')})}
 kbd();
+function loss(){const c=+$('#lc').value,p=+$('#lp').value,r=+$('#lr').value;$('#lcV').textContent=c;$('#lpV').textContent=fmt(p);$('#lrV').textContent=r+'%';$('#lsum').textContent=fmt(Math.round(c*4.3*r/100*p/100)*100)}
+['#lc','#lp','#lr'].forEach(x=>$(x).oninput=loss);loss();
 function render(){kp();fd();nd();rp();sl();ac()}
 render();
 </script>
