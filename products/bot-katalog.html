@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бот-каталог для взуття — YAVOREQ</title>
+<meta name="description" content="Telegram-бот, який сам відповідає «чи є мій розмір», показує наявність і збирає замовлення. Спробуйте демо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d0f17;--mute:#5d6478;--line:#e3e6ef;--blue:#3d6bff;--green:#15803d}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#f4f6fb;line-height:1.5;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer}
+a{color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.top a{font-weight:800;text-decoration:none}.top a b{color:var(--blue)}
+.top span{color:var(--mute)}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;margin-top:12px;max-width:60ch}
+.sw{display:none;gap:6px;background:#e6eaf5;border-radius:14px;padding:5px;margin:22px 0 14px;position:sticky;top:8px;z-index:5}
+.sw button{flex:1;border:0;background:none;border-radius:10px;padding:11px 6px;font-weight:800;font-size:14px;color:var(--mute);position:relative}
+.sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0d0f1720}
+.dot{display:none;width:9px;height:9px;border-radius:50%;background:#ef4444;position:absolute;top:8px;right:12px}.dot.on{display:block}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px;justify-items:center}
+.col{width:100%;max-width:400px}
+.col>h2{font-size:17px;margin-bottom:2px}.col>p{color:var(--mute);font-size:14px;margin-bottom:12px}
+.phone{background:#0d0f17;border-radius:40px;padding:10px;box-shadow:0 24px 60px #0d0f1730}
+.scr{background:#dfe8d8;border-radius:31px;overflow:hidden;height:610px;display:flex;flex-direction:column}
+.bar{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #0001}
+.bar i{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:19px;flex:none}
+.bar b{display:block;font-size:15px;line-height:1.2}.bar small{color:var(--mute);font-size:12.5px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #0001}
+.tabs button{flex:1;border:0;background:none;padding:10px;font-weight:700;font-size:14px;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-color:var(--blue)}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{background:#fff;border-radius:16px 16px 16px 5px;padding:9px 12px;font-size:14.5px;max-width:88%;align-self:flex-start;animation:in .22s;overflow-wrap:anywhere}
+.m.me{background:#d9f7c5;border-radius:16px 16px 5px 16px;align-self:flex-end}
+.m svg{display:block;width:calc(100% + 24px);margin:-9px -12px 8px;border-radius:15px 15px 0 0}
+.m.ph{width:88%}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.k{display:flex;flex-wrap:wrap;gap:6px;max-width:88%;width:88%;animation:in .22s}
+.k button{flex:1 1 auto;min-width:56px;min-height:42px;border:0;border-radius:11px;background:#3b5a46;color:#fff;font-weight:700;font-size:14px;padding:9px 10px}
+.k button:hover{background:#2c4636}.k button.w{flex-basis:100%}.k button:disabled{opacity:.45;cursor:default}
+.inp{background:#fff;padding:10px;display:flex;gap:8px;border-top:1px solid #0001}
+.inp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.inp button,.add button{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800}
+.add{background:#fff;padding:12px;border-top:1px solid #0001;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add label{font-size:12.5px;font-weight:700;color:var(--mute)}.add label:first-child{grid-column:1/-1}
+.add input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;font-weight:500;color:var(--ink)}
+.add button{grid-column:1/-1;padding:12px}
+:focus-visible{outline:3px solid #93b0ff;outline-offset:2px}
+.sec{margin-top:56px}.sec h2{font-size:26px;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;width:50%}
+.cmp th{font-size:13.5px;color:var(--mute)}.cmp tr:last-child td{border:0}.cmp td:last-child{font-weight:700}
+.get{padding-left:20px;font-size:16px;max-width:66ch}.get li{margin-bottom:8px}
+.cta{margin-top:56px;background:var(--ink);color:#fff;border-radius:24px;padding:34px 28px}
+.cta h2{font-size:26px;line-height:1.2;text-wrap:balance}.cta p{color:#b9c1da;margin:8px 0 20px;max-width:56ch}
+.cta a{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px 22px}
+@media(max-width:820px){.wrap{padding-top:24px}.sw{display:flex}.st{display:block;margin-top:0}.col{margin:0 auto;display:none}.col.on{display:block}.scr{height:min(600px,74vh)}.cmp th,.cmp td{padding:11px 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html#products">← YAVOREQ<b>.</b></a><span>Бот-каталог для взуття · демо, магазин і товари вигадані</span></div>
+<div class="wrap">
+<h1>«Чи є 38?» Бот відповість сам</h1>
+<p class="lead">Ви постите пари як завжди. Бот веде наявність, показує покупцю тільки його розмір і приносить вам готове замовлення. Спробуйте з обох боків.</p>
+
+<div class="sw" id="sw"><button class="on" data-c="buy">Я покупець<i class="dot" id="db"></i></button><button data-c="sel">Я продавець<i class="dot" id="ds"></i></button></div>
+<div class="st">
+ <div class="col on" id="buy"><h2>Покупець</h2><p>Напишіть «чи є 38?» або натисніть розмір.</p>
+  <div class="phone"><div class="scr"><div class="bar"><i>👟</i><div><b id="bt">Крок · бот</b><small id="bs">відповідає одразу</small></div></div>
+  <div class="tabs"><button class="on" data-v="bot">Бот</button><button data-v="chan">Канал</button></div>
+  <div class="chat" id="cb" aria-live="polite"></div><div class="chat" id="cc" hidden style="display:none"></div>
+  <form class="inp" id="fb"><input id="ib" placeholder="Повідомлення" aria-label="Повідомлення боту" autocomplete="off"><button>Надіслати</button></form></div></div></div>
+ <div class="col" id="sel"><h2>Продавець</h2><p>Додайте пару, і вона одразу з'явиться в каналі та каталозі.</p>
+  <div class="phone"><div class="scr"><div class="bar"><i>🧑‍💼</i><div><b>Ваш чат із ботом</b><small>бачите тільки ви</small></div></div>
+  <div class="chat" id="cs" aria-live="polite"></div>
+  <form class="add" id="fs"><label>Назва<input id="an" value="Черевики зимові"></label><label>Розміри<input id="as" value="38, 41"></label><label>Ціна, грн<input id="ap" value="890" inputmode="numeric"></label><button>Опублікувати пару</button></form></div></div></div>
+</div>
+
+<div class="sec"><h2>Що зміниться у вашій роботі</h2>
+<table class="cmp"><tr><th>Зараз</th><th>З ботом</th></tr>
+<tr><td>«Чи є 38?», і ви гортаєте канал</td><td>Бот показує всі пари 38 розміру</td></tr>
+<tr><td>Пару продали, а пост висить</td><td>Одна кнопка, і в пості з'являється «Продано»</td></tr>
+<tr><td>Двоє хочуть ту саму пару</td><td>Бот відкладає її першому, хто підтвердив</td></tr>
+<tr><td>Дані для відправки збираєте в переписці</td><td>ПІБ, телефон і відділення приходять одним повідомленням</td></tr>
+<tr><td>Немає розміру, і покупець пішов</td><td>Він підписується на розмір, і бот кличе його назад</td></tr></table></div>
+
+<div class="sec"><h2>Що ви отримуєте</h2>
+<ul class="get"><li>Telegram-бота під вашою назвою, підключеного до вашого каналу.</li><li>Звичний спосіб роботи: фото з підписом «Розмір - 43, Ціна - 690 грн». Таблиці вести не треба.</li><li>Старі пости можна переслати боту, і вони теж потраплять у каталог.</li><li>Допомогу із запуском, поки все не запрацює як треба.</li></ul></div>
+
+<div class="cta"><h2>Покажемо на ваших парах</h2><p>Надішліть 5–10 пар із фото, розміром і ціною. Зберемо демо безкоштовно, а платите ви вже після запуску.</p><a href="https://ig.me/m/yavoreq" target="_blank" rel="noopener">Написати YAVOREQ</a></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COL=[['#1f2937','#e5e7eb'],['#b45309','#fde7c8'],['#2563eb','#dbe7ff'],['#be185d','#fbdcea'],['#15803d','#d6f1df'],['#6b7280','#eceef2']];
+const shoe=i=>{const[c,b]=COL[i%6];return`<svg viewBox="0 0 320 170" role="img" aria-label="Малюнок взуття"><rect width="320" height="170" fill="${b}"/><path d="M62 58c14 10 34 10 50-4l12-8c18 26 44 42 82 48 34 5 52 12 52 30v6H62c-6-24-6-48 0-72z" fill="${c}"/><path d="M58 128h202v6c0 7-5 11-12 11H70c-8 0-12-5-12-11z" fill="#fff" stroke="#0002"/><path d="M130 58l-16 14M146 72l-15 14M164 83l-13 15" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`};
+let P=[{n:'Кросівки чорні',p:690,s:{43:1,44:1}},{n:'Черевики коричневі',p:1150,s:{41:1,42:1}},{n:'Кеди сині',p:540,s:{38:1,39:1}},{n:'Кросівки рожеві',p:780,s:{37:1,38:1}},{n:'Кросівки зелені',p:890,s:{40:1,43:1}}].map((x,i)=>({...x,i}));
+let st=null,subs=new Set(),ord=[],view='bot',side='buy';
+const wide=()=>innerWidth>820;
+function add(box,html,cls=''){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;box.append(d);end(box)}
+function end(b){b.scrollTop=b.scrollHeight}
+function keys(box,arr){const k=document.createElement('div');k.className='k';arr.forEach(([t,f,w])=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;if(w)b.className='w';b.onclick=()=>f(b,k);k.append(b)});box.append(k);end(box)}
+const bot=(h,c)=>{add($('cb'),h,c);if(side!=='buy'&&!wide())$('db').classList.add('on')},sel=(h,c)=>{add($('cs'),h,c);if(side!=='sel'&&!wide())$('ds').classList.add('on')};
+const free=s=>P.filter(p=>p.s[s]===1).reverse();
+function sizes(t='Оберіть свій розмір, і я покажу лише те, що є в наявності:'){const a=[...new Set(P.flatMap(p=>Object.keys(p.s).filter(s=>p.s[s]===1)))].sort((x,y)=>x-y);bot(a.length?t:'Зараз усе розпродано. Додайте пару як продавець 🙂');if(a.length)keys($('cb'),a.map(s=>[`${s} (${free(s).length})`,()=>{add($('cb'),s+' розмір','me');show(s,0)}]))}
+function show(s,i){const l=free(s);if(!l.length){bot(`У ${esc(s)} розмірі зараз нічого немає.`);keys($('cb'),[['🔔 Повідомити, коли з’явиться',b=>{subs.add(String(s));b.disabled=true;bot(`Добре, напишу, щойно з’явиться ${esc(s)} розмір. Спробуйте додати таку пару як продавець.`)},1],['Інший розмір',()=>sizes(),1]]);return}
+ i=(i+l.length)%l.length;const p=l[i];bot(shoe(p.i)+`<b>${esc(p.n)}</b><br>Розмір: ${esc(s)}<br>Ціна: ${p.p} грн`,'ph');const k=[[`🛒 Замовити за ${p.p} грн`,()=>buy(p,s),1]];if(l.length>1)k.push([`Наступна (${i+1} з ${l.length}) ▶`,()=>show(s,i+1),1]);k.push(['Інший розмір',()=>sizes(),1]);keys($('cb'),k)}
+function buy(p,s){if(p.s[s]!==1){bot('На жаль, цю пару щойно забрали 😔');return sizes('Подивіться інші:')}st={k:'name',p,s};bot('Чудовий вибір! 👍 Напишіть прізвище та ім’я отримувача:');keys($('cb'),[['Підставити приклад',()=>send('Коваль Олена'),1]]);if(wide())$('ib').focus({preventScroll:true})}
+function send(t){t=t.trim();if(!t)return;add($('cb'),esc(t),'me');
+ if(st&&st.k==='name'){if(t.split(/\s+/).length<2)return bot('Напишіть, будь ласка, прізвище та ім’я.');st.n=t;st.k='tel';bot('📱 Ваш номер телефону?');return keys($('cb'),[['Підставити приклад',()=>send('067 000 00 00'),1]])}
+ if(st&&st.k==='tel'){let d=t.replace(/\D/g,'');if(d.length===10&&d[0]==='0')d='38'+d;if(!/^380\d{9}$/.test(d))return bot('Схоже, у номері помилка. Приклад: 067 000 00 00');st.t='+'+d;st.k='np';bot('📦 Місто і номер відділення Нової пошти?');return keys($('cb'),[['Підставити приклад',()=>send('Вінниця, відділення 12'),1]])}
+ if(st&&st.k==='np'){st.a=t;st.k='ok';const o=st;bot(`Перевірте замовлення:<br><b>${esc(o.p.n)}</b>, розмір ${esc(o.s)}, ${o.p.p} грн<br><br>${esc(o.n)}<br>${o.t}<br>${esc(o.a)}`);return keys($('cb'),[['✅ Підтверджую',(b,k)=>{lock(k);place(o)},1],['Скасувати',(b,k)=>{lock(k);st=null;sizes()},1]])}
+ const m=t.match(/(?<!\d)(\d{2}(?:[.,]5)?)(?!\d)/);m&&+m[1].replace(',','.')>=15&&+m[1].replace(',','.')<=52?show(m[1].replace(',','.'),0):sizes()}
+const lock=k=>k.querySelectorAll('button').forEach(b=>b.disabled=true);
+function place(o){st=null;if(o.p.s[o.s]!==1){bot('На жаль, цю пару щойно забрали 😔');return sizes('Подивіться інші:')}o.p.s[o.s]=2;const id=ord.push(o);bot(`Дякуємо! Замовлення №${id} прийнято, пару відкладено для вас.`);chan();
+ sel(shoe(o.p.i)+`🛒 <b>Замовлення №${id}</b><br>${esc(o.p.n)}, розмір ${esc(o.s)}, ${o.p.p} грн<br><br>${esc(o.n)}<br>${o.t}<br>${esc(o.a)}`,'ph');
+ keys($('cs'),[['✅ Підтвердити',(b,k)=>{lock(k);o.p.s[o.s]=0;chan();sel('Готово. Розмір прибрано з каталогу.');bot(`✅ Замовлення №${id} підтверджено! Готуємо до відправки.`)}],['❌ Скасувати',(b,k)=>{lock(k);o.p.s[o.s]=1;chan();sel('Скасовано. Пара знову в каталозі.');bot(`Замовлення №${id} скасовано продавцем.`)}]]);
+ if(!wide())bot('👆 Перейдіть на «Я продавець»: замовлення вже там.')}
+function chan(){const c=$('cc');c.innerHTML='';P.forEach(p=>{const f=Object.keys(p.s).filter(s=>p.s[s]===1);add(c,shoe(p.i)+`<b>${esc(p.n)}</b><br>${f.length?`Розмір: ${f.map(esc).join(', ')}<br>Ціна: ${p.p} грн`:'❌ ПРОДАНО'}`,'ph');if(f.length)keys(c,[['🛒 Замовити',()=>{tab('bot');bot(`<b>${esc(p.n)}</b>, ${p.p} грн. Який розмір замовляєте?`);keys($('cb'),f.map(s=>[s,()=>buy(p,s)]))},1]])})}
+function tab(v){view=v;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('cb').style.display=v==='bot'?'':'none';$('cc').hidden=v==='bot';$('cc').style.display=v==='bot'?'none':'';$('fb').style.display=v==='bot'?'':'none';$('bt').textContent=v==='bot'?'Крок · бот':'Крок · взуття';$('bs').textContent=v==='bot'?'відповідає одразу':'канал магазину';end($(v==='bot'?'cb':'cc'))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.v));
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{side=b.dataset.c;document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));$('buy').classList.toggle('on',side==='buy');$('sel').classList.toggle('on',side==='sel');$(side==='buy'?'db':'ds').classList.remove('on');end($(side==='buy'?'cb':'cs'))});
+$('fb').onsubmit=e=>{e.preventDefault();const v=$('ib').value;$('ib').value='';send(v)};
+$('fs').onsubmit=e=>{e.preventDefault();const n=$('an').value.trim()||'Взуття',z=($('as').value.match(/\d{2}(?:[.,]5)?/g)||[]).map(x=>x.replace(',','.')).filter(x=>+x>=15&&+x<=52),pr=parseInt($('ap').value.replace(/\D/g,''),10);
+ add($('cs'),`${esc(n)}<br>Розмір - ${esc($('as').value)}<br>Ціна - ${esc($('ap').value)} грн`,'me');
+ if(!z.length||!pr)return sel('Не бачу розміру або ціни. Приклад: розміри 41, 42 і ціна 990.');
+ const p={n,p:pr,s:Object.fromEntries(z.map(x=>[x,1])),i:P.length};P.push(p);chan();
+ sel(`✅ Опубліковано в каналі та додано в каталог.<br>Продали в магазині? Натисніть розмір:`);
+ keys($('cs'),z.map(x=>[`🟢 ${x}`,b=>{if(p.s[x]===2)return;p.s[x]=p.s[x]?0:1;b.textContent=(p.s[x]?'🟢 ':'❌ ')+x;chan()}]));
+ z.filter(x=>subs.has(x)).forEach(x=>{subs.delete(x);bot(`🔔 З’явився ваш ${x} розмір: <b>${esc(n)}</b>, ${pr} грн`);keys($('cb'),[['Подивитись',()=>show(x,0),1]])})};
+chan();add($('cb'),'Добрий день, чи є 38?','me');show('38',0);sel('Вітаю! Додайте пару нижче або оформіть замовлення як покупець: воно прийде сюди.');
+$('db').classList.remove('on');$('ds').classList.remove('on');
+</script>
+</body>
+</html>
