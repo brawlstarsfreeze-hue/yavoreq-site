@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Приклад онлайн-запису від YAVOREQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f3efe8;--card:#fffdf8;--ink:#161412;--mute:#6d665d;--line:#e2dbcf;--acc:#161412;--on:#fff}
+body.virtual{--bg:#e9e1d2;--card:#fffaf1;--ink:#241b14;--mute:#6f6153;--line:#dccfbb;--acc:#6b4226}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.note{background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;text-align:center}
+.note b{font-weight:800}
+.tabs{display:none;position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 16px;gap:6px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 4px;font-weight:700;font-size:14.5px}
+.tabs .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs i{display:none;width:8px;height:8px;border-radius:50%;background:#e23d3d;margin-left:6px;vertical-align:middle}.tabs i.on{display:inline-block}
+main{max-width:1120px;margin:0 auto;padding:30px 20px 50px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:34px;align-items:start}
+.cap{font-weight:700;font-size:15px;color:var(--mute);margin-bottom:10px}
+.card{background:var(--card);border-radius:26px;overflow:hidden}
+.hd{padding:28px 24px 20px;border-bottom:1px solid var(--line)}
+.hd h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:33px;line-height:1.1}
+.hd p{color:var(--mute);font-size:14.5px;margin-top:6px}
+.b{padding:20px 24px 26px}
+h2{font-size:17px;margin:0 0 12px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 14px;padding:2px 24px}
+.chip{flex:none;border:1.5px solid var(--line);background:none;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.sv{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 0;font-weight:600;font-size:15.5px}
+.sv span{color:var(--mute);font-weight:700;white-space:nowrap;font-size:14.5px}.sv:hover{color:var(--acc)}
+.ms{display:grid;gap:9px}.ms button{display:flex;justify-content:space-between;border:1.5px solid var(--line);background:none;border-radius:14px;padding:14px 16px;font-weight:700}
+.ms small{color:var(--mute);font-weight:600;font-size:13px;display:block}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tm button{border:1.5px solid var(--line);background:none;border-radius:12px;min-height:46px;font-weight:700}
+.tm button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.tm button:not(:disabled):hover,.ms button:hover{border-color:var(--acc)}
+.back{border:0;background:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:0 0 14px;min-height:36px}
+.sum{border-radius:16px;background:var(--bg);padding:16px;font-size:15px;margin-bottom:16px}.sum b{display:block;font-size:17px;margin-bottom:3px}
+.go{width:100%;border:0;background:var(--acc);color:var(--on);border-radius:15px;padding:16px;font-weight:800;font-size:16.5px}
+.ok{text-align:center;padding:10px 0 4px}.ok em{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1d7a46;color:#fff;font-style:normal;font-size:28px;margin-bottom:12px}
+.msg{background:var(--bg);border-radius:18px 18px 18px 5px;padding:13px 15px;font-size:15px;margin:18px 0 14px;text-align:left}
+.msg small{display:block;color:var(--mute);font-weight:700;margin-bottom:4px}
+.day{display:grid;gap:0}.sl{display:grid;grid-template-columns:62px 1fr;border-top:1px solid var(--line);min-height:54px;padding:8px 0}
+.sl>span{color:var(--mute);font-weight:700;font-size:14px;padding-top:6px}
+.bk{background:var(--bg);border-radius:12px;padding:8px 13px;font-size:14.5px}.bk b{display:block}
+.bk.new{background:#dff3e5;box-shadow:inset 0 0 0 2px #1d7a46}
+.fr{color:var(--mute);font-size:14px;padding-top:6px}
+.push{display:none;background:#1d7a46;color:#fff;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px;margin-bottom:16px}.push.on{display:block}
+.end{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+.end div{background:var(--ink);color:#fff;border-radius:24px;padding:28px 26px}
+.end h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:27px;line-height:1.2}
+.end p{opacity:.8;margin:10px 0 18px;max-width:58ch}.end a{display:inline-block;background:#fff;color:#161412;text-decoration:none;font-weight:800;border-radius:13px;padding:14px 22px}
+:focus-visible{outline:3px solid #c08a3e;outline-offset:2px}
+@media(max-width:860px){.tabs{display:flex}main{grid-template-columns:minmax(0,1fr);padding-top:8px}.cap{display:none}main>section{display:none}main>section.on{display:block}.hd{padding-top:22px}}
+@media(prefers-reduced-motion:no-preference){.bk.new,.push.on,.ok{animation:a .35s}@keyframes a{from{opacity:0;transform:translateY(8px)}}}
+</style></head><body>
+<div class="note" id="note"></div>
+<div class="tabs"><button class="on" data-t="0">Бачить клієнтка</button><button data-t="1">Бачить салон<i id="dot"></i></button></div>
+<main><section class="on"><p class="cap">Бачить клієнтка: посилання в шапці профілю</p><div class="card"><div class="hd"><h1 id="nm"></h1><p id="ad"></p></div><div class="b" id="b" aria-live="polite"></div></div></section>
+<section><p class="cap">Бачить салон: у телефоні або на комп’ютері</p><div class="card"><div class="b"><div class="push" id="push"></div><h2 id="dt"></h2><div class="day" id="day"></div></div></div></section></main>
+<div class="end"><div><h3>Можемо запустити це для вас</h3><p>Підставимо всі послуги, майстрів і графік. Клієнтки записуються самі, а вам не треба відповідати на кожне «чи є місце?». Оплата після запуску.</p><a href="https://ig.me/m/yavoreq">Написати в Instagram</a></div></div>
+<script>
+const D={
+women:{n:'WOMEN Beauty Club',a:'Ужгород, ЖК Паркленд',h:[10,18],s:{
+'Нігті':[['Манікюр + покриття',{Світлана:'1100',Аліна:'900'}],['Манікюр + покриття + укріплення',{Світлана:'1450',Аліна:'1200'}],['Манікюр без покриття',{Світлана:'800',Аліна:'700'}],['Педикюр повний + покриття',{Світлана:'1400'}],['Педикюр повний без покриття',{Світлана:'1250'}]],
+'Волосся':[['Стрижка',{Яна:'2500–3000'}],['Фарбування коренів',{Яна:'2000–3000'}],['Тонування',{Яна:'2700–3600'}],['Укладка браш',{Яна:'1400–2000'}],['Консультація майстра',{Яна:'800'}]],
+'Брови':[['Корекція + фарбування',{Аліна:'800'}],['Ламінування, корекція, фарбування',{Аліна:'1500'}],['Ламінування + корекція',{Аліна:'1100'}],['Корекція',{Аліна:'400'}]],
+'Макіяж':[['Вечірній макіяж',{Альона:'2000',Марія:'1600'}],['Денний макіяж',{Альона:'2000',Марія:'1400'}]],
+'Лазер':[['Лазерна епіляція',{'Майстер лазера':''}]]}},
+virtual:{n:'Virtual',a:'Перукарня, Козятин. Щодня 8:00–18:00',h:[8,17],s:{
+'Волосся':[['Стрижка',{Альона:'',Марія:'',Настя:''}],['Фарбування',{Альона:'',Марія:'',Настя:''}],['Зачіска',{Альона:'',Марія:'',Настя:''}]],
+'Брови':[['Корекція та фарбування',{'Майстер брів':'300–500'}],['Комплексне ламінування',{'Майстер брів':'650'}],['Корекція',{'Майстер брів':'200'}],['Фарбування',{'Майстер брів':'250'}],['Депіляція воском',{'Майстер брів':'від 100'}]],
+'Нігті':[['Манікюр',{'Майстер манікюру':''}],['Педикюр',{'Майстер манікюру':''}]]}}
+};
+const k=D[location.hash.slice(1)]?location.hash.slice(1):'women',d=D[k],$=i=>document.getElementById(i),pr=x=>x?x+' грн':'ціну підкаже майстер';
+document.body.className=k;$('nm').textContent=d.n;$('ad').textContent=d.a;
+$('note').innerHTML='<b>Приклад від YAVOREQ для '+d.n+'.</b> Це не офіційна сторінка салону, записи нікуди не надсилаються.';
+const days=[1,2,3,4,5,6].map(i=>{const t=new Date();t.setDate(t.getDate()+i);return t}),
+fd=(t,o)=>t.toLocaleDateString('uk-UA',o),DL={weekday:'long',day:'numeric',month:'long'};
+let c=Object.keys(d.s)[0],v=null,m=null,di=0,nw=null;
+const hs=[];for(let i=d.h[0];i<=d.h[1];i++)hs.push(i+':00');
+const busy=(i,h)=>(i*5+h*3)%4===1;
+const ex=['Ірина','Наталя','Софія','Оксана','Юлія'];
+function draw(){
+ let h='';
+ if(nw&&nw.show){h=`<div class="ok"><em>✓</em><h2>Ви записані</h2><p>${nw.s}, ${nw.m}<br>${fd(days[nw.d],DL)}, ${nw.t}</p></div><div class="msg"><small>За день до візиту клієнтка отримає:</small>Нагадуємо: завтра о ${nw.t} ${nw.s[0].toLowerCase()+nw.s.slice(1)}, ${d.n}. Усе в силі?</div><button class="go" id="sal">Подивитися, що бачить салон</button><button class="back" style="width:100%;padding:16px 0 0" id="re">Записатися ще раз</button>`}
+ else if(!v){h='<h2>Оберіть послугу</h2><div class="row">'+Object.keys(d.s).map(x=>`<button class="chip ${x===c?'on':''}" data-c="${x}">${x}</button>`).join('')+'</div>'+d.s[c].map((x,i)=>{const p=Object.values(x[1]);return `<button class="sv" data-v="${i}">${x[0]}<span>${p[0]?(p.length>1&&p[0]!==p[1]?'від '+p.slice().sort((a,b)=>a-b)[0]:p[0])+' грн':'за консультацією'}</span></button>`}).join('')}
+ else if(!m){h='<button class="back" data-b="v">← Інша послуга</button><h2>Оберіть майстра</h2><div class="ms">'+Object.entries(v[1]).map(([n,p])=>`<button data-m="${n}"><span>${n}<small>${v[0]}</small></span><span>${pr(p)}</span></button>`).join('')+'</div>'}
+ else h=`<button class="back" data-b="m">← Назад</button><div class="sum"><b>${v[0]}</b>${m}, ${pr(v[1][m])}</div><h2>День і час</h2><div class="row">`+days.map((t,i)=>`<button class="chip ${i===di?'on':''}" data-d="${i}">${fd(t,{weekday:'short'})}, ${t.getDate()}</button>`).join('')+'</div><div class="tm">'+hs.map((t,i)=>`<button data-h="${t}" ${busy(di,i)||(nw&&nw.d===di&&nw.t===t)?'disabled':''}>${t}</button>`).join('')+'</div>';
+ $('b').innerHTML=h;
+ $('dt').textContent='Записи: '+fd(days[di],DL);
+ $('day').innerHTML=hs.map((t,i)=>{let x='<div class="fr">вільно</div>';if(nw&&nw.d===di&&nw.t===t)x=`<div class="bk new"><b>Нова клієнтка</b>${nw.s}, ${nw.m}</div>`;else if(busy(di,i)){const g=Object.values(d.s),l=g[(i+di)%g.length],q=l[i%l.length];x=`<div class="bk"><b>${ex[(i+di)%5]} (приклад)</b>${q[0]}, ${Object.keys(q[1])[0]}</div>`}return `<div class="sl"><span>${t}</span>${x}</div>`}).join('');
+}
+function tab(i){document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('main>section').forEach((s,j)=>s.classList.toggle('on',i===j));if(i)$('dot').className=''}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.t)};
+$('b').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+ if(q.c)c=q.c;else if(q.v){v=d.s[c][q.v];const o=Object.keys(v[1]);m=o.length===1?o[0]:null}
+ else if(q.m)m=q.m;else if(q.b){if(q.b==='v'||Object.keys(v[1]).length===1)v=null;m=null}
+ else if(q.d)di=+q.d;
+ else if(q.h){nw={s:v[0],m,d:di,t:q.h,show:1};$('push').textContent='Новий запис: '+v[0]+', '+m+', '+q.h;$('push').className='push';void $('push').offsetWidth;$('push').className='push on';$('dot').className='on'}
+ else if(b.id==='re'){nw.show=0;v=m=null}
+ else if(b.id==='sal'){tab(1);document.querySelector('.bk.new').scrollIntoView({block:'center',behavior:'smooth'});return}
+ draw()};
+addEventListener('hashchange',()=>location.reload());
+draw();
+</script></body></html>
