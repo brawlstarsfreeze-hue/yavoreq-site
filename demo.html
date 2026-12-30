@@ -6,6 +6,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f3efe8;--card:#fffdf8;--ink:#161412;--mute:#6d665d;--line:#e2dbcf;--acc:#161412;--on:#fff}
 body.virtual{--bg:#e9e1d2;--card:#fffaf1;--ink:#241b14;--mute:#6f6153;--line:#dccfbb;--acc:#6b4226}
+body.vilna{--bg:#e4e6d8;--card:#fbfbf4;--ink:#2f1d16;--mute:#6b6155;--line:#d6d8c6;--acc:#2f1d16}
+body.lc{--bg:#f3eeec;--card:#fffdfc;--ink:#2b1a1e;--mute:#75636a;--line:#e6dcda;--acc:#7a1231}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
 button{font:inherit;color:inherit;cursor:pointer}
 .note{background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;text-align:center}
@@ -31,6 +33,7 @@ h2{font-size:17px;margin:0 0 12px}
 .ms small{color:var(--mute);font-weight:600;font-size:13px;display:block}
 .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tm button{border:1.5px solid var(--line);background:none;border-radius:12px;min-height:46px;font-weight:700}
+.tm small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
 .tm button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 .tm button:not(:disabled):hover,.ms button:hover{border-color:var(--acc)}
 .back{border:0;background:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:0 0 14px;min-height:36px}
@@ -69,9 +72,19 @@ women:{n:'WOMEN Beauty Club',a:'Ужгород, ЖК Паркленд',h:[10,18]
 virtual:{n:'Virtual',a:'Перукарня, Козятин. Щодня 8:00–18:00',h:[8,17],s:{
 'Волосся':[['Стрижка',{Альона:'',Марія:'',Настя:''}],['Фарбування',{Альона:'',Марія:'',Настя:''}],['Зачіска',{Альона:'',Марія:'',Настя:''}]],
 'Брови':[['Корекція та фарбування',{'Майстер брів':'300–500'}],['Комплексне ламінування',{'Майстер брів':'650'}],['Корекція',{'Майстер брів':'200'}],['Фарбування',{'Майстер брів':'250'}],['Депіляція воском',{'Майстер брів':'від 100'}]],
-'Нігті':[['Манікюр',{'Майстер манікюру':''}],['Педикюр',{'Майстер манікюру':''}]]}}
+'Нігті':[['Манікюр',{'Майстер манікюру':''}],['Педикюр',{'Майстер манікюру':''}]]}},
+vilna:{n:'VIL’NA',a:'Луцьк, Рівненська 25, ЖК «Атлант»',h:[5,18],s:{
+'Макіяж':[['Денний або вечірній макіяж',{'Візажист':'1600'},{5:2100,6:2100,7:1800,8:1800}],['Випускний макіяж',{'Візажист':'2000'}],['Весільний макіяж',{'Візажист':'2300'}]],
+'Зачіска':[['Локони або вечірня зачіска',{'Стиліст':'1400–1600'},{5:2100,6:2100,7:1800,8:1800}],['Випускна зачіска',{'Стиліст':'2000'}],['Весільна зачіска',{'Стиліст':'2300'}]],
+'Нігті':[['Манікюр, зняття та покриття',{'Майстер манікюру':'800'}],['Манікюр та покриття',{'Майстер манікюру':'750'}],['Манікюр',{'Майстер манікюру':'550'}],['Нарощення нігтів',{'Майстер манікюру':'1100–1500'}],['Педикюр, зняття та покриття',{'Майстер манікюру':'900'}]],
+'Брови та вії':[['Корекція та фарбування',{'Бровіст':'600'}],['Ламінування та фарбування брів',{'Бровіст':'900'}],['Ламінування вій',{'Бровіст':'900'}],['Корекція брів',{'Бровіст':'400'}]]}},
+lc:{n:'LC Beauty Space',a:'Вінниця, Стрілецька 16а',h:[9,18],s:{
+'Кератин, ботокс':[['Волосся 10–20 см',{'Майстер':'3000','Топ-майстер':'4000'}],['Волосся 26–36 см',{'Майстер':'3300','Топ-майстер':'4300'}],['Волосся 37–52 см',{'Майстер':'3600','Топ-майстер':'4600'}],['Волосся 53–66 см',{'Майстер':'3800','Топ-майстер':'4800'}],['Волосся 67–92 см',{'Майстер':'4000','Топ-майстер':'5000'}]],
+'Фарбування в тон':[['Волосся 10–20 см',{'Майстер':'1500','Топ-майстер':'2500'}],['Волосся 26–36 см',{'Майстер':'1600','Топ-майстер':'2600'}],['Волосся 37–52 см',{'Майстер':'1700','Топ-майстер':'2700'}],['Волосся 53–66 см',{'Майстер':'1800','Топ-майстер':'2800'}],['Волосся 67–92 см',{'Майстер':'2000','Топ-майстер':'3000'}]],
+'Відновлення':[['Волосся 10–20 см',{'Майстер':'2000','Топ-майстер':'3000'}],['Волосся 26–36 см',{'Майстер':'2300','Топ-майстер':'3300'}],['Волосся 37–52 см',{'Майстер':'2600','Топ-майстер':'3600'}],['Волосся 53–66 см',{'Майстер':'2800','Топ-майстер':'3800'}],['Волосся 67–92 см',{'Майстер':'3000','Топ-майстер':'4000'}]]}}
 };
 const k=D[location.hash.slice(1)]?location.hash.slice(1):'women',d=D[k],$=i=>document.getElementById(i),pr=x=>x?x+' грн':'ціну підкаже майстер';
+const L=k==='lc',nam=()=>L?c+', '+v[0].toLowerCase():v[0],pt=t=>v[2]&&v[2][parseInt(t)]?v[2][parseInt(t)]+' грн':pr(v[1][m]);
 document.body.className=k;$('nm').textContent=d.n;$('ad').textContent=d.a;
 $('note').innerHTML='<b>Приклад від YAVOREQ для '+d.n+'.</b> Це не офіційна сторінка салону, записи нікуди не надсилаються.';
 const days=[1,2,3,4,5,6].map(i=>{const t=new Date();t.setDate(t.getDate()+i);return t}),
@@ -82,13 +95,13 @@ const busy=(i,h)=>(i*5+h*3)%4===1;
 const ex=['Ірина','Наталя','Софія','Оксана','Юлія'];
 function draw(){
  let h='';
- if(nw&&nw.show){h=`<div class="ok"><em>✓</em><h2>Ви записані</h2><p>${nw.s}, ${nw.m}<br>${fd(days[nw.d],DL)}, ${nw.t}</p></div><div class="msg"><small>За день до візиту клієнтка отримає:</small>Нагадуємо: завтра о ${nw.t} ${nw.s[0].toLowerCase()+nw.s.slice(1)}, ${d.n}. Усе в силі?</div><button class="go" id="sal">Подивитися, що бачить салон</button><button class="back" style="width:100%;padding:16px 0 0" id="re">Записатися ще раз</button>`}
- else if(!v){h='<h2>Оберіть послугу</h2><div class="row">'+Object.keys(d.s).map(x=>`<button class="chip ${x===c?'on':''}" data-c="${x}">${x}</button>`).join('')+'</div>'+d.s[c].map((x,i)=>{const p=Object.values(x[1]);return `<button class="sv" data-v="${i}">${x[0]}<span>${p[0]?(p.length>1&&p[0]!==p[1]?'від '+p.slice().sort((a,b)=>a-b)[0]:p[0])+' грн':'за консультацією'}</span></button>`}).join('')}
- else if(!m){h='<button class="back" data-b="v">← Інша послуга</button><h2>Оберіть майстра</h2><div class="ms">'+Object.entries(v[1]).map(([n,p])=>`<button data-m="${n}"><span>${n}<small>${v[0]}</small></span><span>${pr(p)}</span></button>`).join('')+'</div>'}
- else h=`<button class="back" data-b="m">← Назад</button><div class="sum"><b>${v[0]}</b>${m}, ${pr(v[1][m])}</div><h2>День і час</h2><div class="row">`+days.map((t,i)=>`<button class="chip ${i===di?'on':''}" data-d="${i}">${fd(t,{weekday:'short'})}, ${t.getDate()}</button>`).join('')+'</div><div class="tm">'+hs.map((t,i)=>`<button data-h="${t}" ${busy(di,i)||(nw&&nw.d===di&&nw.t===t)?'disabled':''}>${t}</button>`).join('')+'</div>';
+ if(nw&&nw.show){h=`<div class="ok"><em>✓</em><h2>Ви записані</h2><p>${nw.s}, ${nw.m}<br>${fd(days[nw.d],DL)}, ${nw.t}<br>${nw.p}</p></div><div class="msg"><small>За день до візиту клієнтка отримає:</small>Нагадуємо: завтра о ${nw.t} ${nw.s[0].toLowerCase()+nw.s.slice(1)}, ${d.n}. Усе в силі?</div><button class="go" id="sal">Подивитися, що бачить салон</button><button class="back" style="width:100%;padding:16px 0 0" id="re">Записатися ще раз</button>`}
+ else if(!v){h=(L?'<h2>Послуга та довжина волосся</h2>':'<h2>Оберіть послугу</h2>')+'<div class="row">'+Object.keys(d.s).map(x=>`<button class="chip ${x===c?'on':''}" data-c="${x}">${x}</button>`).join('')+'</div>'+d.s[c].map((x,i)=>{const p=Object.values(x[1]);return `<button class="sv" data-v="${i}">${x[0]}<span>${x[2]?'від '+p[0].split('–')[0]+' грн':p[0]?(p.length>1&&p[0]!==p[1]?'від '+p.slice().sort((a,b)=>a-b)[0]:p[0])+' грн':'за консультацією'}</span></button>`}).join('')}
+ else if(!m){h='<button class="back" data-b="v">← Інша послуга</button><h2>Оберіть майстра</h2><div class="ms">'+Object.entries(v[1]).map(([n,p])=>`<button data-m="${n}"><span>${n}<small>${nam()}</small></span><span>${pr(p)}</span></button>`).join('')+'</div>'}
+ else h=`<button class="back" data-b="m">← Назад</button><div class="sum"><b>${nam()}</b>${v[2]?m+'. Ціна залежить від години':m+', '+pr(v[1][m])}</div><h2>День і час</h2><div class="row">`+days.map((t,i)=>`<button class="chip ${i===di?'on':''}" data-d="${i}">${fd(t,{weekday:'short'})}, ${t.getDate()}</button>`).join('')+'</div><div class="tm">'+hs.map((t,i)=>!v[2]&&parseInt(t)<9&&d.h[0]<8?'':`<button data-h="${t}" ${busy(di,i)||(nw&&nw.d===di&&nw.t===t)?'disabled':''}>${t}${v[2]?'<small>'+pt(t).replace(' грн','')+'</small>':''}</button>`).join('')+'</div>';
  $('b').innerHTML=h;
  $('dt').textContent='Записи: '+fd(days[di],DL);
- $('day').innerHTML=hs.map((t,i)=>{let x='<div class="fr">вільно</div>';if(nw&&nw.d===di&&nw.t===t)x=`<div class="bk new"><b>Нова клієнтка</b>${nw.s}, ${nw.m}</div>`;else if(busy(di,i)){const g=Object.values(d.s),l=g[(i+di)%g.length],q=l[i%l.length];x=`<div class="bk"><b>${ex[(i+di)%5]} (приклад)</b>${q[0]}, ${Object.keys(q[1])[0]}</div>`}return `<div class="sl"><span>${t}</span>${x}</div>`}).join('');
+ $('day').innerHTML=hs.map((t,i)=>{let x='<div class="fr">вільно</div>';if(nw&&nw.d===di&&nw.t===t)x=`<div class="bk new"><b>Нова клієнтка</b>${nw.s}, ${nw.m}, ${nw.p}</div>`;else if(busy(di,i)){const g=Object.values(d.s),l=g[(i+di)%g.length],q=l[i%l.length];x=`<div class="bk"><b>${ex[(i+di)%5]} (приклад)</b>${q[0]}, ${Object.keys(q[1])[0]}</div>`}return `<div class="sl"><span>${t}</span>${x}</div>`}).join('');
 }
 function tab(i){document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('main>section').forEach((s,j)=>s.classList.toggle('on',i===j));if(i)$('dot').className=''}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.t)};
@@ -96,7 +109,7 @@ $('b').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dat
  if(q.c)c=q.c;else if(q.v){v=d.s[c][q.v];const o=Object.keys(v[1]);m=o.length===1?o[0]:null}
  else if(q.m)m=q.m;else if(q.b){if(q.b==='v'||Object.keys(v[1]).length===1)v=null;m=null}
  else if(q.d)di=+q.d;
- else if(q.h){nw={s:v[0],m,d:di,t:q.h,show:1};$('push').textContent='Новий запис: '+v[0]+', '+m+', '+q.h;$('push').className='push';void $('push').offsetWidth;$('push').className='push on';$('dot').className='on'}
+ else if(q.h){nw={s:nam(),m,d:di,t:q.h,p:pt(q.h),show:1};$('push').textContent='Новий запис: '+nam()+', '+m+', '+q.h;$('push').className='push';void $('push').offsetWidth;$('push').className='push on';$('dot').className='on'}
  else if(b.id==='re'){nw.show=0;v=m=null}
  else if(b.id==='sal'){tab(1);document.querySelector('.bk.new').scrollIntoView({block:'center',behavior:'smooth'});return}
  draw()};
